@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>زکوٰۃ کیلکولیٹر</title>
+<style>
+  body {
+    margin: 0;
+    padding: 20px;
+    background-color: #031a15;
+    font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', sans-serif;
+    color: #fff;
+  }
+  .zk-container {
+    background: radial-gradient(circle at 50% 38%, #0f4a3f, #031a15 72%);
+    padding: 20px;
+    border-radius: 20px;
+    max-width: 450px;
+    margin: 0 auto;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    border: 1px solid #B98A2E;
+  }
+  .zk-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    border-bottom: 2px solid #B98A2E;
+    padding-bottom: 10px;
+  }
+  .zk-header h2 {
+    margin: 0;
+    font-size: 1.5rem;
+    color: #F6DE9B;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+  }
+  .zk-card {
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(246, 222, 155, 0.2);
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+  .zk-card h3 {
+    margin: 0 0 10px 0;
+    font-size: 1.2rem;
+    color: #F6DE9B;
+    border-bottom: 1px dashed rgba(246, 222, 155, 0.3);
+    padding-bottom: 4px;
+  }
+  .zk-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 10px;
+  }
+  .zk-field, .zk-row {
+    margin-bottom: 10px;
+  }
+  .zk-container label {
+    display: block;
+    font-size: 0.9rem;
+    margin-bottom: 4px;
+    color: #F6E7B4;
+  }
+  .zk-input {
+    width: 100%;
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1px solid #B98A2E;
+    background: rgba(3, 26, 21, 0.6);
+    color: #fff;
+    font-size: 1rem;
+    font-family: sans-serif;
+    box-sizing: border-box;
+    direction: ltr;
+    text-align: right;
+  }
+  .zk-input:focus {
+    outline: none;
+    border-color: #3EF2C4;
+    box-shadow: 0 0 8px #3EF2C4;
+  }
+  select.zk-input {
+    direction: rtl;
+    text-align: right;
+    font-family: inherit;
+    padding: 6px;
+  }
+  .zk-nisab-info {
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px dashed #B98A2E;
+    font-size: 0.95rem;
+    color: #3EF2C4;
+  }
+  .zk-result-card {
+    background: linear-gradient(135deg, rgba(15, 74, 63, 0.6), rgba(3, 26, 21, 0.9));
+    border: 2px solid #B98A2E;
+    border-radius: 15px;
+    padding: 16px;
+    box-shadow: inset 0 0 15px rgba(0,0,0,0.5);
+  }
+  .zk-res-line {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1rem;
+    margin-bottom: 8px;
+    color: #fff;
+  }
+  .zk-status {
+    text-align: center;
+    padding: 8px;
+    margin: 12px 0;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    background: rgba(255, 69, 69, 0.2);
+    color: #ff9999;
+    border: 1px solid rgba(255, 69, 69, 0.4);
+  }
+  .zk-status.eligible {
+    background: rgba(62, 242, 196, 0.2);
+    color: #3EF2C4;
+    border: 1px solid #3EF2C4;
+  }
+  .zk-final-box {
+    background: rgba(0, 0, 0, 0.6);
+    border-radius: 10px;
+    padding: 12px;
+    text-align: center;
+    margin-top: 10px;
+    border: 1px solid #F6DE9B;
+  }
+  .zk-payable-amt {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #F6DE9B;
+    font-family: sans-serif;
+    margin-top: 4px;
+  }
+  .zk-btn-sm {
+    background: #B98A2E;
+    color: #050505;
+    border: none;
+    padding: 6px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: bold;
+  }
+  .zk-btn-sm:hover {
+    background: #F6DE9B;
+  }
+</style>
+</head>
+<body>
+
+<div id="zakat-module" class="zk-container">
+  <div class="zk-header">
+    <h2>زکوٰۃ کیلکولیٹر</h2>
+    <button type="button" id="zk-reset" class="zk-btn-sm">ری سیٹ</button>
+  </div>
+
+  <div class="zk-card">
+    <div class="zk-row">
+      <label for="zk-nisab-type">معیارِ نصاب:</label>
+      <select id="zk-nisab-type" class="zk-input">
+        <option value="silver" selected>چاندی (52.5 تولہ / 612.36 گرام)</option>
+        <option value="gold">سونا (7.5 تولہ / 87.48 گرام)</option>
+      </select>
+    </div>
+    <div class="zk-grid-2">
+      <div>
+        <label for="zk-gold-rate">سونا فی تولہ (روپے)</label>
+        <input type="number" id="zk-gold-rate" class="zk-input" placeholder="0" min="0">
+      </div>
+      <div>
+        <label for="zk-silver-rate">چاندی فی تولہ (روپے)</label>
+        <input type="number" id="zk-silver-rate" class="zk-input" placeholder="0" min="0">
+      </div>
+    </div>
+    <div class="zk-nisab-info">
+      موجودہ نصاب کی مالیت: <strong id="zk-nisab-val">0</strong> روپے
+    </div>
+  </div>
+
+  <div class="zk-card">
+    <h3>اثاثے</h3>
+    <div class="zk-field">
+      <label for="zk-gold-tola">سونا (تولہ میں)</label>
+      <input type="number" id="zk-gold-tola" class="zk-input zk-calc" placeholder="0" min="0" step="0.01">
+    </div>
+    <div class="zk-field">
+      <label for="zk-silver-tola">چاندی (تولہ میں)</label>
+      <input type="number" id="zk-silver-tola" class="zk-input zk-calc" placeholder="0" min="0" step="0.01">
+    </div>
+    <div class="zk-field">
+      <label for="zk-cash">نقد رقم اور بینک بیلنس (روپے)</label>
+      <input type="number" id="zk-cash" class="zk-input zk-calc" placeholder="0" min="0">
+    </div>
+    <div class="zk-field">
+      <label for="zk-business">تجارتی مال / اسٹاک (روپے)</label>
+      <input type="number" id="zk-business" class="zk-input zk-calc" placeholder="0" min="0">
+    </div>
+    <div class="zk-field">
+      <label for="zk-invest">انویسٹمنٹ / شیئرز / کمیٹی (روپے)</label>
+      <input type="number" id="zk-invest" class="zk-input zk-calc" placeholder="0" min="0">
+    </div>
+    <div class="zk-field">
+      <label for="zk-receivable">واجب الوصول قرض</label>
+      <input type="number" id="zk-receivable" class="zk-input zk-calc" placeholder="0" min="0">
+    </div>
+  </div>
+
+  <div class="zk-card">
+    <h3>واجبات</h3>
+    <div class="zk-field">
+      <label for="zk-debts">واجب الادا قرض / بل (روپے)</label>
+      <input type="number" id="zk-debts" class="zk-input zk-calc" placeholder="0" min="0">
+    </div>
+  </div>
+
+  <div class="zk-result-card">
+    <div class="zk-res-line">
+      <span>کل قابلِ زکوٰۃ اثاثے:</span>
+      <strong id="zk-total-assets">0 روپے</strong>
+    </div>
+    <div class="zk-res-line">
+      <span>منہا واجبات (قرض):</span>
+      <strong id="zk-total-debts">0 روپے</strong>
+    </div>
+    <div class="zk-res-line">
+      <span>خالص قابلِ زکوٰۃ مالیت:</span>
+      <strong id="zk-net-wealth">0 روپے</strong>
+    </div>
+    <div id="zk-status-badge" class="zk-status">نصاب سے کم (زکوٰۃ واجب نہیں)</div>
+    <div class="zk-final-box">
+      <span>واجب الادا زکوٰۃ (2.5%):</span>
+      <div id="zk-payable" class="zk-payable-amt">0 روپے</div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const STORAGE_KEY = 'grace_prayer_zakat_v1';
+  const ids = [
+    'zk-nisab-type', 'zk-gold-rate', 'zk-silver-rate',
+    'zk-gold-tola', 'zk-silver-tola', 'zk-cash',
+    'zk-business', 'zk-invest', 'zk-receivable', 'zk-debts'
+  ];
+
+  const el = id => document.getElementById(id);
+  const num = id => Math.max(0, parseFloat(el(id)?.value) || 0);
+  const fmt = n => Math.round(n).toLocaleString('en-US') + ' روپے';
+
+  function saveState() {
+    const data = {};
+    ids.forEach(id => { if (el(id)) data[id] = el(id).value; });
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) {}
+  }
+
+  function loadState() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      if (!saved) return;
+      ids.forEach(id => {
+        if (el(id) && saved[id] !== undefined) el(id).value = saved[id];
+      });
+    } catch (e) {}
+  }
+
+  function calculateZakat() {
+    const nisabType = el('zk-nisab-type').value;
+    const goldRate = num('zk-gold-rate');
+    const silverRate = num('zk-silver-rate');
+
+    const nisabThreshold = nisabType === 'gold'
+      ? 7.5 * goldRate
+      : 52.5 * silverRate;
+
+    const goldValue = num('zk-gold-tola') * goldRate;
+    const silverValue = num('zk-silver-tola') * silverRate;
+    const totalAssets = goldValue + silverValue + num('zk-cash') +
+                        num('zk-business') + num('zk-invest') + num('zk-receivable');
+
+    const totalDebts = num('zk-debts');
+    const netWealth = Math.max(0, totalAssets - totalDebts);
+
+    const isEligible = nisabThreshold > 0 && netWealth >= nisabThreshold;
+    const zakatPayable = isEligible ? netWealth * 0.025 : 0;
+
+    el('zk-nisab-val').textContent = Math.round(nisabThreshold).toLocaleString('en-US');
+    el('zk-total-assets').textContent = fmt(totalAssets);
+    el('zk-total-debts').textContent = fmt(totalDebts);
+    el('zk-net-wealth').textContent = fmt(netWealth);
+    el('zk-payable').textContent = fmt(zakatPayable);
+
+    const badge = el('zk-status-badge');
+    if (nisabThreshold === 0) {
+      badge.textContent = 'نصاب جانچنے کے لیے سونے یا چاندی کا ریٹ درج کریں';
+      badge.classList.remove('eligible');
+    } else if (isEligible) {
+      badge.textContent = 'صاحبِ نصاب (زکوٰۃ واجب ہے)';
+      badge.classList.add('eligible');
+    } else {
+      badge.textContent = 'نصاب سے کم (زکوٰۃ واجب نہیں)';
+      badge.classList.remove('eligible');
+    }
+
+    saveState();
+  }
+
+  function initZakat() {
+    if (!el('zakat-module')) return;
+    loadState();
+    ids.forEach(id => {
+      el(id)?.addEventListener('input', calculateZakat);
+      el(id)?.addEventListener('change', calculateZakat);
+    });
+    el('zk-reset')?.addEventListener('click', () => {
+      ids.forEach(id => {
+        if (id !== 'zk-nisab-type' && id !== 'zk-gold-rate' && id !== 'zk-silver-rate' && el(id)) {
+          el(id).value = '';
+        }
+      });
+      calculateZakat();
+    });
+    calculateZakat();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initZakat);
+  } else {
+    initZakat();
+  }
+})();
+</script>
+</body>
+</html>
