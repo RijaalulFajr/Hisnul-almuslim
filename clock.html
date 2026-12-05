@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>رجال الفجر</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Rajdhani:wght@700&family=Playfair+Display:wght@700&family=Noto+Nastaliq+Urdu&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#0f4a3f;--bg2:#031a15;--g0:#F6DE9B;--g1:#B98A2E;--gl:#F6E7B4;--ac:#3EF2C4;--tx:#fff;--i:#F6DE9B;--wb:rgba(0,0,0,.35)}
+html,body{margin:0;height:100%;background:#050505;display:flex;justify-content:center;align-items:center;overflow:hidden;font-family:'Noor Nastaliq','Jameel Noori Nastaliq',serif}
+#wrap{position:relative;width:calc(var(--sz,86)*1vmin);max-width:600px;aspect-ratio:1;container-type:size;margin-bottom:56px}
+#fr{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 38%,var(--bg1),var(--bg2) 72%);box-shadow:0 0 40px rgba(240,200,100,.25)}
+#bg{position:absolute;inset:0;z-index:1}
+#cv{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.t{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;text-align:center;color:var(--tx);z-index:2;line-height:1.3}
+[data-lang=en] .t{font-family:Georgia,serif}
+#hij,#np{display:flex;direction:rtl;gap:1.3cqw;align-items:center;color:var(--gl)}
+[data-lang=en] #hij,[data-lang=en] #np{direction:ltr}
+#hij{top:28.5%;font-size:4.6cqw}
+#greg{top:35.5%;font-size:4.2cqw;color:var(--gl);font-family:inherit}
+#loc{top:59.5%;font-size:3.6cqw;line-height:1.8;max-width:68cqw;overflow:hidden;text-overflow:ellipsis;font-family:'Noto Nastaliq Urdu','Noor Nastaliq',serif}
+[data-lang=en] #loc{font-family:Georgia,serif;line-height:1.3;top:60.5%}
+
+/* موسم بیج: حتمی درستگی - بڑا، واضح، بغیر کسی فریم کے اور بالکل درمیان میں */
+#wx{
+    top: 67%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 6cqw;
+    color: var(--gl);
+    background: none !important;
+    border: none !important;
+    padding: 0 !important;
+    text-shadow: 0 2px 5px rgba(0,0,0,0.8);
+    position: absolute;
+    width: auto;
+}
+
+#np{top:77.5%;font-size:4.6cqw}
+#npt{color:var(--tx);font-weight:700;direction:ltr}
+#dg{top:35%;display:none;align-items:center;gap:1.4cqw;direction:ltr;font:800 17cqw/1 Orbitron,'Segoe UI',Roboto,sans-serif}
+#dg b{font:600 4cqw sans-serif;align-self:flex-end;margin-bottom:1.5cqw;color:var(--gl)}
+#dg i{font-style:normal}
+[data-mode=digital] #dg{display:flex}
+[data-mode=digital] #hij{top:17.5%}[data-mode=digital] #greg{top:24.5%}
+[data-mode=digital] #loc{top:61.5%}[data-mode=digital] #wx{top:69.5%}[data-mode=digital] #np{top:78%}
+[data-ds="0"] #dg span{color:var(--tx);text-shadow:0 0 1.2cqw var(--ac),0 0 3.5cqw var(--ac)}
+[data-ds="1"] #dg{font-size:14cqw}
+[data-ds="1"] #dg span{background:linear-gradient(#1f3a38 50%,#142120 50%);border:.35cqw solid var(--g1);border-radius:2cqw;padding:1.2cqw 1.8cqw;color:#F6DE9B;box-shadow:0 1cqw 2cqw rgba(0,0,0,.5)}
+[data-ds="2"] #dg span{background:linear-gradient(var(--g0),var(--g1));-webkit-background-clip:text;background-clip:text;color:transparent}
+[data-ds="2"] #dg i{color:var(--g0)}
+[data-ds="3"] #dg{font-family:Rajdhani,sans-serif;font-size:23cqw}
+[data-ds="3"] #dg span{color:var(--tx);text-shadow:0 0 2cqw var(--ac)}
+[data-ds="4"] #dg{font-family:'Playfair Display',serif;font-size:19cqw}
+[data-ds="4"] #dg span,[data-ds="4"] #dg i{color:var(--i)}
+[data-ds="5"] #dg{font-family:'Noto Nastaliq Urdu',serif;font-size:14cqw;line-height:1.7}
+[data-ds="5"] #dg span,[data-ds="5"] #dg i{color:var(--i)}
+
+/* عام صارفین کا کنٹرول پینل - بالکل سادہ اور چھپا ہوا */
+#ctl{position:fixed;bottom:8px;left:50%;transform:translateX(-50%);display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;background:#1c1c1c;padding:8px;border-radius:10px;z-index:10;width:94vw;max-width:520px;max-height:38vh;overflow:auto;color:#ddd;font:12px sans-serif}
+#ctl select,#ctl input,#ctl button{font-size:12px;max-width:140px}
+
+/* ایڈمن کنٹرول پینل - مکمل طور پر الگ اور خفیہ */
+#adm{display:none;flex-direction:column;gap:8px;width:100%;align-items:center;border-top:1px solid #444;margin-top:8px;padding-top:8px;}
+.admin-section{background:#262626; padding:10px; border-radius:6px; width:100%; box-sizing:border-box;}
+.theme-slots-container{display:grid; grid-template-columns:repeat(auto-fill, minmax(130px, 1fr)); gap:8px; margin-top:6px;}
+.theme-slot{background:#3a3a3a; padding:6px; border-radius:4px; text-align:center; font-size:11px; border:1px solid #555;}
+
+/* گول دائرے کے اندر اشتہار */
+#adOverlay{position:absolute;inset:0;border-radius:50%;overflow:hidden;z-index:20;display:none;background:#000;cursor:pointer}
+#adOverlay img,#adOverlay video{width:100%;height:100%;object-fit:cover;display:none}
+#fr.ad-mode .t,#fr.ad-mode #cv,#fr.ad-mode #bg{visibility:hidden}
+
+.playlist-item{display:flex;align-items:center;gap:6px;background:#333;padding:6px 10px;border-radius:4px;margin-top:6px;font-size:12px;}
+</style>
+</head>
+<body>
+
+<div id="wrap"><div id="fr" data-mode="analog" data-ds="0" data-lang="ur">
+
+  <div id="bg"></div><canvas id="cv"></canvas>
+
+  <div class="t" id="hij"><span id="hd"></span><span id="hmn"></span><span id="hy"></span></div>
+
+  <div class="t" id="greg"></div>
+
+  <div class="t" id="dg"><span id="hh"></span><i>:</i><span id="mm"></span><b id="ap"></b></div>
+
+  <div class="t" id="loc"></div>
+
+  <div class="t" id="wx">☀️ <span id="tempDisplay">18°C</span></div>
+
+  <div class="t" id="np"><span id="npn"></span><span id="npt"></span></div>
+
+  <div id="adOverlay" onclick="stopAd()">
+    <img id="adImg" alt="Ad">
+    <video id="adVid" autoplay loop muted playsinline></video>
+  </div>
+
+</div></div>
+
+
+<div id="ctl">
+  <!-- بنیادی سیٹنگز جو عام صارف دیکھ سکتا ہے -->
+  <div style="display:flex; flex-wrap:wrap; gap:6px; justify-content:center; width:100%;">
+      <select id="lang"><option value="ur">اردو</option><option value="en">English</option></select>
+      <select id="mode"></select><select id="sty"></select><select id="thm"></select><select id="dl"></select><select id="hj"></select>
+      <label><span id="lsz"></span> <input type="range" id="sz" min="40" max="95" style="width:80px"></label>
+      <button id="gps" onclick="locate()"></button>
+  </div>
+
+  <!-- پاس ورڈ کی فیلڈ - اسی سے ایڈمن پینل کھلے گا -->
+  <input id="pin" type="password" placeholder="ایڈمن پن" style="width:100px; margin-top:8px; text-align:center;">
+
+  <!-- ایڈمن پینل جو صرف درست پاس ورڈ (1234) پر ظاہر ہوگا -->
+  <div id="adm">
+    <div class="admin-section">
+        <div style="font-weight:bold; margin-bottom:4px;">تھیم مینیجر (انفرادی تھیم کا پس منظر بدلیں)</div>
+        <div id="themeSlotsContainer" class="theme-slots-container"></div>
+        <button onclick="resetToDefaultThemes()" style="background:#555; color:#fff; border:none; padding:4px 8px; border-radius:4px; cursor:pointer; margin-top:8px; width:100%;">تمام ڈیفالٹ تھیمز بحال کریں</button>
+    </div>
+
+    <div class="admin-section">
+        <div style="font-weight:bold; margin-bottom:4px;">ڈائل کی تصاویر (ایڈمن ڈائلز)</div>
+        <span id="lup"></span> <input type="file" id="df" accept="image/*"><button id="dd"></button>
+        <div style="margin-top:4px;"><input type="file" id="bgf" accept="image/*"><button id="bgx"></button></div>
+    </div>
+    
+    <div class="admin-section">
+      <div style="font-weight:bold; margin-bottom:4px;">پلے لسٹ مینیجر (15 اشتہارات تک)</div>
+      <input type="file" id="multiAdFile" accept="image/*,video/*" onchange="addNewAdToPlaylist(this)">
+      <div id="playlistContainer" style="max-height:180px; overflow-y:auto; margin-top:8px;"></div>
+      <div style="margin-top:8px;">
+        <button onclick="clearPlaylist()" style="background:#830b0b; color:#fff; border:none; padding:4px 8px; border-radius:4px; cursor:pointer;">تمام اشتہارات ہٹائیں</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+
+<script>
+
+const $=id=>document.getElementById(id),fr=$('fr'),wrap=$('wrap'),cv=$('cv'),ctx=cv.getContext('2d');
+const TZ=Intl.DateTimeFormat().resolvedOptions().timeZone;
+
+// ===== زبانیں =====
+const STR={
+ ur:{months:['محرم الحرام','صفر المظفر','ربیع الاول','ربیع الثانی','جمادی الاولیٰ','جمادی الاخریٰ','رجب المرجب','شعبان المعظم','رمضان المبارک','شوال المکرم','ذوالقعدہ','ذوالحجہ'],
+  pr:['فجر','اشراق','ظہر','عصر','مغرب','عشاء'],ah:'ھ',loc:'لوکیشن آن کریں',sep:'، ',
+  mode:['سوئیوں والی','ڈیجیٹل'],as:['کلاسک','مکمل ہندسے','سادہ'],ds:['نیون','کارڈ','سنہری','ہندسی','سیرف','اردو ہندسے'],
+  dn:['نقشِ ستارہ','محراب','ہلال','عنابی','سیاہ و سنہری','سادہ زمردی','سادہ سیاہ','سادہ کریم','کریم ستارہ','sada asmani'],
+  bg0:'ڈائل کا اپنا نقش',me:'میری تصویر',ad:'ایڈمن ڈائل',
+  hj:'ہجری',hja:'ہجری: خودکار',sz:'سائز',gps:'📍 لوکیشن',rm:'تصویر ہٹائیں',pin:'ایڈمن پن',up:'ڈائل اپلوڈ',del:'یہ ڈائل ہٹائیں'},
+ en:{months:['Muharram','Safar',"Rabi' al-Awwal","Rabi' al-Thani",'Jumada al-Awwal','Jumada al-Thani','Rajab',"Sha'ban",'Ramadan','Shawwal',"Dhu al-Qadah","Dhu al-Hijjah"],
+  pr:['Fajr','Ishraq','Dhuhr','Asr','Maghrib','Isha'],ah:' AH',loc:'Turn on location',sep:', ',
+  mode:['Analog','Digital'],as:['Classic','Full numerals','Minimal'],ds:['Neon','Cards','Golden','Techno','Serif','Urdu numerals'],
+  dn:['Star lattice','Mihrab','Crescent','Burgundy','Black & gold','Plain emerald','Plain black','Plain cream','Cream star','Plain sky'],
+  bg0:'Dial pattern',me:'My photo',ad:'Admin dial',
+  hj:'Hijri',hja:'Hijri: auto',sz:'Size',gps:'📍 Location',rm:'Remove photo',pin:'Admin PIN',up:'Upload dial',del:'Delete this dial'}};
+
+const SVG=(w,h,i)=>`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}'>${i}</svg>`)}")`;
+const ST=c=>SVG(64,64,`<g fill='none' stroke='${c}' stroke-opacity='.28'><rect x='14' y='14' width='36' height='36'/><rect x='14' y='14' width='36' height='36' transform='rotate(45 32 32)'/></g>`);
+const ARCH=SVG(48,64,`<g fill='none' stroke='#DCE6FF'><path d='M6 64V32Q6 10 24 0Q42 10 42 32V64' stroke-opacity='.25'/><path d='M12 64V34Q12 16 24 8Q36 16 36 34V64' stroke-opacity='.15'/></g>`);
+const MOON=SVG(56,56,`<mask id='m'><rect width='56' height='56' fill='#fff'/><circle cx='33' cy='24' r='9'/></mask><circle cx='28' cy='28' r='10' fill='#F6DE9B' fill-opacity='.25' mask='url(#m)'/>`);
+const FLW=SVG(40,40,`<g fill='none' stroke='#F6DE9B' stroke-opacity='.25'><circle cx='20' cy='20' r='20'/><circle cx='0' cy='0' r='20'/><circle cx='40' cy='0' r='20'/><circle cx='0' cy='40' r='20'/><circle cx='40' cy='40' r='20'/></g>`);
+const DK={tx:'#fff',m:'#FFF6D8',tr:'rgba(255,255,255,.1)',wb:'rgba(0,0,0,.35)'};
+const LT={m:'#2B2111',tr:'rgba(0,0,0,.1)',wb:'rgba(255,255,255,.55)'};
+const GD=['#F6DE9B','#B98A2E'],GL=['#D4A62F','#8A6414'];
+const CR={...LT,tx:'#23301F',bg:['#FFF8E1','#EBD9A3'],g:GL,i:'#6B4C0E',gl:'#5A4210',ac:'#0E9F74'};
+const D_DEFAULT=[
+ {...DK,bg:['#0f4a3f','#031a15'],g:GD,i:'#F6DE9B',gl:'#F6E7B4',ac:'#3EF2C4',p:[ST('#F6DE9B'),'12cqw']},
+ {...DK,bg:['#1b2f66','#070d24'],g:['#EEF3FF','#9FB0D6'],i:'#EEF3FF',gl:'#DDE6FA',ac:'#7FD3FF',p:[ARCH,'9cqw']},
+ {...DK,bg:['#3a1f5c','#0d0620'],g:GD,i:'#F6DE9B',gl:'#F6E7B4',ac:'#C9A8FF',p:[MOON,'10cqw']},
+ {...DK,bg:['#5a1530','#1a040d'],g:GD,i:'#F6DE9B',gl:'#F6E7B4',ac:'#FFB36B',p:[FLW,'8cqw']},
+ {...DK,bg:['#2a2a2a','#050505'],g:['#F0CF70','#A67C1E'],i:'#F0CF70',gl:'#F3E3A0',ac:'#8DF08B',p:[ST('#F0CF70'),'16cqw']},
+ {...DK,bg:['#0f4a3f','#031a15'],g:GD,i:'#F6DE9B',gl:'#F6E7B4',ac:'#3EF2C4'},
+ {...DK,bg:['#262626','#050505'],g:['#F0CF70','#A67C1E'],i:'#F0CF70',gl:'#F3E3A0',ac:'#8DF08B'},
+ {...CR},
+ {...CR,p:[ST('#8A6414'),'12cqw']},
+ {...LT,tx:'#14243F',bg:['#F3F9FF','#C9DDF2'],g:['#8FA9C9','#4A6A93'],i:'#1E3A66',gl:'#2B4A78',ac:'#0A8F6A'}];
+
+let D = JSON.parse(JSON.stringify(D_DEFAULT));
+const MP='radial-gradient(circle closest-side,transparent 66%,#000 85%)',MH='radial-gradient(circle closest-side,rgba(0,0,0,.35) 55%,#000 90%)';
+
+const HOFF=0;
+const RED='#FF4545';
+const ADMIN_PIN='1234';
+const HAN=['pk','in','bd','af'];
+const MK={sr:20,zw:10,ss:20,end:2};   // مکروہ اوقات (منٹ)
+
+// ===== اوقات =====
+const p2m=s=>{const m=s.match(/(\d+):(\d+)/);return+m[1]*60+ +m[2]};
+let T={fajr:333,sunrise:418,dhuhr:725,asr:933,maghrib:1028,isha:1111},SG=[],NP=[],lastK='',retry=0;
+let G={lat:24.8607,lng:67.0011,cc:'pk'};
+
+function build(){
+ const ishraq=T.sunrise+20;
+ SG=[[T.fajr,T.sunrise,MK.end],[T.sunrise,ishraq,99],[ishraq,T.dhuhr-MK.zw,0],[T.dhuhr-MK.zw,T.dhuhr,99],
+  [T.dhuhr,T.asr,MK.end],[T.asr,T.maghrib,MK.ss],[T.maghrib,T.isha,MK.end],[T.isha,T.fajr+1440,MK.end]];
+ NP=[[0,T.fajr],[1,ishraq],[2,T.dhuhr],[3,T.asr],[4,T.maghrib],[5,T.isha]];
+}
+const put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+async function load(){
+ const d=new Date(),k=d.toDateString()+G.lat.toFixed(2)+G.lng.toFixed(2);
+ if(k===lastK||Date.now()<retry)return;lastK=k;
+ try{const z=n=>String(n).padStart(2,'0'),hf=HAN.includes(G.cc);
+  const r=await fetch(`https://api.aladhan.com/v1/timings/${z(d.getDate())}-${z(d.getMonth()+1)}-${d.getFullYear()}?latitude=${G.lat}&longitude=${G.lng}&school=${hf?1:0}${hf?'&method=1':''}`);
+  const t=(await r.json()).data.timings;
+  T={fajr:p2m(t.Fajr),sunrise:p2m(t.Sunrise),dhuhr:p2m(t.Dhuhr),asr:p2m(t.Asr),maghrib:p2m(t.Maghrib),isha:p2m(t.Isha)};
+  put('pct',JSON.stringify(T));build()}
+ catch(e){lastK='';retry=Date.now()+3e5}
+}
+const ur=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const f12=m=>String(Math.floor(m/60)%12||12).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+let cfg={l:TZ==='Asia/Karachi'?'ur':'en',m:'a',a:0,d:0,k:0,z:86,bg:'n',h:null,playlist:[]},S=0,dials=[],mine='';
+try{
+    const storedDials = JSON.parse(localStorage.getItem('pcd'));
+    if(storedDials && Array.isArray(storedDials)) dials = storedDials;
+    const storedCustomThemes = JSON.parse(localStorage.getItem('customThemesObject'));
+    if(storedCustomThemes && typeof storedCustomThemes === 'object'){
+        for(let idx in storedCustomThemes){
+            if(D[idx]) { D[idx].bg = storedCustomThemes[idx]; D[idx].g = storedCustomThemes[idx]; }
+        }
+    }
+    Object.assign(cfg,JSON.parse(localStorage.getItem('pcw')));
+    mine=localStorage.getItem('pcu')||'';Object.assign(G,JSON.parse(localStorage.getItem('pcg')));Object.assign(T,JSON.parse(localStorage.getItem('pct')));
+}catch(e){}
+
+if(!D[cfg.k])cfg.k=0;
+if(!Array.isArray(cfg.playlist)) cfg.playlist = [];
+build();
+const num=n=>cfg.l==='ur'?ur(n):String(n);
+const shrink=f=>new Promise(r=>{const i=new Image();i.onload=()=>{const k=Math.min(1,700/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);r(c.toDataURL('image/jpeg',.8))};i.src=URL.createObjectURL(f)});
+
+function status(n){let t=n.getHours()*60+n.getMinutes()+n.getSeconds()/60;if(t<T.fajr)t+=1440;
+ const g=SG.find(x=>t>=x[0]&&t<x[1])||SG[0];return{f:(t-g[0])/(g[1]-g[0]),red:g[1]-t<=g[2]}}
+
+function texts(n){
+ const L=STR[cfg.l],t=n.getHours()*60+n.getMinutes(),p=NP.find(x=>x[1]>t)||NP[0];
+ $('npn').textContent=L.pr[p[0]];$('npt').textContent=f12(p[1]);
+ const off=(cfg.h===null?(TZ==='Asia/Karachi'||G.cc==='pk'?-1:0):cfg.h)+HOFF;
+ try{const q=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric',month:'numeric',year:'numeric'}).formatToParts(new Date(n.getTime()+off*864e5)),g=k=>+q.find(x=>x.type===k).value;
+  $('hd').textContent=num(g('day'));$('hmn').textContent=L.months[g('month')-1];$('hy').textContent=num(g('year'))+L.ah}catch(e){}
+ $('greg').textContent=n.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+ const h=n.getHours(),dd=cfg.m==='d'&&cfg.d==5,f=v=>dd?ur(v):v;
+ $('hh').textContent=f(String(h%12||12).padStart(2,'0'));$('mm').textContent=f(String(n.getMinutes()).padStart(2,'0'));$('ap').textContent=h<12?'AM':'PM';
+}
+
+function arc(r,a,b){ctx.beginPath();ctx.arc(S/2,S/2,r,a,b)}
+function hand(a,l,w,col,tp){const c=S/2;ctx.save();ctx.translate(c,c);ctx.rotate(a);ctx.fillStyle=ctx.strokeStyle=col;ctx.shadowColor='rgba(0,0,0,.45)';ctx.shadowBlur=S*.012;
+ if(tp){ctx.beginPath();ctx.moveTo(-l*.15,-w/2);ctx.lineTo(l*.25,-w/2);ctx.lineTo(l,0);ctx.lineTo(l*.25,w/2);ctx.lineTo(-l*.15,w/2);ctx.fill()}
+ else{ctx.lineWidth=w;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-l*.15,0);ctx.lineTo(l,0);ctx.stroke()}ctx.restore()}
+
+const HS=[{h:[.27,.03],m:[.38,.02],tp:1},{h:[.25,.014],m:[.37,.01],tp:0},{h:[.24,.034],m:[.35,.022],tp:0}];
+function dial(n,th,Ri){
+ const c=S/2,s=cfg.a,gc=th.i;
+ const pt=(a,r)=>[c+Math.cos(a)*r,c+Math.sin(a)*r];
+ ctx.textAlign='center';ctx.textBaseline='middle';
+ for(let i=0;i<60;i++){const a=i*Math.PI/30-Math.PI/2,M=i%5==0;
+  if(s==2){if(M){const[x,y]=pt(a,Ri-S*.02);ctx.fillStyle=gc;ctx.beginPath();ctx.arc(x,y,S*(i%15?.008:.014),0,7);ctx.fill()}continue}
+  const[x1,y1]=pt(a,Ri),[x2,y2]=pt(a,Ri-S*(M?(s?.04:.05):.022));
+  ctx.globalAlpha=M?1:.5;ctx.strokeStyle=gc;ctx.lineWidth=S*(M?.006:.0025);ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke()}
+ ctx.globalAlpha=1;
+ if(s<2){ctx.fillStyle=gc;ctx.font='bold '+S*(s?.058:.07)+'px serif';
+  (s?[12,1,2,3,4,5,6,7,8,9,10,11]:[12,3,6,9]).forEach(h=>{const[x,y]=pt(h*Math.PI/6-Math.PI/2,Ri-S*.09);ctx.fillText(num(h),x,y)})}
+ const h=n.getHours()%12,m=n.getMinutes(),sc=n.getSeconds(),A=x=>x*2*Math.PI-Math.PI/2,H=HS[s];
+ hand(A((h+m/60)/12),S*H.h[0],S*H.h[1],th.i,H.tp);
+ hand(A((m+sc/60)/60),S*H.m[0],S*H.m[1],th.m,H.tp);
+ hand(A(sc/60),S*.4,S*.004,RED,0);
+ ctx.fillStyle=th.i;ctx.beginPath();ctx.arc(c,c,S*.018,0,7);ctx.fill();
+ ctx.fillStyle=RED;ctx.beginPath();ctx.arc(c,c,S*.007,0,7);ctx.fill();
+}
+
+function draw(){
+ if(!S)return;
+ const n=new Date(),th=D[cfg.k],c=S/2,bw=S*.022,lw=S*.016,R=c-bw-lw/2-S*.002;
+ ctx.clearRect(0,0,S,S);
+ const g=ctx.createLinearGradient(0,0,S,S);g.addColorStop(0,th.g[0]);g.addColorStop(.5,th.g[1]);g.addColorStop(1,th.g[0]);
+ ctx.strokeStyle=g;ctx.lineWidth=bw;arc(c-bw/2,0,7);ctx.stroke();
+ const st=status(n),col=st.red?RED:th.ac;
+ ctx.lineWidth=lw;ctx.strokeStyle=th.tr;arc(R,0,7);ctx.stroke();
+ ctx.strokeStyle=col;ctx.shadowColor=col;ctx.shadowBlur=S*.02;ctx.lineCap='round';
+ arc(R,-Math.PI/2,-Math.PI/2+Math.max(.002,st.f)*2*Math.PI);ctx.stroke();ctx.shadowBlur=0;ctx.lineCap='butt';
+ if(cfg.m==='a')dial(n,th,R-lw/2-S*.014);
+}
+function tick(){load();checkAd();texts(new Date());draw()}
+function rs(){S=wrap.clientWidth;const d=devicePixelRatio||1;cv.width=cv.height=S*d;ctx.setTransform(d,0,0,d,0,0)}
+
+function bgApply(){
+ const b=$('bg'),v=cfg.bg,P=D[cfg.k].p;let img=P?P[0]:'none',sz=P?P[1]:'auto',mk=MP;
+ if(v[0]=='u'&&dials[+v.slice(1)]){img=`url("${dials[+v.slice(1)]}")`;sz='cover';mk=MH}
+ else if(v=='me'&&mine){img=`url("${mine}")`;sz='cover';mk=MH}
+ else cfg.bg='n';
+ b.style.backgroundImage=img;b.style.backgroundSize=sz;b.style.backgroundPosition='center';b.style.opacity=sz=='cover'?.6:1;
+ b.style.webkitMaskImage=b.style.maskImage=mk;
+}
+function apply(){
+ const L=STR[cfg.l],th=D[cfg.k],s=fr.style,op=a=>a.map((x,i)=>`<option value="${i}">${x}</option>`).join('');
+ s.setProperty('--bg1',th.bg[0]);s.setProperty('--bg2',th.bg[1]);s.setProperty('--g0',th.g[0]);s.setProperty('--g1',th.g[1]);s.setProperty('--gl',th.gl);s.setProperty('--ac',th.ac);s.setProperty('--tx',th.tx);s.setProperty('--i',th.i);s.setProperty('--wb',th.wb);
+ wrap.style.setProperty('--sz',cfg.z);
+ fr.dataset.mode=cfg.m==='a'?'analog':'digital';fr.dataset.ds=cfg.d;fr.dataset.lang=cfg.l;
+ document.documentElement.lang=cfg.l;
+ $('mode').innerHTML=`<option value="a">${L.mode[0]}</option><option value="d">${L.mode[1]}</option>`;
+ $('thm').innerHTML=op(L.dn);$('sty').innerHTML=op(cfg.m==='a'?L.as:L.ds);
+ $('hj').innerHTML=`<option value="a">${L.hja}</option>`+[-2,-1,0,1,2].map(v=>`<option value="${v}">${L.hj} ${v>0?'+':''}${v}</option>`).join('');
+ let o=`<option value="n">${L.bg0}</option>`;
+ if(mine)o+=`<option value="me">${L.me}</option>`;
+ o+=dials.map((x,i)=>`<option value="u${i}">${L.ad} ${i+1}</option>`).join('');
+ $('dl').innerHTML=o;
+ $('lsz').textContent=L.sz;$('gps').textContent=L.gps;$('bgx').textContent=L.rm;$('pin').placeholder=L.pin;$('lup').textContent=L.up;$('dd').textContent=L.del;
+ 
+ let c='';try{c=localStorage.getItem('pcl'+cfg.l)}catch(e){}
+ $('loc').textContent=c||L.loc;
+ bgApply();
+ $('lang').value=cfg.l;$('dl').value=cfg.bg;$('sty').value=cfg[cfg.m];$('mode').value=cfg.m;$('thm').value=cfg.k;$('hj').value=cfg.h===null?'a':cfg.h;$('sz').value=cfg.z;
+ renderPlaylistUI();
+ renderThemeSlotsUI();
+ put('pcw',JSON.stringify(cfg));
+ rs();tick();
+}
+function locate(){
+ if(!navigator.geolocation)return;
+ $('loc').textContent = STR[cfg.l].loc;
+ navigator.geolocation.getCurrentPosition(async p=>{
+  G.lat=p.coords.latitude;G.lng=p.coords.longitude;
+  try{
+   for(const l of['ur','en']){
+    const r=await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&zoom=18&addressdetails=1&accept-language=${l}&lat=${G.lat}&lon=${G.lng}`),j=await r.json(),a=j.address||{};
+    if(l==='en')G.cc=a.country_code||G.cc;
+    const x=[a.road,a.suburb||a.neighbourhood||a.quarter||a.city_district,a.city||a.town||a.village||a.municipality].filter((v,i,k)=>v&&k.indexOf(v)==i).join(STR[l].sep);
+    if(x)put('pcl'+l,x)}
+  }catch(e){}
+  put('pcg',JSON.stringify(G));lastK='';retry=0;apply()},()=>{ $('loc').textContent = STR[cfg.l].loc; },{timeout:12000,enableHighAccuracy:true});
+}
+
+// ===== پلے لسٹ بیسڈ ملٹی ایڈ سسٹم (15 تک) =====
+let currentAdIndex = 0;
+let adDisplayStartTime = 0;
+let isAdShowing = false;
+
+async function addNewAdToPlaylist(input) {
+    const file = input.files[0];
+    if (!file) return;
+    input.value = '';
+    if(cfg.playlist.length >= 15) {
+        alert("آپ زیادہ سے زیادہ 15 اشتہارات شامل کر سکتے ہیں۔");
+        return;
+    }
+    const dataUrl = await shrink(file);
+    const isVideo = file.type.startsWith('video/');
+    cfg.playlist.push({
+        src: dataUrl,
+        type: isVideo ? 'video' : 'image',
+        duration: 15 // بائی ڈیفالٹ دورانیہ (سیکنڈ)
+    });
+    put('pcw', JSON.stringify(cfg));
+    renderPlaylistUI();
+}
+
+function updateAdDuration(index, val) {
+    const dur = Math.max(5, +val || 15);
+    cfg.playlist[index].duration = dur;
+    put('pcw', JSON.stringify(cfg));
+}
+
+function removeAdFromPlaylist(index) {
+    cfg.playlist.splice(index, 1);
+    if (currentAdIndex >= cfg.playlist.length) currentAdIndex = 0;
+    put('pcw', JSON.stringify(cfg));
+    renderPlaylistUI();
+}
+
+function clearPlaylist() {
+    stopAd();
+    cfg.playlist = [];
+    currentAdIndex = 0;
+    put('pcw', JSON.stringify(cfg));
+    renderPlaylistUI();
+}
+
+function renderPlaylistUI() {
+    const container = $('playlistContainer');
+    container.innerHTML = '';
+    cfg.playlist.forEach((item, index) => {
+        const div = document.createElement('div');
+        div.className = 'playlist-item';
+        div.innerHTML = `
+            <span style="flex-grow:1; font-size:12px; font-weight:bold;">${index + 1}. (${item.type.toUpperCase()})</span>
+            دورانیہ (س): <input type="number" value="${item.duration}" onchange="updateAdDuration(${index}, this.value)" style="width:45px;">
+            <button onclick="removeAdFromPlaylist(${index})" style="background:#830b0b; color:#fff; border:none; border-radius:2px; padding:2px 6px; cursor:pointer;">X</button>
+        `;
+        container.appendChild(div);
+    });
+}
+
+function showAd(index) {
+    if (!cfg.playlist || cfg.playlist.length === 0) return;
+    const item = cfg.playlist[index];
+    if (!item) return;
+
+    isAdShowing = true;
+    adDisplayStartTime = Date.now();
+    fr.classList.add('ad-mode');
+    $('adOverlay').style.display = 'block';
+
+    const img = $('adImg'), vid = $('adVid');
+    if (item.type === 'video') {
+        img.style.display = 'none';
+        vid.src = item.src;
+        vid.style.display = 'block';
+        vid.play().catch(() => {});
+    } else {
+        vid.pause();
+        vid.style.display = 'none';
+        img.src = item.src;
+        img.style.display = 'block';
+    }
+}
+
+function stopAd() {
+    isAdShowing = false;
+    const vid = $('adVid');
+    vid.pause();
+    vid.style.display = 'none';
+    $('adImg').style.display = 'none';
+    $('adOverlay').style.display = 'none';
+    fr.classList.remove('ad-mode');
+}
+
+function checkAd() {
+    if (!cfg.playlist || cfg.playlist.length === 0) {
+        if (isAdShowing) stopAd();
+        return;
+    }
+
+    const now = Date.now();
+    if (!isAdShowing) {
+        currentAdIndex = 0;
+        showAd(currentAdIndex);
+    } else {
+        const currentItem = cfg.playlist[currentAdIndex];
+        const durationMs = (currentItem ? currentItem.duration : 15) * 1000;
+        if (now - adDisplayStartTime >= durationMs) {
+            stopAd();
+            setTimeout(() => {
+                currentAdIndex = (currentAdIndex + 1) % cfg.playlist.length;
+                showAd(currentAdIndex);
+            }, 1000); // 1 سیکنڈ کا وقفہ اگلی پوسٹ کے درمیان
+        }
+    }
+}
+
+// ===== جدید تھیم مینیجر (ہر تھیم انفرادی طور پر تبدیل کریں) =====
+async function handleThemeSlotUpload(index, input) {
+    const file = input.files[0];
+    if (!file) return;
+    input.value = '';
+    const dataUrl = await shrink(file);
+    
+    let customThemes = {};
+    try {
+        customThemes = JSON.parse(localStorage.getItem('customThemesObject')) || {};
+    } catch(e){}
+    
+    customThemes[index] = [dataUrl, dataUrl];
+    localStorage.setItem('customThemesObject', JSON.stringify(customThemes));
+    
+    if(D[index]) {
+        D[index].bg = [dataUrl, dataUrl];
+        D[index].g = [dataUrl, dataUrl];
+    }
+    apply();
+}
+
+function resetSlotTheme(index) {
+    let customThemes = {};
+    try {
+        customThemes = JSON.parse(localStorage.getItem('customThemesObject')) || {};
+    } catch(e){}
+    delete customThemes[index];
+    localStorage.setItem('customThemesObject', JSON.stringify(customThemes));
+    
+    if(D_DEFAULT[index]) {
+        D[index].bg = D_DEFAULT[index].bg;
+        D[index].g = D_DEFAULT[index].g;
+        D[index].i = D_DEFAULT[index].i;
+        D[index].gl = D_DEFAULT[index].gl;
+        D[index].ac = D_DEFAULT[index].ac;
+    }
+    apply();
+}
+
+function resetToDefaultThemes() {
+    localStorage.removeItem('customThemesObject');
+    D = JSON.parse(JSON.stringify(D_DEFAULT));
+    apply();
+}
+
+function renderThemeSlotsUI() {
+    const container = $('themeSlotsContainer');
+    container.innerHTML = '';
+    STR[cfg.l].dn.forEach((name, index) => {
+        const slot = document.createElement('div');
+        slot.className = 'theme-slot';
+        slot.innerHTML = `
+            <div style="font-weight:bold; margin-bottom:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${name}</div>
+            <input type="file" accept="image/*" onchange="handleThemeSlotUpload(${index}, this)" style="width:100%; font-size:9px; margin-bottom:4px;">
+            <button onclick="resetSlotTheme(${index})" style="background:#555; color:#fff; border:none; padding:2px 4px; font-size:9px; border-radius:2px; cursor:pointer;">صاف کریں</button>
+        `;
+        container.appendChild(slot);
+    });
+}
+
+
+$('lang').onchange=e=>{cfg.l=e.target.value;apply()};
+$('mode').onchange=e=>{cfg.m=e.target.value;apply()};
+$('sty').onchange=e=>{cfg[cfg.m]=+e.target.value;apply()};
+$('thm').onchange=e=>{cfg.k=+e.target.value;apply()};
+$('dl').onchange=e=>{cfg.bg=e.target.value;apply()};
+$('hj').onchange=e=>{cfg.h=e.target.value==='a'?null:+e.target.value;apply()};
+$('sz').oninput=e=>{cfg.z=+e.target.value;apply()};
+
+$('bgf').onchange=async e=>{const f=e.target.files[0];if(!f)return;mine=await shrink(f);put('pcu',mine);cfg.bg='me';apply()};
+$('bgx').onclick=()=>{mine='';try{localStorage.removeItem('pcu')}catch(e){}$('bgf').value='';cfg.bg='n';apply()};
+$('pin').oninput=e=>{$('adm').style.display=e.target.value===ADMIN_PIN?'flex':'none'};
+$('df').onchange=async e=>{const f=e.target.files[0];if(!f)return;dials.push(await shrink(f));put('pcd',JSON.stringify(dials));cfg.bg='u'+(dials.length-1);$('df').value='';apply()};
+$('dd').onclick=()=>{if(cfg.bg[0]!='u')return;dials.splice(+cfg.bg.slice(1),1);put('pcd',JSON.stringify(dials));cfg.bg='n';apply()};
+
+new ResizeObserver(()=>{rs();draw()}).observe(wrap);
+apply();locate();setInterval(tick,1000);
+
+</script>
+
+</body>
+</html>
