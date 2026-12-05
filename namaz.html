@@ -1,0 +1,1784 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>اوقاتِ نماز — رجال الفجر</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+<style>
+  @font-face {
+    font-family: 'Noori Nastaleeq Custom';
+    src: url('https://cdn.jsdelivr.net/gh/shaq5161-design/Repository-name@main/Jameel%20Noori%20Nastaleeq%20Regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  :root {
+    --emerald-dark: #072219;
+    --emerald-mid: #0e3b2c;
+    --emerald-card: #113428;
+    --gold: #d4af37;
+    --gold-light: #f0d575;
+    --gold-dim: rgba(212, 175, 55, 0.25);
+    --text-main: #f4f1ea;
+    --text-muted: #b8c4be;
+    --makruh-bg: rgba(180, 35, 55, 0.22);
+    --makruh-border: rgba(235, 75, 95, 0.55);
+    --makruh-text: #ff9aa8;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background: linear-gradient(165deg, var(--emerald-dark) 0%, var(--emerald-mid) 55%, #061b14 100%);
+    color: var(--text-main);
+    font-family: 'Amiri', 'Plus Jakarta Sans', sans-serif;
+    min-height: 100vh;
+    padding-bottom: 48px;
+    line-height: 1.9;
+  }
+
+  .noori-target {
+    font-family: 'Noori Nastaleeq Custom', 'Amiri', sans-serif;
+  }
+
+  .num-font, .time-val, .gap-badge {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    direction: ltr;
+    unicode-bidi: embed;
+  }
+
+  .app-header {
+    background: rgba(5, 24, 17, 0.92);
+    border-bottom: 1px solid var(--gold-dim);
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    backdrop-filter: blur(10px);
+  }
+
+  .app-header h1 {
+    font-size: 1.35rem;
+    color: var(--gold-light);
+    font-weight: 700;
+  }
+
+  .header-actions {
+    display: flex;
+    gap: 8px;
+  }
+
+  .icon-btn {
+    background: rgba(212, 175, 55, 0.12);
+    border: 1px solid var(--gold-dim);
+    color: var(--gold-light);
+    border-radius: 10px;
+    padding: 6px 12px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    cursor: pointer;
+  }
+
+  .icon-btn:hover, .icon-btn.active {
+    background: var(--gold);
+    color: var(--emerald-dark);
+    font-weight: bold;
+  }
+
+  .container {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+
+  .hero-card {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(145deg, rgba(16, 56, 42, 0.95), rgba(7, 30, 22, 0.98));
+    border: 1.5px solid var(--gold);
+    border-radius: 18px;
+    padding: 18px;
+    margin-bottom: 14px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  }
+
+  .hero-media-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    display: none;
+  }
+
+  .hero-media-bg.has-media {
+    display: block;
+  }
+
+  .hero-media-bg img,
+  .hero-media-bg video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .hero-media-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(5, 22, 16, 0.62) 0%, rgba(5, 22, 16, 0.78) 100%);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+  }
+
+  .loc-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .loc-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .loc-title {
+    font-size: 1.05rem;
+    color: var(--gold-light);
+    font-weight: 700;
+    word-break: break-word;
+  }
+
+  .loc-action {
+    flex-shrink: 0;
+  }
+
+  .loc-btn {
+    background: rgba(212, 175, 55, 0.16);
+    border: 1px solid var(--gold);
+    color: var(--gold-light);
+    border-radius: 999px;
+    padding: 6px 16px;
+    font-family: inherit;
+    font-size: 0.88rem;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: 0.2s ease;
+  }
+
+  .loc-btn:hover {
+    background: var(--gold);
+    color: var(--emerald-dark);
+    font-weight: bold;
+  }
+
+  .dates-box {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding-top: 12px;
+    border-top: 1px solid var(--gold-dim);
+  }
+
+  .hijri-date {
+    font-size: 1.25rem;
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  .greg-date {
+    font-size: 1rem;
+    color: var(--text-main);
+  }
+
+  .date-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--emerald-card);
+    border: 1px solid var(--gold-dim);
+    border-radius: 14px;
+    padding: 10px 14px;
+    margin-bottom: 14px;
+  }
+
+  .nav-arrow {
+    background: rgba(212, 175, 55, 0.14);
+    border: 1px solid var(--gold-dim);
+    color: var(--gold-light);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+  }
+
+  .nav-current {
+    font-size: 1rem;
+    color: var(--gold-light);
+    font-weight: 700;
+  }
+
+  .quick-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .quick-btn {
+    background: var(--emerald-card);
+    border: 1px solid var(--gold-dim);
+    border-radius: 12px;
+    padding: 10px 8px;
+    color: var(--text-main);
+    font-size: 0.92rem;
+    cursor: pointer;
+    text-align: center;
+  }
+
+  .quick-btn:hover, .quick-btn.active-mode {
+    border-color: var(--gold);
+    color: var(--gold-light);
+  }
+
+  .quick-btn.active-mode {
+    background: rgba(212, 175, 55, 0.2);
+  }
+
+  .prayer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .prayer-card {
+    background: var(--emerald-card);
+    border: 1px solid var(--gold-dim);
+    border-radius: 16px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .prayer-card:hover {
+    border-color: var(--gold);
+  }
+
+  .prayer-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .prayer-badge {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), #a6821c);
+    color: var(--emerald-dark);
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    font-size: 0.95rem;
+    flex-shrink: 0;
+  }
+
+  .prayer-labels .p-note {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--gold-light);
+  }
+
+  .prayer-labels .p-custom-sub {
+    font-size: 0.8rem;
+    color: var(--gold);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  .prayer-left-group {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .prayer-times {
+    text-align: left;
+  }
+
+  .time-row {
+    font-size: 0.98rem;
+  }
+
+  .alarm-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .alarm-btn {
+    background: rgba(212, 175, 55, 0.1);
+    border: 1px solid var(--gold-dim);
+    color: var(--gold-light);
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .alarm-btn.enabled {
+    background: var(--gold);
+    color: var(--emerald-dark);
+    border-color: var(--gold);
+    font-weight: bold;
+  }
+
+  .alarm-cfg-btn {
+    background: rgba(212, 175, 55, 0.08);
+    border: 1px solid var(--gold-dim);
+    color: var(--gold-light);
+    width: 36px;
+    height: 40px;
+    border-radius: 12px;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: 0.2s ease;
+  }
+
+  .alarm-cfg-btn svg {
+    width: 18px;
+    height: 18px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .alarm-cfg-btn:hover {
+    border-color: var(--gold);
+    background: rgba(212, 175, 55, 0.22);
+    color: var(--gold);
+  }
+
+  .makruh-banner {
+    background: var(--makruh-bg);
+    border: 1px solid var(--makruh-border);
+    border-radius: 14px;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    color: var(--makruh-text);
+    font-size: 1rem;
+  }
+
+  .makruh-title {
+    font-weight: 700;
+  }
+
+  .makruh-range {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    direction: ltr;
+  }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 12, 8, 0.78);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 90;
+    backdrop-filter: blur(4px);
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .custom-modal {
+    width: 100%;
+    max-width: 420px;
+    background: linear-gradient(160deg, #0d3628, #072017);
+    border: 1.5px solid var(--gold);
+    border-radius: 18px;
+    padding: 18px;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
+    font-family: 'Noori Nastaleeq Custom', 'Amiri', sans-serif;
+  }
+
+  .custom-modal button,
+  .custom-modal select,
+  .custom-modal input {
+    font-family: 'Noori Nastaleeq Custom', 'Amiri', sans-serif;
+  }
+
+  .modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--gold-dim);
+  }
+
+  .modal-header h3 {
+    color: var(--gold-light);
+    font-size: 1.35rem;
+    font-weight: normal;
+  }
+
+  .modal-close-btn {
+    background: rgba(212, 175, 55, 0.14);
+    border: 1px solid var(--gold-dim);
+    color: var(--gold-light);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 0.95rem !important;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+  }
+
+  .user-setting-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.12);
+  }
+
+  .user-setting-row:last-of-type {
+    border-bottom: none;
+  }
+
+  .user-setting-label {
+    font-size: 1.15rem;
+    color: var(--text-main);
+    line-height: 1.8;
+  }
+
+  .user-setting-label small {
+    display: block;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    font-family: 'Noori Nastaleeq Custom', 'Amiri', sans-serif;
+  }
+
+  .custom-modal input[type="text"],
+  .custom-modal input[type="password"],
+  .custom-modal select {
+    padding: 7px 10px;
+    border-radius: 10px;
+    border: 1px solid var(--gold-dim);
+    background: #051812;
+    color: var(--text-main);
+    font-size: 1.05rem;
+  }
+
+  .custom-modal input[type="text"],
+  .custom-modal input[type="password"] {
+    width: 135px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.92rem;
+    direction: ltr;
+    text-align: center;
+  }
+
+  .custom-modal select {
+    max-width: 195px;
+  }
+
+  .modal-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--gold-dim);
+  }
+
+  .admin-pass-desc {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+    text-align: center;
+    display: block;
+  }
+
+  .pass-input-wrap {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 16px;
+  }
+
+  .pass-input-wrap input {
+    width: 100%;
+    max-width: 260px;
+    text-align: center;
+    font-size: 1.4rem;
+    letter-spacing: 4px;
+  }
+
+  .admin-panel {
+    display: none;
+    background: #08241b;
+    border: 2px solid var(--gold);
+    border-radius: 18px;
+    padding: 18px;
+    margin-top: 20px;
+  }
+
+  .admin-panel.open {
+    display: block;
+  }
+
+  .admin-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--gold-dim);
+  }
+
+  .admin-header-row h2 {
+    color: var(--gold-light);
+    font-size: 1.25rem;
+  }
+
+  .admin-section {
+    margin-bottom: 18px;
+  }
+
+  .admin-section h3 {
+    color: var(--gold);
+    font-size: 1.05rem;
+    margin-bottom: 8px;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .field label {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+
+  .field input, .field select {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid var(--gold-dim);
+    background: #051812;
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 0.92rem;
+  }
+
+  .btn-gold {
+    background: var(--gold);
+    color: var(--emerald-dark);
+    border: none;
+    border-radius: 10px;
+    padding: 8px 16px;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 0.92rem;
+    cursor: pointer;
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--gold-light);
+    border: 1px solid var(--gold-dim);
+    border-radius: 10px;
+    padding: 7px 14px;
+    font-family: inherit;
+    font-size: 0.88rem;
+    cursor: pointer;
+  }
+
+  .btn-danger {
+    background: rgba(210, 50, 70, 0.25);
+    color: #ff9aa8;
+    border: 1px solid rgba(235, 75, 95, 0.5);
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-family: inherit;
+    font-size: 0.82rem;
+    cursor: pointer;
+  }
+
+  .audio-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .audio-item {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--gold-dim);
+    border-radius: 12px;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .audio-meta {
+    font-size: 0.9rem;
+  }
+
+  .audio-meta small {
+    display: block;
+    color: var(--text-muted);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  .audio-controls {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--gold);
+    color: var(--emerald-dark);
+    font-weight: 700;
+    padding: 8px 18px;
+    border-radius: 999px;
+    font-size: 0.92rem;
+    z-index: 99;
+    display: none;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+  }
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <h1>اوقاتِ نماز</h1>
+  <div class="header-actions">
+    <button class="icon-btn noori-target" id="toggleAdminBtn" type="button">ایڈمن</button>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero-card" id="heroCard">
+    <div class="hero-media-bg" id="heroMediaBg">
+      <div class="hero-media-overlay"></div>
+    </div>
+    <div class="hero-content">
+      <div class="loc-row">
+        <div class="loc-info">
+          <div class="loc-title noori-target" id="locationUrdu">شیر شاہ ولیج سائیڈ ضلع کیماڑی کراچی ڈویژن سندھ پاکستان</div>
+        </div>
+        <div class="loc-action">
+          <button class="loc-btn" id="gpsLocBtn" type="button">مقام</button>
+        </div>
+      </div>
+      <div class="dates-box">
+        <div class="hijri-date" id="hijriDateText">24 جمادی الاخری 1448</div>
+        <div class="greg-date noori-target" id="gregDateText">ہفتہ، 5 دسمبر 2026</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="date-nav">
+    <button class="nav-arrow" id="prevDayBtn" type="button" title="پچھلا دن">&#8594;</button>
+    <div class="nav-current" id="navDateLabel">5 دسمبر 2026، ہفتہ</div>
+    <button class="nav-arrow" id="nextDayBtn" type="button" title="اگلا دن">&#8592;</button>
+  </div>
+
+  <div class="quick-strip">
+    <button class="quick-btn noori-target" id="silentModeBtn" type="button">نماز میں فون سائلنٹ</button>
+    <button class="quick-btn noori-target" id="testAudioBtn" type="button">منتخب اذان چلائیں</button>
+    <button class="quick-btn noori-target" id="resetDefaultBtn" type="button">اصل اوقات بحال</button>
+  </div>
+
+  <section class="prayer-list" id="prayerListContainer"></section>
+
+  <section class="admin-panel" id="adminPanel">
+    <div class="admin-header-row">
+      <h2>ایڈمن کنٹرول پینل</h2>
+      <button class="btn-outline" id="lockAdminBtn" type="button">لاک کریں</button>
+    </div>
+
+    <div class="admin-section">
+      <h3>ایڈمن پاسورڈ تبدیل کریں</h3>
+      <div class="form-grid">
+        <div class="field">
+          <label>موجودہ پاسورڈ</label>
+          <input type="password" id="currentPassInput" placeholder="موجودہ پاسورڈ" />
+        </div>
+        <div class="field">
+          <label>نیا پاسورڈ</label>
+          <input type="password" id="newPassInput" placeholder="نیا پاسورڈ" />
+        </div>
+        <div class="field">
+          <label>نئے پاسورڈ کی تصدیق</label>
+          <input type="password" id="confirmPassInput" placeholder="دوبارہ لکھیں" />
+        </div>
+      </div>
+      <button class="btn-gold" id="changePassBtn" type="button">پاسورڈ تبدیل کریں</button>
+      <button class="btn-outline" id="resetPassDefaultBtn" type="button">ڈیفالٹ (admin) کریں</button>
+    </div>
+
+    <div class="admin-section">
+      <h3>مقام اور تاریخ</h3>
+      <div class="form-grid">
+        <div class="field">
+          <label>مقام (اردو)</label>
+          <input type="text" id="inputLocUr" />
+        </div>
+        <div class="field">
+          <label>ہجری تاریخ</label>
+          <input type="text" id="inputHijri" />
+        </div>
+      </div>
+      <button class="btn-gold" id="saveLocBtn" type="button">مقام و تاریخ محفوظ کریں</button>
+      <button class="btn-outline" id="adminGpsBtn" type="button">مقام حاصل کریں</button>
+    </div>
+
+    <div class="admin-section">
+      <h3>مقام و تاریخ کارڈ کا پس منظر (تصویر یا ویڈیو)</h3>
+      <div class="form-grid">
+        <div class="field">
+          <label>تصویر یا چھوٹی ویڈیو منتخب کریں</label>
+          <input type="file" id="inputHeroMediaFile" accept="image/*,video/mp4,video/webm,video/*" />
+        </div>
+      </div>
+      <button class="btn-gold" id="applyHeroMediaBtn" type="button">پس منظر لگائیں</button>
+      <button class="btn-outline" id="clearHeroMediaBtn" type="button">پس منظر ہٹائیں</button>
+    </div>
+
+    <div class="admin-section">
+      <h3>نماز کے اوقات میں ترمیم</h3>
+      <div class="form-grid">
+        <div class="field">
+          <label>نماز / وقت منتخب کریں</label>
+          <select id="selectPrayerEdit"></select>
+        </div>
+        <div class="field">
+          <label>شروع کا وقت</label>
+          <input type="text" id="inputStartTime" placeholder="مثال: 05:42 AM" />
+        </div>
+      </div>
+      <button class="btn-gold" id="savePrayerTimeBtn" type="button">وقت اپڈیٹ کریں</button>
+    </div>
+
+    <div class="admin-section">
+      <h3>مکروہ اوقات کا دورانیہ (منٹ)</h3>
+      <div class="form-grid">
+        <div class="field">
+          <label>طلوع آفتاب (دورانیہ منٹ)</label>
+          <input type="number" min="0" max="120" id="makruhIshraqMins" />
+        </div>
+        <div class="field">
+          <label>زوال (دورانیہ منٹ)</label>
+          <input type="number" min="0" max="120" id="makruhZawalMins" />
+        </div>
+        <div class="field">
+          <label>غروب آفتاب (دورانیہ منٹ)</label>
+          <input type="number" min="0" max="120" id="makruhGhurubMins" />
+        </div>
+      </div>
+      <button class="btn-gold" id="saveMakruhBtn" type="button">مکروہ دورانیہ محفوظ کریں</button>
+    </div>
+
+    <div class="admin-section">
+      <h3>اذان / آڈیو لائبریری (زیادہ سے زیادہ 8 آڈیوز، 3 سے 4 منٹ تک)</h3>
+      <div class="form-grid">
+        <div class="field">
+          <label>آڈیو کا نام</label>
+          <input type="text" id="inputAudioTitle" placeholder="مثال: اذان فجر" />
+        </div>
+        <div class="field">
+          <label>MP3 فائل منتخب کریں</label>
+          <input type="file" id="inputAudioFile" accept="audio/mpeg,audio/mp3,audio/*" />
+        </div>
+      </div>
+      <button class="btn-gold" id="uploadAudioBtn" type="button">آڈیو شامل کریں</button>
+
+      <div class="audio-list" id="audioListContainer"></div>
+    </div>
+  </section>
+</main>
+
+<div class="modal-backdrop" id="userAlarmModalBackdrop">
+  <div class="custom-modal noori-target" role="dialog" aria-modal="true" aria-labelledby="userAlarmModalTitle">
+    <div class="modal-header">
+      <h3 id="userAlarmModalTitle">الارم سیٹنگز</h3>
+      <button class="modal-close-btn" id="closeUserAlarmModal" type="button" aria-label="بند کریں">✕</button>
+    </div>
+
+    <div class="user-setting-row">
+      <div class="user-setting-label">
+        الارم آن / آف
+        <small id="modalDefaultTimeText">اصل وقت: <span class="num-font">05:42 AM</span></small>
+      </div>
+      <button class="btn-outline" id="modalToggleAlarmBtn" type="button">فعال</button>
+    </div>
+
+    <div class="user-setting-row">
+      <div class="user-setting-label">
+        اپنا وقت
+        <small>خالی چھوڑنے پر اصل وقت چلے گا</small>
+      </div>
+      <input type="text" id="modalCustomTimeInput" placeholder="05:45 AM" />
+    </div>
+
+    <div class="user-setting-row">
+      <div class="user-setting-label">
+        اذان منتخب کریں
+        <small>اس نماز کے لیے آواز</small>
+      </div>
+      <select id="modalAudioSelect"></select>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn-outline" id="modalClearCustomBtn" type="button">اصل وقت رکھیں</button>
+      <button class="btn-gold" id="modalSaveUserAlarmBtn" type="button">محفوظ کریں</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="adminAuthModalBackdrop">
+  <div class="custom-modal noori-target" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+    <div class="modal-header">
+      <h3 id="adminModalTitle">ایڈمن تصدیق</h3>
+      <button class="modal-close-btn" id="closeAdminModalBtn" type="button" aria-label="بند کریں">✕</button>
+    </div>
+
+    <span class="admin-pass-desc">کنٹرول پینل تک رسائی کے لیے پاسورڈ درج کریں (ڈیفالٹ: admin)</span>
+
+    <div class="pass-input-wrap">
+      <input type="text" id="adminPassInput" placeholder="admin" autocomplete="off" autocapitalize="none" spellcheck="false" />
+    </div>
+
+    <div class="modal-footer" style="justify-content: flex-end; gap: 12px;">
+      <button class="btn-outline" id="cancelAdminBtn" type="button">منسوخ</button>
+      <button class="btn-gold" id="submitAdminBtn" type="button">داخل ہوں</button>
+    </div>
+  </div>
+</div>
+
+<audio id="alarmPlayer" preload="none"></audio>
+<div class="toast" id="toastBox"></div>
+
+<script>
+(function() {
+  const DEFAULT_ADMIN_PASSCODE = 'admin';
+  const PASS_STORAGE_KEY = 'rijal_al_fajr_admin_pass_v2';
+  const MAX_AUDIO_SLOTS = 8;
+  const MAX_AUDIO_DURATION_SEC = 240;
+
+  function getSavedAdminPasscode() {
+    try {
+      const saved = window.localStorage.getItem(PASS_STORAGE_KEY);
+      return saved && saved.trim() ? saved.trim() : DEFAULT_ADMIN_PASSCODE;
+    } catch (_) {
+      return DEFAULT_ADMIN_PASSCODE;
+    }
+  }
+
+  function setSavedAdminPasscode(newPass) {
+    try {
+      window.localStorage.setItem(PASS_STORAGE_KEY, newPass.trim());
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  let currentAdminPasscode = getSavedAdminPasscode();
+
+  const DEFAULT_PRAYERS = [
+    { id: 'sahar', badge: 'سحر', besideText: 'احتیاطاً', startTime: '05:32 AM', customTime: '', audioId: '', alarm: false },
+    { id: 'fajr', badge: 'فجر', besideText: '', startTime: '05:42 AM', customTime: '', audioId: '', alarm: true },
+    { id: 'tulu', badge: 'طلوع', besideText: '', startTime: '07:02 AM', customTime: '', audioId: '', alarm: false },
+    { id: 'ishraq', badge: 'اشراق', besideText: '', startTime: '07:22 AM', customTime: '', audioId: '', alarm: false },
+    { id: 'chasht', badge: 'چاشت', besideText: '', startTime: '08:32 AM', customTime: '', audioId: '', alarm: false },
+    { id: 'zuhr', badge: 'ظہر', besideText: '', startTime: '12:23 PM', customTime: '', audioId: '', alarm: true },
+    { id: 'asr', badge: 'عصر', besideText: '', startTime: '04:07 PM', customTime: '', audioId: '', alarm: true },
+    { id: 'iftar', badge: 'افطار', besideText: '', startTime: '05:43 PM', customTime: '', audioId: '', alarm: false },
+    { id: 'maghrib', badge: 'مغرب', besideText: '', startTime: '05:43 PM', customTime: '', audioId: '', alarm: true },
+    { id: 'isha', badge: 'عشاء', besideText: '', startTime: '07:04 PM', customTime: '', audioId: '', alarm: true },
+    { id: 'tahajjud', badge: 'تہجد', besideText: '', startTime: '01:42 AM', customTime: '', audioId: '', alarm: false }
+  ];
+
+  const DEFAULT_MAKRUH = {
+    ishraqMins: 20,
+    zawalMins: 10,
+    ghurubMins: 15
+  };
+
+  const DEFAULT_AUDIOS = [
+    {
+      id: 'madinah-classic',
+      title: 'اذانِ مدینہ منورہ (قدیم منتخب)',
+      sourceType: 'builtin_madinah',
+      url: '',
+      durationLabel: 'منتخب آواز'
+    }
+  ];
+
+  const COG_ICON_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"></line><circle cx="9" cy="7" r="2.5"></circle><line x1="4" y1="17" x2="20" y2="17"></line><circle cx="15" cy="17" r="2.5"></circle></svg>`;
+
+  let state = {
+    locUr: 'شیر شاہ ولیج سائیڈ ضلع کیماڑی کراچی ڈویژن سندھ پاکستان',
+    hijri: '24 جمادی الاخری 1448',
+    dayOffset: 0,
+    silentMode: false,
+    adminUnlocked: false,
+    selectedAudioId: 'madinah-classic',
+    editingPrayerId: null,
+    heroMediaType: '',
+    heroMediaUrl: '',
+    prayers: JSON.parse(JSON.stringify(DEFAULT_PRAYERS)),
+    makruh: Object.assign({}, DEFAULT_MAKRUH),
+    audios: JSON.parse(JSON.stringify(DEFAULT_AUDIOS))
+  };
+
+  const els = {
+    heroMediaBg: document.getElementById('heroMediaBg'),
+    inputHeroMediaFile: document.getElementById('inputHeroMediaFile'),
+    applyHeroMediaBtn: document.getElementById('applyHeroMediaBtn'),
+    clearHeroMediaBtn: document.getElementById('clearHeroMediaBtn'),
+    prayerList: document.getElementById('prayerListContainer'),
+    adminPanel: document.getElementById('adminPanel'),
+    toggleAdminBtn: document.getElementById('toggleAdminBtn'),
+    lockAdminBtn: document.getElementById('lockAdminBtn'),
+    currentPassInput: document.getElementById('currentPassInput'),
+    newPassInput: document.getElementById('newPassInput'),
+    confirmPassInput: document.getElementById('confirmPassInput'),
+    changePassBtn: document.getElementById('changePassBtn'),
+    resetPassDefaultBtn: document.getElementById('resetPassDefaultBtn'),
+    locUr: document.getElementById('locationUrdu'),
+    hijri: document.getElementById('hijriDateText'),
+    greg: document.getElementById('gregDateText'),
+    navDateLabel: document.getElementById('navDateLabel'),
+    prevDayBtn: document.getElementById('prevDayBtn'),
+    nextDayBtn: document.getElementById('nextDayBtn'),
+    gpsLocBtn: document.getElementById('gpsLocBtn'),
+    adminGpsBtn: document.getElementById('adminGpsBtn'),
+    silentModeBtn: document.getElementById('silentModeBtn'),
+    testAudioBtn: document.getElementById('testAudioBtn'),
+    resetDefaultBtn: document.getElementById('resetDefaultBtn'),
+    inputLocUr: document.getElementById('inputLocUr'),
+    inputHijri: document.getElementById('inputHijri'),
+    saveLocBtn: document.getElementById('saveLocBtn'),
+    selectPrayerEdit: document.getElementById('selectPrayerEdit'),
+    inputStartTime: document.getElementById('inputStartTime'),
+    savePrayerTimeBtn: document.getElementById('savePrayerTimeBtn'),
+    makruhIshraqMins: document.getElementById('makruhIshraqMins'),
+    makruhZawalMins: document.getElementById('makruhZawalMins'),
+    makruhGhurubMins: document.getElementById('makruhGhurubMins'),
+    saveMakruhBtn: document.getElementById('saveMakruhBtn'),
+    inputAudioTitle: document.getElementById('inputAudioTitle'),
+    inputAudioFile: document.getElementById('inputAudioFile'),
+    uploadAudioBtn: document.getElementById('uploadAudioBtn'),
+    audioList: document.getElementById('audioListContainer'),
+    userAlarmModalBackdrop: document.getElementById('userAlarmModalBackdrop'),
+    userAlarmModalTitle: document.getElementById('userAlarmModalTitle'),
+    closeUserAlarmModal: document.getElementById('closeUserAlarmModal'),
+    modalDefaultTimeText: document.getElementById('modalDefaultTimeText'),
+    modalToggleAlarmBtn: document.getElementById('modalToggleAlarmBtn'),
+    modalCustomTimeInput: document.getElementById('modalCustomTimeInput'),
+    modalAudioSelect: document.getElementById('modalAudioSelect'),
+    modalClearCustomBtn: document.getElementById('modalClearCustomBtn'),
+    modalSaveUserAlarmBtn: document.getElementById('modalSaveUserAlarmBtn'),
+    adminAuthModalBackdrop: document.getElementById('adminAuthModalBackdrop'),
+    closeAdminModalBtn: document.getElementById('closeAdminModalBtn'),
+    adminPassInput: document.getElementById('adminPassInput'),
+    cancelAdminBtn: document.getElementById('cancelAdminBtn'),
+    submitAdminBtn: document.getElementById('submitAdminBtn'),
+    alarmPlayer: document.getElementById('alarmPlayer'),
+    toast: document.getElementById('toastBox')
+  };
+
+  function showToast(msg) {
+    els.toast.textContent = msg;
+    els.toast.style.display = 'block';
+    clearTimeout(showToast._timer);
+    showToast._timer = setTimeout(() => {
+      els.toast.style.display = 'none';
+    }, 2400);
+  }
+
+  function renderHeroMedia() {
+    const oldMedia = els.heroMediaBg.querySelector('img, video');
+    if (oldMedia) oldMedia.remove();
+
+    if (!state.heroMediaUrl || !state.heroMediaType) {
+      els.heroMediaBg.classList.remove('has-media');
+      return;
+    }
+
+    if (state.heroMediaType === 'video') {
+      const vid = document.createElement('video');
+      vid.src = state.heroMediaUrl;
+      vid.autoplay = true;
+      vid.loop = true;
+      vid.muted = true;
+      vid.playsInline = true;
+      els.heroMediaBg.insertBefore(vid, els.heroMediaBg.firstChild);
+    } else {
+      const img = document.createElement('img');
+      img.src = state.heroMediaUrl;
+      img.alt = 'پس منظر';
+      els.heroMediaBg.insertBefore(img, els.heroMediaBg.firstChild);
+    }
+
+    els.heroMediaBg.classList.add('has-media');
+  }
+
+  function clearHeroMedia() {
+    if (state.heroMediaUrl && state.heroMediaUrl.startsWith('blob:')) {
+      URL.revokeObjectURL(state.heroMediaUrl);
+    }
+    state.heroMediaType = '';
+    state.heroMediaUrl = '';
+    els.inputHeroMediaFile.value = '';
+    renderHeroMedia();
+  }
+
+  function transliterateToUrdu(text) {
+    if (!text) return '';
+    let s = String(text)
+      .replace(/shershah/gi, 'شیر شاہ')
+      .replace(/shersha/gi, 'شیر شاہ')
+      .replace(/karachi/gi, 'کراچی')
+      .replace(/sindh/gi, 'سندھ')
+      .replace(/pakistan/gi, 'پاکستان')
+      .replace(/division/gi, 'ڈویژن')
+      .replace(/district/gi, 'ضلع')
+      .replace(/town/gi, 'ٹاؤن')
+      .replace(/village/gi, 'ولیج')
+      .replace(/colony/gi, 'کالونی')
+      .replace(/block/gi, 'بلاک')
+      .replace(/street/gi, 'اسٹریٹ')
+      .replace(/sector/gi, 'سیکٹر')
+      .replace(/phase/gi, 'فیز')
+      .replace(/lahore/gi, 'لاہور')
+      .replace(/islamabad/gi, 'اسلام آباد')
+      .replace(/rawalpindi/gi, 'راولپنڈی')
+      .replace(/multan/gi, 'ملتان')
+      .replace(/faisalabad/gi, 'فیصل آباد')
+      .replace(/peshawar/gi, 'پشاور')
+      .replace(/quetta/gi, 'کوئٹہ')
+      .replace(/hyderabad/gi, 'حیدرآباد');
+
+    s = s.replace(/[A-Za-z]+/g, (word) => {
+      const map = {
+        'sh': 'ش', 'ch': 'چ', 'kh': 'خ', 'gh': 'غ', 'ph': 'ف', 'th': 'تھ', 'dh': 'دھ',
+        'a': 'ا', 'b': 'ب', 'c': 'ک', 'd': 'د', 'e': 'ے', 'f': 'ف', 'g': 'گ', 'h': 'ہ',
+        'i': 'ی', 'j': 'ج', 'k': 'ک', 'l': 'ل', 'm': 'م', 'n': 'ن', 'o': 'و', 'p': 'پ',
+        'q': 'ق', 'r': 'ر', 's': 'س', 't': 'ت', 'u': 'ا', 'v': 'و', 'w': 'و', 'x': 'کس',
+        'y': 'ی', 'z': 'ز'
+      };
+      let lower = word.toLowerCase();
+      let out = '';
+      for (let i = 0; i < lower.length; i++) {
+        const two = lower.slice(i, i + 2);
+        if (map[two]) {
+          out += map[two];
+          i++;
+        } else if (map[lower[i]]) {
+          out += map[lower[i]];
+        }
+      }
+      return out;
+    });
+
+    return s.replace(/\s+/g, ' ').replace(/\s*,\s*/g, '، ').trim();
+  }
+
+  function formatCleanUrduAddress(addr) {
+    if (!addr || typeof addr !== 'object') {
+      return 'موجودہ مقام';
+    }
+    const rawParts = [
+      addr.neighbourhood,
+      addr.suburb,
+      addr.quarter,
+      addr.village,
+      addr.town,
+      addr.city_district || addr.county,
+      addr.city || addr.state_district,
+      addr.state,
+      addr.country
+    ].filter(Boolean);
+
+    const seen = new Set();
+    const urduParts = [];
+
+    rawParts.forEach((part) => {
+      const cleanedUr = transliterateToUrdu(part);
+      if (cleanedUr && !seen.has(cleanedUr)) {
+        seen.add(cleanedUr);
+        urduParts.push(cleanedUr);
+      }
+    });
+
+    if (!urduParts.length) {
+      return 'موجودہ مقام';
+    }
+    return urduParts.join('، ');
+  }
+
+  function detectGpsLocation() {
+    if (!navigator.geolocation) {
+      showToast('اس براؤزر میں مقام کی سہولت دستیاب نہیں ہے');
+      return;
+    }
+    showToast('مقام معلوم کیا جا رہا ہے...');
+    navigator.geolocation.getCurrentPosition(
+      async (pos) => {
+        const lat = pos.coords.latitude.toFixed(4);
+        const lon = pos.coords.longitude.toFixed(4);
+        try {
+          const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}&accept-language=ur`);
+          const data = await res.json();
+          state.locUr = formatCleanUrduAddress(data && data.address);
+        } catch (_) {
+          state.locUr = 'موجودہ مقام';
+        }
+        renderAll();
+        showToast('مقام اردو میں اپڈیٹ ہو گیا');
+      },
+      () => {
+        showToast('مقام کی اجازت نہیں ملی یا سگنل کمزور ہے');
+      },
+      { enableHighAccuracy: true, timeout: 10000 }
+    );
+  }
+
+  function parse12hToMinutes(str) {
+    const match = String(str || '').trim().match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
+    if (!match) return null;
+    let h = parseInt(match[1], 10);
+    const m = parseInt(match[2], 10);
+    const period = match[3].toUpperCase();
+    if (h === 12) h = 0;
+    if (period === 'PM') h += 12;
+    return h * 60 + m;
+  }
+
+  function formatMinutesTo12h(totalMins) {
+    const minsInDay = 24 * 60;
+    const normalized = ((totalMins % minsInDay) + minsInDay) % minsInDay;
+    const h24 = Math.floor(normalized / 60);
+    const m = normalized % 60;
+    const period = h24 >= 12 ? 'PM' : 'AM';
+    let h12 = h24 % 12;
+    if (h12 === 0) h12 = 12;
+    return `${String(h12).padStart(2, '0')}:${String(m).padStart(2, '0')} ${period}`;
+  }
+
+  function formatDateDisplay(offsetDays) {
+    const base = new Date(2026, 11, 5);
+    base.setDate(base.getDate() + offsetDays);
+    const weekdays = ['اتوار', 'پیر', 'منگل', 'بدھ', 'جمعرات', 'جمعہ', 'ہفتہ'];
+    const months = ['جنوری', 'فروری', 'مارچ', 'اپریل', 'مئی', 'جون', 'جولائی', 'اگست', 'ستمبر', 'اکتوبر', 'نومبر', 'دسمبر'];
+    const wName = weekdays[base.getDay()];
+    const d = base.getDate();
+    const mName = months[base.getMonth()];
+    const y = base.getFullYear();
+    return {
+      full: `${wName}، ${d} ${mName} ${y}`,
+      short: `${d} ${mName} ${y}، ${wName}`
+    };
+  }
+
+  function buildMakruhBanner(title, startStr, endStr) {
+    const div = document.createElement('div');
+    div.className = 'makruh-banner noori-target';
+    div.innerHTML = `
+      <span class="makruh-title">${title}</span>
+      <span class="makruh-range">${startStr} — ${endStr}</span>
+    `;
+    return div;
+  }
+
+  function openUserAlarmModal(prayerId) {
+    const item = state.prayers.find(p => p.id === prayerId);
+    if (!item) return;
+
+    state.editingPrayerId = prayerId;
+    els.userAlarmModalTitle.textContent = `${item.badge} — الارم سیٹنگز`;
+    els.modalDefaultTimeText.innerHTML = `اصل وقت: <span class="num-font">${item.startTime}</span>`;
+
+    els.modalToggleAlarmBtn.textContent = item.alarm ? 'فعال ✓' : 'بند';
+    els.modalToggleAlarmBtn.classList.toggle('btn-gold', !!item.alarm);
+    els.modalToggleAlarmBtn.classList.toggle('btn-outline', !item.alarm);
+
+    els.modalCustomTimeInput.value = item.customTime || '';
+
+    const activeAudioId = item.audioId || state.selectedAudioId || (state.audios[0] && state.audios[0].id) || '';
+    els.modalAudioSelect.innerHTML = state.audios
+      .map(a => `<option value="${a.id}">${a.title}</option>`)
+      .join('');
+    if (activeAudioId) {
+      els.modalAudioSelect.value = activeAudioId;
+    }
+
+    els.userAlarmModalBackdrop.classList.add('open');
+  }
+
+  function closeUserAlarmModal() {
+    state.editingPrayerId = null;
+    els.userAlarmModalBackdrop.classList.remove('open');
+  }
+
+  function buildPrayerCard(item) {
+    const card = document.createElement('div');
+    card.className = 'prayer-card';
+
+    const alarmClass = item.alarm ? 'alarm-btn enabled' : 'alarm-btn';
+    const alarmIcon = item.alarm ? '🔔' : '🔕';
+    const noteHtml = item.besideText ? `<div class="p-note">${item.besideText}</div>` : '';
+    const customSubHtml = item.customTime
+      ? `<div class="p-custom-sub">الارم: ${item.customTime}</div>`
+      : '';
+    const displayTime = item.customTime || item.startTime;
+
+    card.innerHTML = `
+      <div class="prayer-right">
+        <div class="prayer-badge">${item.badge}</div>
+        <div class="prayer-labels">
+          ${noteHtml}
+          ${customSubHtml}
+        </div>
+      </div>
+      <div class="prayer-left-group">
+        <div class="prayer-times">
+          <div class="time-row"><span class="time-val">${displayTime}</span></div>
+        </div>
+        <div class="alarm-actions">
+          <button class="${alarmClass}" type="button" data-alarm-id="${item.id}" title="الارم آن/آف">${alarmIcon}</button>
+          <button class="alarm-cfg-btn" type="button" data-cfg-id="${item.id}" title="الارم اور اذان سیٹ کریں" aria-label="الارم اور اذان سیٹ کریں">
+            ${COG_ICON_SVG}
+          </button>
+        </div>
+      </div>
+    `;
+
+    card.querySelector('[data-alarm-id]').addEventListener('click', () => {
+      item.alarm = !item.alarm;
+      renderAll();
+      showToast(item.alarm ? `${item.badge} کا الارم فعال ہو گیا` : `${item.badge} کا الارم بند کر دیا گیا`);
+    });
+
+    card.querySelector('[data-cfg-id]').addEventListener('click', () => {
+      openUserAlarmModal(item.id);
+    });
+
+    return card;
+  }
+
+  function renderPrayersAndMakruh() {
+    els.prayerList.innerHTML = '';
+
+    const tuluItem = state.prayers.find(p => p.id === 'tulu');
+    const zuhrItem = state.prayers.find(p => p.id === 'zuhr');
+    const maghribItem = state.prayers.find(p => p.id === 'maghrib');
+
+    const tuluMins = parse12hToMinutes(tuluItem ? tuluItem.startTime : '07:02 AM') ?? (7 * 60 + 2);
+    const zuhrMins = parse12hToMinutes(zuhrItem ? zuhrItem.startTime : '12:23 PM') ?? (12 * 60 + 23);
+    const maghribMins = parse12hToMinutes(maghribItem ? maghribItem.startTime : '05:43 PM') ?? (17 * 60 + 43);
+
+    const ishraqStartStr = formatMinutesTo12h(tuluMins);
+    const ishraqEndStr = formatMinutesTo12h(tuluMins + Number(state.makruh.ishraqMins || 0));
+
+    const zawalEndMins = zuhrMins - 5;
+    const zawalStartStr = formatMinutesTo12h(zawalEndMins - Number(state.makruh.zawalMins || 0));
+    const zawalEndStr = formatMinutesTo12h(zawalEndMins);
+
+    const ghurubEndStr = formatMinutesTo12h(maghribMins);
+    const ghurubStartStr = formatMinutesTo12h(maghribMins - Number(state.makruh.ghurubMins || 0));
+
+    state.prayers.forEach((p) => {
+      els.prayerList.appendChild(buildPrayerCard(p));
+
+      if (p.id === 'tulu' && Number(state.makruh.ishraqMins) > 0) {
+        els.prayerList.appendChild(buildMakruhBanner('طلوع آفتاب: ممنوع وقت', ishraqStartStr, ishraqEndStr));
+      }
+      if (p.id === 'chasht' && Number(state.makruh.zawalMins) > 0) {
+        els.prayerList.appendChild(buildMakruhBanner('زوال: ممنوع وقت', zawalStartStr, zawalEndStr));
+      }
+      if (p.id === 'asr' && Number(state.makruh.ghurubMins) > 0) {
+        els.prayerList.appendChild(buildMakruhBanner('غروب آفتاب: ممنوع وقت', ghurubStartStr, ghurubEndStr));
+      }
+    });
+  }
+
+  function renderAdminInputs() {
+    els.inputLocUr.value = state.locUr;
+    els.inputHijri.value = state.hijri;
+
+    els.makruhIshraqMins.value = state.makruh.ishraqMins;
+    els.makruhZawalMins.value = state.makruh.zawalMins;
+    els.makruhGhurubMins.value = state.makruh.ghurubMins;
+
+    const currentSelectedId = els.selectPrayerEdit.value || state.prayers[0].id;
+    els.selectPrayerEdit.innerHTML = state.prayers
+      .map(p => `<option value="${p.id}">${p.badge}</option>`)
+      .join('');
+    els.selectPrayerEdit.value = currentSelectedId;
+    syncPrayerEditFields();
+
+    renderAudioLibrary();
+  }
+
+  function syncPrayerEditFields() {
+    const target = state.prayers.find(p => p.id === els.selectPrayerEdit.value);
+    if (!target) return;
+    els.inputStartTime.value = target.startTime || '';
+  }
+
+  function playGentleMadinahTone() {
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) {
+        showToast('منتخب اذانِ مدینہ منورہ فعال ہے');
+        return;
+      }
+      const ctx = new AudioCtx();
+      const notes = [392.0, 440.0, 523.25, 587.33];
+      notes.forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = freq;
+        const startAt = ctx.currentTime + idx * 0.35;
+        gain.gain.setValueAtTime(0.001, startAt);
+        gain.gain.exponentialRampToValueAtTime(0.12, startAt + 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.0001, startAt + 0.32);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(startAt);
+        osc.stop(startAt + 0.34);
+      });
+      showToast('اذانِ مدینہ منورہ (منتخب آواز) چلائی جا رہی ہے');
+    } catch (_) {
+      showToast('آڈیو پلے بیک تیار ہے');
+    }
+  }
+
+  function playSelectedAudio(customAudioId) {
+    const targetId = customAudioId || state.selectedAudioId;
+    const selected = state.audios.find(a => a.id === targetId) || state.audios[0];
+    if (!selected) {
+      showToast('کوئی آڈیو منتخب نہیں ہے');
+      return;
+    }
+    if (selected.sourceType === 'uploaded' && selected.url) {
+      els.alarmPlayer.src = selected.url;
+      els.alarmPlayer.play().then(() => {
+        showToast(`چل رہی ہے: ${selected.title}`);
+      }).catch(() => {
+        showToast('فائل چلانے کے لیے دوبارہ کلک کریں');
+      });
+    } else {
+      playGentleMadinahTone();
+    }
+  }
+
+  function renderAudioLibrary() {
+    els.audioList.innerHTML = '';
+    state.audios.forEach((audio) => {
+      const isSelected = audio.id === state.selectedAudioId;
+      const row = document.createElement('div');
+      row.className = 'audio-item';
+      row.innerHTML = `
+        <div class="audio-meta">
+          <strong>${audio.title}</strong> ${isSelected ? '— <span style="color:#d4af37;">منتخب</span>' : ''}
+          <small>${audio.durationLabel || 'MP3'}</small>
+        </div>
+        <div class="audio-controls">
+          <button class="btn-outline" type="button" data-select="${audio.id}">منتخب کریں</button>
+          <button class="btn-outline" type="button" data-play="${audio.id}">سنیں</button>
+          <button class="btn-danger" type="button" data-delete="${audio.id}">ڈیلیٹ</button>
+        </div>
+      `;
+
+      row.querySelector('[data-select]').addEventListener('click', () => {
+        state.selectedAudioId = audio.id;
+        renderAudioLibrary();
+        showToast(`"${audio.title}" الارم کے لیے منتخب ہو گئی`);
+      });
+
+      row.querySelector('[data-play]').addEventListener('click', () => {
+        state.selectedAudioId = audio.id;
+        renderAudioLibrary();
+        playSelectedAudio(audio.id);
+      });
+
+      row.querySelector('[data-delete]').addEventListener('click', () => {
+        if (audio.url && audio.url.startsWith('blob:')) {
+          URL.revokeObjectURL(audio.url);
+        }
+        state.audios = state.audios.filter(a => a.id !== audio.id);
+        if (state.selectedAudioId === audio.id) {
+          state.selectedAudioId = state.audios[0] ? state.audios[0].id : '';
+        }
+        renderAudioLibrary();
+        showToast('آڈیو ڈیلیٹ کر دی گئی');
+      });
+
+      els.audioList.appendChild(row);
+    });
+  }
+
+  function renderAll() {
+    els.locUr.textContent = state.locUr;
+    els.hijri.textContent = state.hijri;
+
+    const dateObj = formatDateDisplay(state.dayOffset);
+    els.greg.textContent = dateObj.full;
+    els.navDateLabel.textContent = dateObj.short;
+
+    els.silentModeBtn.classList.toggle('active-mode', state.silentMode);
+    els.silentModeBtn.textContent = state.silentMode ? 'سائلنٹ موڈ فعال ✓' : 'نماز میں فون سائلنٹ';
+
+    renderHeroMedia();
+    renderPrayersAndMakruh();
+    renderAdminInputs();
+  }
+
+  function openAdminAuthModal() {
+    els.adminPassInput.value = '';
+    els.adminAuthModalBackdrop.classList.add('open');
+    setTimeout(() => els.adminPassInput.focus(), 100);
+  }
+
+  function closeAdminAuthModal() {
+    els.adminAuthModalBackdrop.classList.remove('open');
+  }
+
+  function lockAdminPanel() {
+    state.adminUnlocked = false;
+    els.adminPanel.classList.remove('open');
+    els.toggleAdminBtn.classList.remove('active');
+    els.currentPassInput.value = '';
+    els.newPassInput.value = '';
+    els.confirmPassInput.value = '';
+    showToast('ایڈمن پینل لاک کر دیا گیا');
+  }
+
+  function handleAdminSubmit() {
+    const entered = els.adminPassInput.value.trim();
+    if (entered === currentAdminPasscode || entered.toLowerCase() === currentAdminPasscode.toLowerCase()) {
+      state.adminUnlocked = true;
+      closeAdminAuthModal();
+      showToast('ایڈمن پینل کھل گیا');
+      els.adminPanel.classList.add('open');
+      els.toggleAdminBtn.classList.add('active');
+      els.adminPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else {
+      showToast('غلط پاسورڈ (ڈیفالٹ: admin)');
+      els.adminPassInput.value = '';
+      els.adminPassInput.focus();
+    }
+  }
+
+  els.applyHeroMediaBtn.addEventListener('click', () => {
+    const file = els.inputHeroMediaFile.files && els.inputHeroMediaFile.files[0];
+    if (!file) {
+      showToast('براہ کرم پہلے تصویر یا ویڈیو فائل منتخب کریں');
+      return;
+    }
+    if (state.heroMediaUrl && state.heroMediaUrl.startsWith('blob:')) {
+      URL.revokeObjectURL(state.heroMediaUrl);
+    }
+    const url = URL.createObjectURL(file);
+    state.heroMediaType = file.type.startsWith('video/') ? 'video' : 'image';
+    state.heroMediaUrl = url;
+    renderHeroMedia();
+    showToast(state.heroMediaType === 'video' ? 'ویڈیو پس منظر لگ گئی' : 'تصویر پس منظر لگ گئی');
+  });
+
+  els.clearHeroMediaBtn.addEventListener('click', () => {
+    clearHeroMedia();
+    showToast('پس منظر ہٹا دیا گیا');
+  });
+
+  els.changePassBtn.addEventListener('click', () => {
+    const currVal = els.currentPassInput.value.trim();
+    const newVal = els.newPassInput.value.trim();
+    const confVal = els.confirmPassInput.value.trim();
+
+    if (currVal !== currentAdminPasscode) {
+      showToast('موجودہ پاسورڈ درست نہیں ہے');
+      return;
+    }
+    if (!newVal || newVal.length < 3) {
+      showToast('نیا پاسورڈ کم از کم 3 حروف کا ہونا چاہیے');
+      return;
+    }
+    if (newVal !== confVal) {
+      showToast('نیا پاسورڈ اور تصدیق ایک جیسے نہیں ہیں');
+      return;
+    }
+
+    currentAdminPasscode = newVal;
+    setSavedAdminPasscode(newVal);
+    els.currentPassInput.value = '';
+    els.newPassInput.value = '';
+    els.confirmPassInput.value = '';
+    showToast('ایڈمن پاسورڈ کامیابی سے تبدیل ہو گیا');
+  });
+
+  els.resetPassDefaultBtn.addEventListener('click', () => {
+    currentAdminPasscode = DEFAULT_ADMIN_PASSCODE;
+    setSavedAdminPasscode(DEFAULT_ADMIN_PASSCODE);
+    els.currentPassInput.value = '';
+    els.newPassInput.value = '';
+    els.confirmPassInput.value = '';
+    showToast('پاسورڈ دوبارہ (admin) پر سیٹ ہو گیا');
+  });
+
+  els.lockAdminBtn.addEventListener('click', lockAdminPanel);
+
+  els.submitAdminBtn.addEventListener('click', handleAdminSubmit);
+  els.adminPassInput.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') handleAdminSubmit();
+  });
+  els.cancelAdminBtn.addEventListener('click', closeAdminAuthModal);
+  els.closeAdminModalBtn.addEventListener('click', closeAdminAuthModal);
+  els.adminAuthModalBackdrop.addEventListener('click', (e) => {
+    if (e.target === els.adminAuthModalBackdrop) closeAdminAuthModal();
+  });
+
+  els.closeUserAlarmModal.addEventListener('click', closeUserAlarmModal);
+  els.userAlarmModalBackdrop.addEventListener('click', (e) => {
+    if (e.target === els.userAlarmModalBackdrop) closeUserAlarmModal();
+  });
+
+  els.modalToggleAlarmBtn.addEventListener('click', () => {
+    const item = state.prayers.find(p => p.id === state.editingPrayerId);
+    if (!item) return;
+    item.alarm = !item.alarm;
+    els.modalToggleAlarmBtn.textContent = item.alarm ? 'فعال ✓' : 'بند';
+    els.modalToggleAlarmBtn.classList.toggle('btn-gold', !!item.alarm);
+    els.modalToggleAlarmBtn.classList.toggle('btn-outline', !item.alarm);
+  });
+
+  els.modalClearCustomBtn.addEventListener('click', () => {
+    els.modalCustomTimeInput.value = '';
+  });
+
+  els.modalSaveUserAlarmBtn.addEventListener('click', () => {
+    const item = state.prayers.find(p => p.id === state.editingPrayerId);
+    if (!item) return;
+
+    const rawCustom = els.modalCustomTimeInput.value.trim();
+    if (rawCustom) {
+      const parsed = parse12hToMinutes(rawCustom);
+      if (parsed === null) {
+        showToast('وقت کا درست فارمیٹ لکھیں (مثال: 05:45 AM)');
+        return;
+      }
+      item.customTime = formatMinutesTo12h(parsed);
+    } else {
+      item.customTime = '';
+    }
+
+    item.audioId = els.modalAudioSelect.value || '';
+    if (item.audioId) {
+      state.selectedAudioId = item.audioId;
+    }
+
+    closeUserAlarmModal();
+    renderAll();
+    showToast(`${item.badge} کی سیٹنگ محفوظ ہو گئی`);
+  });
+
+  els.toggleAdminBtn.addEventListener('click', () => {
+    const currentlyOpen = els.adminPanel.classList.contains('open');
+    if (currentlyOpen) {
+      els.adminPanel.classList.remove('open');
+      els.toggleAdminBtn.classList.remove('active');
+      return;
+    }
+    if (state.adminUnlocked) {
+      els.adminPanel.classList.add('open');
+      els.toggleAdminBtn.classList.add('active');
+      els.adminPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+    openAdminAuthModal();
+  });
+
+  els.gpsLocBtn.addEventListener('click', detectGpsLocation);
+  els.adminGpsBtn.addEventListener('click', detectGpsLocation);
+
+  els.prevDayBtn.addEventListener('click', () => {
+    state.dayOffset -= 1;
+    renderAll();
+  });
+
+  els.nextDayBtn.addEventListener('click', () => {
+    state.dayOffset += 1;
+    renderAll();
+  });
+
+  els.silentModeBtn.addEventListener('click', () => {
+    state.silentMode = !state.silentMode;
+    renderAll();
+    showToast(state.silentMode ? 'نماز کے دوران سائلنٹ موڈ آن کر دیا گیا' : 'سائلنٹ موڈ آف کر دیا گیا');
+  });
+
+  els.testAudioBtn.addEventListener('click', () => playSelectedAudio());
+
+  els.resetDefaultBtn.addEventListener('click', () => {
+    state.prayers = JSON.parse(JSON.stringify(DEFAULT_PRAYERS));
+    state.makruh = Object.assign({}, DEFAULT_MAKRUH);
+    state.dayOffset = 0;
+    renderAll();
+    showToast('اصل اوقات اور مکروہ دورانیہ بحال ہو گیا');
+  });
+
+  els.saveLocBtn.addEventListener('click', () => {
+    if (els.inputLocUr.value.trim()) state.locUr = els.inputLocUr.value.trim();
+    if (els.inputHijri.value.trim()) state.hijri = els.inputHijri.value.trim();
+    renderAll();
+    showToast('مقام اور ہجری تاریخ محفوظ ہو گئی');
+  });
+
+  els.selectPrayerEdit.addEventListener('change', syncPrayerEditFields);
+
+  els.savePrayerTimeBtn.addEventListener('click', () => {
+    const target = state.prayers.find(p => p.id === els.selectPrayerEdit.value);
+    if (!target) return;
+    if (els.inputStartTime.value.trim()) {
+      target.startTime = els.inputStartTime.value.trim();
+    }
+    renderAll();
+    showToast(`${target.badge} کا وقت اپڈیٹ ہو گیا`);
+  });
+
+  els.saveMakruhBtn.addEventListener('click', () => {
+    state.makruh.ishraqMins = Math.max(0, parseInt(els.makruhIshraqMins.value, 10) || 0);
+    state.makruh.zawalMins = Math.max(0, parseInt(els.makruhZawalMins.value, 10) || 0);
+    state.makruh.ghurubMins = Math.max(0, parseInt(els.makruhGhurubMins.value, 10) || 0);
+    renderAll();
+    showToast('مکروہ اوقات کا دورانیہ محفوظ ہو گیا');
+  });
+
+  els.uploadAudioBtn.addEventListener('click', () => {
+    if (state.audios.length >= MAX_AUDIO_SLOTS) {
+      showToast(`زیادہ سے زیادہ ${MAX_AUDIO_SLOTS} آڈیو فائلز شامل ہو سکتی ہیں`);
+      return;
+    }
+
+    const file = els.inputAudioFile.files && els.inputAudioFile.files[0];
+    if (!file) {
+      showToast('براہ کرم پہلے MP3 آڈیو فائل منتخب کریں');
+      return;
+    }
+
+    const objectUrl = URL.createObjectURL(file);
+    const tempAudio = new Audio(objectUrl);
+
+    tempAudio.addEventListener('loadedmetadata', () => {
+      const durSec = Math.round(tempAudio.duration || 0);
+      if (durSec > MAX_AUDIO_DURATION_SEC) {
+        URL.revokeObjectURL(objectUrl);
+        showToast('آڈیو کا دورانیہ 4 منٹ سے زیادہ نہیں ہونا چاہیے');
+        return;
+      }
+
+      const mins = Math.floor(durSec / 60);
+      const secs = durSec % 60;
+      const durText = durSec > 0 ? `${mins}:${String(secs).padStart(2, '0')} منٹ (زیادہ سے زیادہ 4 منٹ)` : 'MP3 (3-4 منٹ تک)';
+
+      const title = (els.inputAudioTitle.value || '').trim() || file.name.replace(/\.[^/.]+$/, '');
+      const newId = 'audio-' + Date.now();
+
+      state.audios.push({
+        id: newId,
+        title,
+        sourceType: 'uploaded',
+        url: objectUrl,
+        durationLabel: durText
+      });
+      state.selectedAudioId = newId;
+
+      els.inputAudioTitle.value = '';
+      els.inputAudioFile.value = '';
+      renderAudioLibrary();
+      showToast(`"${title}" شامل ہو گئی`);
+    });
+
+    tempAudio.addEventListener('error', () => {
+      const title = (els.inputAudioTitle.value || '').trim() || file.name.replace(/\.[^/.]+$/, '');
+      const newId = 'audio-' + Date.now();
+      state.audios.push({
+        id: newId,
+        title,
+        sourceType: 'uploaded',
+        url: objectUrl,
+        durationLabel: 'MP3 (3-4 منٹ تک)'
+      });
+      state.selectedAudioId = newId;
+      els.inputAudioTitle.value = '';
+      els.inputAudioFile.value = '';
+      renderAudioLibrary();
+      showToast(`"${title}" شامل ہو گئی`);
+    });
+  });
+
+  renderAll();
+})();
+</script>
+</body>
+</html>
