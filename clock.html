@@ -3,75 +3,122 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>رجال الفجر</title>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Rajdhani:wght@700&family=Playfair+Display:wght@700&family=Noto+Nastaliq+Urdu&display=swap" rel="stylesheet">
+<title>رجال الفجر - حتمی ایڈیشن</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Rajdhani:wght@700&family=Playfair+Display:wght@700&family=Amiri:wght@700&display=swap" rel="stylesheet">
 <style>
-:root{--bg1:#0f4a3f;--bg2:#031a15;--g0:#F6DE9B;--g1:#B98A2E;--gl:#F6E7B4;--ac:#3EF2C4;--tx:#fff;--i:#F6DE9B;--wb:rgba(0,0,0,.35)}
-html,body{margin:0;height:100%;background:#050505;display:flex;justify-content:center;align-items:center;overflow:hidden;font-family:'Noor Nastaliq','Jameel Noori Nastaliq',serif}
-#wrap{position:relative;width:calc(var(--sz,86)*1vmin);max-width:600px;aspect-ratio:1;container-type:size;margin-bottom:56px}
-#fr{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 38%,var(--bg1),var(--bg2) 72%);box-shadow:0 0 40px rgba(240,200,100,.25)}
+@font-face{
+  font-family:'Jameel Noori Nastaleeq';
+  src:url('https://cdn.jsdelivr.net/gh/shaq5161-design/Repository-name@main/Jameel%20Noori%20Nastaleeq%20Regular.ttf') format('truetype'),
+      local('Jameel Noori Nastaleeq'),
+      local('Jameel Noori Nastaleeq Regular');
+  font-weight:normal;
+  font-style:normal;
+  font-display:swap;
+}
+:root{
+  --bg1:#0f4a3f;--bg2:#031a15;
+  --g0:#F6DE9B;--g1:#B98A2E;--gl:#F6E7B4;--ac:#3EF2C4;--tx:#fff;--i:#F6DE9B;--wb:rgba(0,0,0,.35);
+  --fixed-primary:#F6DE9B;--fixed-accent:#3EF2C4;
+  --dyn-primary:#FFF6D1;--dyn-secondary:#F5D372;--dyn-hand:#FFF4C2;--dyn-num:#FFE896;--dyn-shadow:rgba(0,0,0,0.94);
+  --dig-glow:rgba(255,232,150,0.16);
+  --theme-text-stroke:rgba(255,255,255,0.22);
+}
+html,body{margin:0;height:100%;background:#050505;display:flex;justify-content:center;align-items:center;overflow:hidden;font-family:sans-serif}
+#wrap{
+  position:relative;
+  width:clamp(190px, calc(var(--sz,86)*1vmin), 600px);
+  aspect-ratio:1;
+  container-type:size;
+  margin-bottom:56px
+}
+#fr{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:#031a15;box-shadow:0 0 28px rgba(46,242,125,.18)}
 #bg{position:absolute;inset:0;z-index:1}
 #cv{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
-.t{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;text-align:center;color:var(--tx);z-index:2;line-height:1.3}
-[data-lang=en] .t{font-family:Georgia,serif}
-#hij,#np{display:flex;direction:rtl;gap:1.3cqw;align-items:center;color:var(--gl)}
-[data-lang=en] #hij,[data-lang=en] #np{direction:ltr}
-#hij{top:28.5%;font-size:4.6cqw}
-#greg{top:35.5%;font-size:4.2cqw;color:var(--gl);font-family:inherit}
-#loc{top:59.5%;font-size:3.6cqw;line-height:1.8;max-width:68cqw;overflow:hidden;text-overflow:ellipsis;font-family:'Noto Nastaliq Urdu','Noor Nastaliq',serif}
-[data-lang=en] #loc{font-family:Georgia,serif;line-height:1.3;top:60.5%}
 
-/* موسم بیج: حتمی درستگی - بڑا، واضح، بغیر کسی فریم کے اور بالکل درمیان میں */
-#wx{
-    top: 67%;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 6cqw;
-    color: var(--gl);
-    background: none !important;
-    border: none !important;
-    padding: 0 !important;
-    text-shadow: 0 2px 5px rgba(0,0,0,0.8);
-    position: absolute;
-    width: auto;
+.t{
+  position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;text-align:center;
+  color:var(--dyn-primary);z-index:2;line-height:1.35;
+  background:none;border:none;padding:0;border-radius:0;
+  -webkit-text-stroke:0.4px var(--theme-text-stroke);
+  text-shadow:0 1px 3px var(--dyn-shadow),0 0 8px var(--dyn-shadow);
 }
+[data-lang=en] .t{font-family:Georgia,serif}
+#hij,#np{display:flex;direction:rtl;gap:1.3cqw;align-items:center;color:var(--dyn-primary)}
+[data-lang=en] #hij,[data-lang=en] #np{direction:ltr}
 
-#np{top:77.5%;font-size:4.6cqw}
-#npt{color:var(--tx);font-weight:700;direction:ltr}
-#dg{top:35%;display:none;align-items:center;gap:1.4cqw;direction:ltr;font:800 17cqw/1 Orbitron,'Segoe UI',Roboto,sans-serif}
-#dg b{font:600 4cqw sans-serif;align-self:flex-end;margin-bottom:1.5cqw;color:var(--gl)}
-#dg i{font-style:normal}
+/* سوئیوں (اینالاگ) موڈ کی ترتیب */
+#hij{top:24.5%;font-size:clamp(11px, 4.6cqw, 28px)}
+[data-lang=en] #hij{font-size:clamp(9.5px, 3.3cqw, 20px)}
+#greg{top:31.5%;font-size:clamp(10px, 4.2cqw, 25px);color:var(--dyn-secondary)}
+[data-lang=en] #greg{font-size:clamp(9px, 3.2cqw, 19px)}
+#loc{
+  top:61.2%;
+  white-space:normal !important;
+  display:-webkit-box !important;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  font-family:'Jameel Noori Nastaleeq',serif !important;
+  font-size:clamp(12px, 4.2cqw, 25px);
+  line-height:1.36;
+  max-width:62cqw;
+  width:62cqw;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  color:var(--dyn-primary);
+}
+[data-lang=en] #loc{line-height:1.3;top:61.2%}
+#np{top:72.2%;font-size:clamp(11px, 4.6cqw, 28px);justify-content:center}
+#npt{color:var(--dyn-primary);font-weight:700;direction:ltr}
+
+/* ڈیجیٹل موڈ کی ترتیب: ٹائم درمیان میں، تاریخیں اوپر، ایڈریس اور اگلی نماز نیچے */
+#dg{
+  top:41%;display:none;align-items:center;gap:1.4cqw;direction:ltr;
+  font:800 clamp(26px, 16.5cqw, 98px)/1 Orbitron,'Segoe UI',Roboto,sans-serif;
+  background:none;border:none;padding:0;border-radius:0;
+  -webkit-text-stroke:0.5px var(--theme-text-stroke);
+  text-shadow:0 1px 4px var(--dyn-shadow),0 0 10px var(--dyn-shadow);
+}
+#dg b{font:600 clamp(9px, 4.4cqw, 26px) sans-serif;align-self:flex-end;margin-bottom:1.2cqw;color:var(--dyn-secondary)}
+#dg i{font-style:normal;color:var(--dyn-secondary)}
 [data-mode=digital] #dg{display:flex}
-[data-mode=digital] #hij{top:17.5%}[data-mode=digital] #greg{top:24.5%}
-[data-mode=digital] #loc{top:61.5%}[data-mode=digital] #wx{top:69.5%}[data-mode=digital] #np{top:78%}
-[data-ds="0"] #dg span{color:var(--tx);text-shadow:0 0 1.2cqw var(--ac),0 0 3.5cqw var(--ac)}
-[data-ds="1"] #dg{font-size:14cqw}
-[data-ds="1"] #dg span{background:linear-gradient(#1f3a38 50%,#142120 50%);border:.35cqw solid var(--g1);border-radius:2cqw;padding:1.2cqw 1.8cqw;color:#F6DE9B;box-shadow:0 1cqw 2cqw rgba(0,0,0,.5)}
-[data-ds="2"] #dg span{background:linear-gradient(var(--g0),var(--g1));-webkit-background-clip:text;background-clip:text;color:transparent}
-[data-ds="2"] #dg i{color:var(--g0)}
-[data-ds="3"] #dg{font-family:Rajdhani,sans-serif;font-size:23cqw}
-[data-ds="3"] #dg span{color:var(--tx);text-shadow:0 0 2cqw var(--ac)}
-[data-ds="4"] #dg{font-family:'Playfair Display',serif;font-size:19cqw}
-[data-ds="4"] #dg span,[data-ds="4"] #dg i{color:var(--i)}
-[data-ds="5"] #dg{font-family:'Noto Nastaliq Urdu',serif;font-size:14cqw;line-height:1.7}
-[data-ds="5"] #dg span,[data-ds="5"] #dg i{color:var(--i)}
+[data-mode=digital] #hij{top:18%;font-size:clamp(11px, 4.8cqw, 29px)}
+[data-mode=digital][data-lang=en] #hij{font-size:clamp(9.5px, 3.4cqw, 21px)}
+[data-mode=digital] #greg{top:25.5%;font-size:clamp(10px, 4.4cqw, 26px)}
+[data-mode=digital][data-lang=en] #greg{font-size:clamp(9px, 3.3cqw, 20px)}
+[data-mode=digital] #loc{top:62.2%;font-size:clamp(12px, 4.3cqw, 26px)}
+[data-mode=digital] #np{top:73%;font-size:clamp(11px, 4.8cqw, 29px)}
 
-/* عام صارفین کا کنٹرول پینل - بالکل سادہ اور چھپا ہوا */
+[data-ds="0"] #dg{font-family:Orbitron,sans-serif}
+[data-ds="0"] #dg span{color:var(--dyn-num);-webkit-text-stroke:0.5px var(--theme-text-stroke);text-shadow:0 0 0.5cqw var(--dig-glow),0 1px 4px var(--dyn-shadow)}
+[data-ds="1"] #dg{font-family:'Courier New',monospace;font-size:clamp(28px, 17.5cqw, 104px)}
+[data-ds="1"] #dg span{background:none;border:none;padding:0 0.6cqw;border-radius:0;color:var(--dyn-num);-webkit-text-stroke:0.5px var(--theme-text-stroke);text-shadow:0 1px 4px var(--dyn-shadow)}
+[data-ds="2"] #dg{font-family:Rajdhani,sans-serif;font-weight:700}
+[data-ds="2"] #dg span{color:var(--dyn-num);-webkit-text-stroke:0.5px var(--theme-text-stroke);text-shadow:0 0 0.5cqw var(--dig-glow),0 1px 4px var(--dyn-shadow)}
+[data-ds="3"] #dg{font-family:'Times New Roman',serif}
+[data-ds="3"] #dg span{color:var(--dyn-num);-webkit-text-stroke:0.5px var(--theme-text-stroke);text-shadow:0 1px 4px var(--dyn-shadow)}
+[data-ds="4"] #dg{font-family:Amiri,serif;font-weight:700}
+[data-ds="4"] #dg span{color:var(--dyn-num);-webkit-text-stroke:0.5px var(--theme-text-stroke);text-shadow:0 0 0.5cqw var(--dig-glow),0 1px 4px var(--dyn-shadow)}
+[data-ds="5"] #dg{font-family:'Segoe UI',Roboto,sans-serif;font-weight:800}
+[data-ds="5"] #dg span{color:var(--dyn-num);-webkit-text-stroke:0.5px var(--theme-text-stroke);text-shadow:0 0 0.5cqw var(--dig-glow),0 1px 4px var(--dyn-shadow)}
+
 #ctl{position:fixed;bottom:8px;left:50%;transform:translateX(-50%);display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;background:#1c1c1c;padding:8px;border-radius:10px;z-index:10;width:94vw;max-width:520px;max-height:38vh;overflow:auto;color:#ddd;font:12px sans-serif}
-#ctl select,#ctl input,#ctl button{font-size:12px;max-width:140px}
+#ctl select,#ctl input,#ctl button{font-size:12px;max-width:130px}
 
-/* ایڈمن کنٹرول پینل - مکمل طور پر الگ اور خفیہ */
 #adm{display:none;flex-direction:column;gap:8px;width:100%;align-items:center;border-top:1px solid #444;margin-top:8px;padding-top:8px;}
 .admin-section{background:#262626; padding:10px; border-radius:6px; width:100%; box-sizing:border-box;}
 .theme-slots-container{display:grid; grid-template-columns:repeat(auto-fill, minmax(130px, 1fr)); gap:8px; margin-top:6px;}
 .theme-slot{background:#3a3a3a; padding:6px; border-radius:4px; text-align:center; font-size:11px; border:1px solid #555;}
+.step-btn{background:#3a3a3a;color:#fff;border:1px solid #666;border-radius:4px;padding:2px 8px;font-weight:bold;cursor:pointer;line-height:1.2}
+.step-btn:hover{background:#4d4d4d}
 
-/* گول دائرے کے اندر اشتہار */
-#adOverlay{position:absolute;inset:0;border-radius:50%;overflow:hidden;z-index:20;display:none;background:#000;cursor:pointer}
-#adOverlay img,#adOverlay video{width:100%;height:100%;object-fit:cover;display:none}
-#fr.ad-mode .t,#fr.ad-mode #cv,#fr.ad-mode #bg{visibility:hidden}
+#adOverlay{position:absolute;inset:-2px;border-radius:50%;overflow:hidden;z-index:100;display:none;background:#000;cursor:pointer;}
+#adOverlay img,#adOverlay video{width:100%;height:100%;object-fit:cover;display:none;position:absolute;top:0;left:0;}
+#fr.ad-mode > *:not(#adOverlay){display:none !important;opacity:0 !important;visibility:hidden !important;}
+#fr.ad-mode{background:#000 !important;box-shadow:none !important;}
 
-.playlist-item{display:flex;align-items:center;gap:6px;background:#333;padding:6px 10px;border-radius:4px;margin-top:6px;font-size:12px;}
+.playlist-item{display:flex;flex-direction:column;gap:4px;background:#333;padding:6px 10px;border-radius:4px;margin-top:6px;font-size:12px;}
+.playlist-row{display:flex;align-items:center;gap:6px;width:100%;}
+.ad-schedule-info{font-size:10px;color:#bbb;}
 </style>
 </head>
 <body>
@@ -79,41 +126,71 @@ html,body{margin:0;height:100%;background:#050505;display:flex;justify-content:c
 <div id="wrap"><div id="fr" data-mode="analog" data-ds="0" data-lang="ur">
 
   <div id="bg"></div><canvas id="cv"></canvas>
-
   <div class="t" id="hij"><span id="hd"></span><span id="hmn"></span><span id="hy"></span></div>
-
   <div class="t" id="greg"></div>
-
   <div class="t" id="dg"><span id="hh"></span><i>:</i><span id="mm"></span><b id="ap"></b></div>
-
-  <div class="t" id="loc"></div>
-
-  <div class="t" id="wx">☀️ <span id="tempDisplay">18°C</span></div>
-
   <div class="t" id="np"><span id="npn"></span><span id="npt"></span></div>
-
-  <div id="adOverlay" onclick="stopAd()">
+  <div class="t" id="loc"></div>
+  <div id="adOverlay" onclick="dismissAdTemporarily()">
     <img id="adImg" alt="Ad">
     <video id="adVid" autoplay loop muted playsinline></video>
   </div>
 
 </div></div>
 
-
 <div id="ctl">
-  <!-- بنیادی سیٹنگز جو عام صارف دیکھ سکتا ہے -->
   <div style="display:flex; flex-wrap:wrap; gap:6px; justify-content:center; width:100%;">
       <select id="lang"><option value="ur">اردو</option><option value="en">English</option></select>
       <select id="mode"></select><select id="sty"></select><select id="thm"></select><select id="dl"></select><select id="hj"></select>
       <label><span id="lsz"></span> <input type="range" id="sz" min="40" max="95" style="width:80px"></label>
       <button id="gps" onclick="locate()"></button>
   </div>
-
-  <!-- پاس ورڈ کی فیلڈ - اسی سے ایڈمن پینل کھلے گا -->
+  <div style="display:flex; flex-wrap:wrap; gap:6px; justify-content:center; align-items:center; width:100%; margin-top:4px;">
+      <label id="uBgLbl" style="background:#2e2e2e; color:#fff; padding:4px 8px; border-radius:4px; border:1px solid #555; cursor:pointer; font-size:11px;">
+        <span id="uBgTxt"></span>
+        <input type="file" id="ubgf" accept="image/*" style="display:none;">
+      </label>
+      <button id="ubgx" type="button" style="background:#5a1919; color:#fff; border:none; padding:4px 8px; border-radius:4px; cursor:pointer; font-size:11px;"></button>
+  </div>
   <input id="pin" type="password" placeholder="ایڈمن پن" style="width:100px; margin-top:8px; text-align:center;">
 
-  <!-- ایڈمن پینل جو صرف درست پاس ورڈ (1234) پر ظاہر ہوگا -->
   <div id="adm">
+    <div class="admin-section">
+        <div style="font-weight:bold; margin-bottom:6px;">ایڈمن بارڈر تصویر (شفاف گول PNG)</div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap; justify-content:center; align-items:center;">
+          <input type="file" id="bdf" accept="image/png,image/*" style="max-width:170px;">
+          <button id="bdx" onclick="clearAdminBorder()" style="background:#830b0b; color:#fff; border:none; padding:4px 8px; border-radius:4px; cursor:pointer;"></button>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap; justify-content:center; align-items:center; margin-top:8px;">
+          <label style="font-size:11px;">بارڈر سائز: <span id="bdsVal">100%</span></label>
+          <button type="button" class="step-btn" onclick="stepAdminBorderScale(-1)" aria-label="کم کریں">-</button>
+          <input type="range" id="bds" min="50" max="150" value="100" style="width:95px; vertical-align:middle;">
+          <button type="button" class="step-btn" onclick="stepAdminBorderScale(1)" aria-label="زیادہ کریں">+</button>
+          <button type="button" onclick="resetAdminBorderScale()" style="background:#555; color:#fff; border:none; padding:3px 7px; border-radius:4px; cursor:pointer; font-size:11px;">ری سیٹ</button>
+        </div>
+    </div>
+
+    <div class="admin-section">
+        <div style="font-weight:bold; margin-bottom:6px;">ایڈمن پاسورڈ تبدیل کریں</div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap; justify-content:center; align-items:center;">
+          <input type="password" id="newAdminPinInput" placeholder="نیا پاسورڈ" style="width:120px; padding:4px 6px; border-radius:4px; border:1px solid #555; background:#1c1c1c; color:#fff;">
+          <button onclick="saveNewAdminPin()" style="background:#d4af37; color:#072219; border:none; padding:5px 10px; border-radius:4px; font-weight:bold; cursor:pointer;">محفوظ کریں</button>
+          <span id="pinSaveStatus" style="font-size:11px; color:#3EF2C4;"></span>
+        </div>
+    </div>
+
+    <div class="admin-section">
+        <div style="font-weight:bold; margin-bottom:6px;">اشتہار کا وقفہ (ایڈمن کنٹرول)</div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap; justify-content:center; align-items:center;">
+          <label for="adIntervalMinInput" style="font-size:11px;">منٹ:</label>
+          <input type="number" id="adIntervalMinInput" min="0" max="720" value="1" style="width:60px; padding:4px 6px; border-radius:4px; border:1px solid #555; background:#1c1c1c; color:#fff; text-align:center;">
+          <label for="adIntervalSecInput" style="font-size:11px;">سیکنڈ:</label>
+          <input type="number" id="adIntervalSecInput" min="0" max="3600" value="30" style="width:65px; padding:4px 6px; border-radius:4px; border:1px solid #555; background:#1c1c1c; color:#fff; text-align:center;">
+          <button type="button" onclick="saveAdIntervalSetting()" style="background:#d4af37; color:#072219; border:none; padding:5px 10px; border-radius:4px; font-weight:bold; cursor:pointer;">محفوظ کریں</button>
+          <span id="adIntervalStatus" style="font-size:11px; color:#3EF2C4;"></span>
+        </div>
+    </div>
+
     <div class="admin-section">
         <div style="font-weight:bold; margin-bottom:4px;">تھیم مینیجر (انفرادی تھیم کا پس منظر بدلیں)</div>
         <div id="themeSlotsContainer" class="theme-slots-container"></div>
@@ -127,70 +204,77 @@ html,body{margin:0;height:100%;background:#050505;display:flex;justify-content:c
     </div>
     
     <div class="admin-section">
-      <div style="font-weight:bold; margin-bottom:4px;">پلے لسٹ مینیجر (15 اشتہارات تک)</div>
-      <input type="file" id="multiAdFile" accept="image/*,video/*" onchange="addNewAdToPlaylist(this)">
-      <div id="playlistContainer" style="max-height:180px; overflow-y:auto; margin-top:8px;"></div>
-      <div style="margin-top:8px;">
-        <button onclick="clearPlaylist()" style="background:#830b0b; color:#fff; border:none; padding:4px 8px; border-radius:4px; cursor:pointer;">تمام اشتہارات ہٹائیں</button>
-      </div>
+      <div style="font-weight:bold; margin-bottom:4px;">پلے لسٹ مینیجر (20 اشتہارات تک)</div>
+      <div><input type="file" id="multiAdFile" accept="image/*,video/*" onchange="addNewAdToPlaylist(this)"></div>
+      <div id="playlistContainer" style="max-height:150px; overflow-y:auto; margin-top:8px;"></div>
     </div>
   </div>
-
 </div>
 
-
 <script>
-
 const $=id=>document.getElementById(id),fr=$('fr'),wrap=$('wrap'),cv=$('cv'),ctx=cv.getContext('2d');
-const TZ=Intl.DateTimeFormat().resolvedOptions().timeZone;
+const TZ=Intl.DateTimeFormat().resolvedOptions().timeZone||'Asia/Karachi';
 
-// ===== زبانیں =====
+let adminBorderImg=null;
+
 const STR={
  ur:{months:['محرم الحرام','صفر المظفر','ربیع الاول','ربیع الثانی','جمادی الاولیٰ','جمادی الاخریٰ','رجب المرجب','شعبان المعظم','رمضان المبارک','شوال المکرم','ذوالقعدہ','ذوالحجہ'],
   pr:['فجر','اشراق','ظہر','عصر','مغرب','عشاء'],ah:'ھ',loc:'لوکیشن آن کریں',sep:'، ',
-  mode:['سوئیوں والی','ڈیجیٹل'],as:['کلاسک','مکمل ہندسے','سادہ'],ds:['نیون','کارڈ','سنہری','ہندسی','سیرف','اردو ہندسے'],
-  dn:['نقشِ ستارہ','محراب','ہلال','عنابی','سیاہ و سنہری','سادہ زمردی','سادہ سیاہ','سادہ کریم','کریم ستارہ','sada asmani'],
+  mode:['سوئیوں والی','ڈیجیٹل'],
+  as:['نازک سنہری سوئیاں','تیز تیر نما سوئیاں','باریک خطی سوئیاں','مخروطی سوئیاں','مضبوط باریک سوئیاں','نہایت باریک سوئیاں'],
+  ds:['جدید نیون','ڈیجیٹل ایل سی ڈی','ماڈرن گریڈینٹ','سیرف کلاسک','عربی ہندسے','اردو ہندسے'],
+  dn:['رجال الفجر (مرکزی تھیم)','مسجدِ نور طلوع','نیلی شام اور فوارہ','پرُسرار کہرا اور مینار','سنہری کرنیں اور گنبد','خوبصورت گنبدِ خضریٰ','شام کا دلکش منظر','پر امن گنبد اور بادل','قدیم طرزِ تعمیر','نیلا گنبد اور ستارے'],
+  bdRm:'بارڈر ہٹائیں',
   bg0:'ڈائل کا اپنا نقش',me:'میری تصویر',ad:'ایڈمن ڈائل',
+  uBgUp:'🖼️ میری تصویر لگائیں',uBgRm:'تصویر ہٹائیں',
   hj:'ہجری',hja:'ہجری: خودکار',sz:'سائز',gps:'📍 لوکیشن',rm:'تصویر ہٹائیں',pin:'ایڈمن پن',up:'ڈائل اپلوڈ',del:'یہ ڈائل ہٹائیں'},
  en:{months:['Muharram','Safar',"Rabi' al-Awwal","Rabi' al-Thani",'Jumada al-Awwal','Jumada al-Thani','Rajab',"Sha'ban",'Ramadan','Shawwal',"Dhu al-Qadah","Dhu al-Hijjah"],
   pr:['Fajr','Ishraq','Dhuhr','Asr','Maghrib','Isha'],ah:' AH',loc:'Turn on location',sep:', ',
-  mode:['Analog','Digital'],as:['Classic','Full numerals','Minimal'],ds:['Neon','Cards','Golden','Techno','Serif','Urdu numerals'],
-  dn:['Star lattice','Mihrab','Crescent','Burgundy','Black & gold','Plain emerald','Plain black','Plain cream','Cream star','Plain sky'],
+  mode:['Analog','Digital'],
+  as:['Delicate Gold Hands','Fine Tapered Hands','Slim Linear Hands','Conical Fine Hands','Balanced Slim Hands','Ultra-Slim Hands'],
+  ds:['Modern Neon','LCD Digital','Modern Gradient','Serif Classic','Arabic Digits','Urdu Digits'],
+  dn:['Rijal Al-Fajr (Main Theme)','Noor Mosque Sunrise','Blue Evening & Fountain','Mysterious Fog & Minaret','Golden Rays & Dome','Beautiful Green Dome','Scenic Evening View','Peaceful Dome & Clouds','Ancient Architecture','Blue Dome & Stars'],
+  bdRm:'Remove border',
   bg0:'Dial pattern',me:'My photo',ad:'Admin dial',
+  uBgUp:'🖼️ My photo',uBgRm:'Remove photo',
   hj:'Hijri',hja:'Hijri: auto',sz:'Size',gps:'📍 Location',rm:'Remove photo',pin:'Admin PIN',up:'Upload dial',del:'Delete this dial'}};
 
 const SVG=(w,h,i)=>`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}'>${i}</svg>`)}")`;
-const ST=c=>SVG(64,64,`<g fill='none' stroke='${c}' stroke-opacity='.28'><rect x='14' y='14' width='36' height='36'/><rect x='14' y='14' width='36' height='36' transform='rotate(45 32 32)'/></g>`);
-const ARCH=SVG(48,64,`<g fill='none' stroke='#DCE6FF'><path d='M6 64V32Q6 10 24 0Q42 10 42 32V64' stroke-opacity='.25'/><path d='M12 64V34Q12 16 24 8Q36 16 36 34V64' stroke-opacity='.15'/></g>`);
-const MOON=SVG(56,56,`<mask id='m'><rect width='56' height='56' fill='#fff'/><circle cx='33' cy='24' r='9'/></mask><circle cx='28' cy='28' r='10' fill='#F6DE9B' fill-opacity='.25' mask='url(#m)'/>`);
-const FLW=SVG(40,40,`<g fill='none' stroke='#F6DE9B' stroke-opacity='.25'><circle cx='20' cy='20' r='20'/><circle cx='0' cy='0' r='20'/><circle cx='40' cy='0' r='20'/><circle cx='0' cy='40' r='20'/><circle cx='40' cy='40' r='20'/></g>`);
-const DK={tx:'#fff',m:'#FFF6D8',tr:'rgba(255,255,255,.1)',wb:'rgba(0,0,0,.35)'};
-const LT={m:'#2B2111',tr:'rgba(0,0,0,.1)',wb:'rgba(255,255,255,.55)'};
-const GD=['#F6DE9B','#B98A2E'],GL=['#D4A62F','#8A6414'];
-const CR={...LT,tx:'#23301F',bg:['#FFF8E1','#EBD9A3'],g:GL,i:'#6B4C0E',gl:'#5A4210',ac:'#0E9F74'};
-const D_DEFAULT=[
- {...DK,bg:['#0f4a3f','#031a15'],g:GD,i:'#F6DE9B',gl:'#F6E7B4',ac:'#3EF2C4',p:[ST('#F6DE9B'),'12cqw']},
- {...DK,bg:['#1b2f66','#070d24'],g:['#EEF3FF','#9FB0D6'],i:'#EEF3FF',gl:'#DDE6FA',ac:'#7FD3FF',p:[ARCH,'9cqw']},
- {...DK,bg:['#3a1f5c','#0d0620'],g:GD,i:'#F6DE9B',gl:'#F6E7B4',ac:'#C9A8FF',p:[MOON,'10cqw']},
- {...DK,bg:['#5a1530','#1a040d'],g:GD,i:'#F6DE9B',gl:'#F6E7B4',ac:'#FFB36B',p:[FLW,'8cqw']},
- {...DK,bg:['#2a2a2a','#050505'],g:['#F0CF70','#A67C1E'],i:'#F0CF70',gl:'#F3E3A0',ac:'#8DF08B',p:[ST('#F0CF70'),'16cqw']},
- {...DK,bg:['#0f4a3f','#031a15'],g:GD,i:'#F6DE9B',gl:'#F6E7B4',ac:'#3EF2C4'},
- {...DK,bg:['#262626','#050505'],g:['#F0CF70','#A67C1E'],i:'#F0CF70',gl:'#F3E3A0',ac:'#8DF08B'},
- {...CR},
- {...CR,p:[ST('#8A6414'),'12cqw']},
- {...LT,tx:'#14243F',bg:['#F3F9FF','#C9DDF2'],g:['#8FA9C9','#4A6A93'],i:'#1E3A66',gl:'#2B4A78',ac:'#0A8F6A'}];
+const ST=c=>SVG(64,64,`<g fill='none' stroke='${c}' stroke-opacity='.14'><line x1='0' y1='32' x2='64' y2='32'/><line x1='32' y1='0' x2='32' y2='64'/></g>`);
+
+const FIXED_TRACK='rgba(255,255,255,.16)';
+
+const UNIVERSAL_WATCH_PALETTE={
+ pri:'#FFF6D1',
+ sec:'#F5D372',
+ num:'#FFE896',
+ handH:'#FFF4C2',
+ handM:'#E8BE5A',
+ sh:'rgba(0,0,0,0.94)',
+ glow:'rgba(255,232,150,0.16)'
+};
+
+let activePalette = { ...UNIVERSAL_WATCH_PALETTE };
+
+const D_DEFAULT = [
+ {bg:['#0f4a3f','#031a15'],p:[`url("https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj4NcpwyLtz-dy68an00hVFy9EaHTt5qikY4LA7QttZF_9JLR1CE0Wu0pZHQHNmAItIy-mK_CI47vyoUTV-HIlduqq1nimZM7Hdn0DUKXihHBuMqnXVAcM_RWCN9UE1vT0vH2tGAlxZUDKFYIgAdqdTyiP6Hq8MRB4Qu5jrVSC7WErAezD4djU4L8OH5q8Q/s1024/1000399641.jpg")`,'cover']},
+ {bg:['#1B4F72','#154360'],p:[`url("https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhkbRC1yMfb6H_vRwPMefbd5knwBFPPLpMfEHnZm0OJf3mP8Rnc3rl5y_LAsB5ZjQBEsn2NtbzHlh9uvMU3Os4DhjIq0tJzsS2QJlP_ijXmr4HynhbIuXXXiCDvgNGHok3F6J8tQR3BwiBtifveVssXyPbVJrdK1YnokAjMu9alUEB1r9D6n6mjoQlHmkZd/s1600/1000399505.jpg")`,'cover']},
+ {bg:['#1A5276','#1B2631'],p:[`url("https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiFfyBbvkOB06HEFIRgfq7dJURSWq_ZsfTB_gPrrgYQyIC1mNMYKHueGWSngK8gXm64qahyFup209xglRj2h4JpOu27FeFxFbu-6Zxr_WsGblzIKB4PsYXhhAI1sm71C0MEl7CutiQoKjP0t1zTFkVTRbncs_Ds9xwYKAJ0scLlLrCwPN6G_5FY2t3d3zym/s1600/1000399502.jpg")`,'cover']},
+ {bg:['#566573','#2C3E50'],p:[`url("https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjDnKs703mPnaWCOMGX2f_6agukcMfg1wgqAssGzvbGWA53mcs_UBkBfcjS5KngoL4fG9JxLiORXX8475IbqTV5kJglZx_AREHww-nL9f3v-doBAzLeVMtStLu7qSj0rRHQME5l6AU3Mwt6RHnuTXUX0dyI0mmdzwp_G-IqJl4kpnsV0b1-__7uAE5tKKQf/s1600/1000399506.jpg")`,'cover']},
+ {bg:['#7D6608','#9A7D0A'],p:[`url("https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiUILmDvCYRotthzuscoOKQ-Cr7fYBDROckYyVYa3aQdqu837LuT_Dt8PLwjHRcloqtxGKgZAXIzkn26toO9KsAEnSKspVqgVykyNsbvOmJr13tuvViBVwUNH1SO8nuziCALUOAeD5OlRewW6TqTfFteuE_3Y1MzL9Xgs1GmfrVbTI6eNDLcdZYK0GRqL2o/s1600/1000399503.jpg")`,'cover']},
+ {bg:['#117A65','#0E6251'],p:[`url("https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhlXpXVc0FJKkPg9ECsvJkPFt6KqNdY664oWwaFA1YL0P0NmQNxQOIANDBszTWEYWiE2lfmw_67Jb3uPnOmmhfYm1lsgr3bdMSQgnzGP2rdUsNiekOR19DOvqncXCc6TdPN1C7iBMvRpB11dhZEmM0djCkI5a2icZKPFAPMsv4i33ydQ0oTK4QRIOwke5YK/s1600/1000399500.jpg")`,'cover']},
+ {bg:['#512E5F','#4A235A'],p:[`url("https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEihpPGYVI7s0kE7NUkLDVf1KY2Gsqae9kaXha_KneGP_YURIPROD_bxE1kwrwdIx_WE-1PJTJlSfqOdfAg5iiaFLNPIEHF1tG4edvYPBqxUVflooHhUiuCoX0lQXCQWwMCvdc8Cea2S4m7qa8W-rZ2u4rXQIY2IWd77uq1E4zvYzZEF000o0JqHf3VPuo3O/s1600/1000399494.jpg")`,'cover']},
+ {bg:['#6E2C00','#581845'],p:[`url("https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh3_fmMYV4YA-G1BnqREmBHF8vR0VzLVk1wigkOiKsxLtnFy-ZNgLb4rUkoyfm3aRFvIh9UDM-O-lSWJPzASOXUaAziT0TGbAB9q_lLTLYTN6Rn-jh5c1tgZmDf_A23qGtErPoDzY3TwOwLU9a-SmApD5SquZy_xTQmM03qu0JYf80h0twpW_XAcG2Sli_D/s1600/1000399495.jpg")`,'cover']},
+ {bg:['#78281F','#641E16'],p:[`url("https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjnp5bM3FJPHfNnXPQ7YT2OG4nqybEeqAsmkPO0XtyiPUQw5B_Ux1s9I8jj2N0BMu-nTvXHiCFT3KLEe4w7GIGVXVu1RWmfMgBv7j9t_H8jrvQAxc9Xu9OJ5klMb75XeqjrOxSN2J-ycC5n9Ek9kRaYmhphFZTZHgfEOvH3gPYqs1nwF0SUui0HLrZDSCLn/s1600/1000399498.jpg")`,'cover']},
+ {bg:['#A9CCE3','#5499C7'],p:[`url("https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEisWfaQ9G3JfyW2wkKqhsAiWvnkm2zxiC1HE1Jh-JGL2Gpestv8ulcHzdtSqQ5s7PUH90o4BvRt4-e0E1vrI3g5fazEHaTsA3dZIwGJzwpYSbeP6YkNafFjayMIsCEOdJSRL8CYDmXLLdyWAZScm0_CJ8C7UJjPqAZtFT0-rFewIlWGeqrsViHnyRDUVvAT/s1197/1000399508.jpg")`,'cover']}
+];
 
 let D = JSON.parse(JSON.stringify(D_DEFAULT));
-const MP='radial-gradient(circle closest-side,transparent 66%,#000 85%)',MH='radial-gradient(circle closest-side,rgba(0,0,0,.35) 55%,#000 90%)';
+const HOFF=0,RED='#FF3B30',GREEN='#00E65B',DEFAULT_ADMIN_PIN='admin',HAN=['pk','in','bd','af'];
+const MK={sr:20,zw:10,ss:20,end:2};
+const DEFAULT_AD_INTERVAL_SEC = 90, MAX_ADS = 20;
 
-const HOFF=0;
-const RED='#FF4545';
-const ADMIN_PIN='1234';
-const HAN=['pk','in','bd','af'];
-const MK={sr:20,zw:10,ss:20,end:2};   // مکروہ اوقات (منٹ)
-
-// ===== اوقات =====
-const p2m=s=>{const m=s.match(/(\d+):(\d+)/);return+m[1]*60+ +m[2]};
+const p2m=s=>{const m=String(s||'00:00').match(/(\d+):(\d+)/);return m?(+m[1]*60+ +m[2]):0};
 let T={fajr:333,sunrise:418,dhuhr:725,asr:933,maghrib:1028,isha:1111},SG=[],NP=[],lastK='',retry=0;
 let G={lat:24.8607,lng:67.0011,cc:'pk'};
 
@@ -201,6 +285,7 @@ function build(){
  NP=[[0,T.fajr],[1,ishraq],[2,T.dhuhr],[3,T.asr],[4,T.maghrib],[5,T.isha]];
 }
 const put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const get=(k)=>{try{return localStorage.getItem(k)||''}catch(e){return ''}};
 async function load(){
  const d=new Date(),k=d.toDateString()+G.lat.toFixed(2)+G.lng.toFixed(2);
  if(k===lastK||Date.now()<retry)return;lastK=k;
@@ -211,107 +296,476 @@ async function load(){
   put('pct',JSON.stringify(T));build()}
  catch(e){lastK='';retry=Date.now()+3e5}
 }
-const ur=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
-const f12=m=>String(Math.floor(m/60)%12||12).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
-let cfg={l:TZ==='Asia/Karachi'?'ur':'en',m:'a',a:0,d:0,k:0,z:86,bg:'n',h:null,playlist:[]},S=0,dials=[],mine='';
+
+const ur=n=>String(n==null?'':n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const ar=n=>String(n==null?'':n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨'[d]);
+const rom=n=>{const r=['','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];return r[n]||String(n||'')};
+const f12=m=>{
+ const mins = Number.isFinite(+m) ? Math.max(0, Math.floor(+m)) : 0;
+ return String(Math.floor(mins/60)%12||12).padStart(2,'0')+':'+String(mins%60).padStart(2,'0');
+};
+let cfg={l:TZ==='Asia/Karachi'?'ur':'en',m:'a',a:0,d:0,k:0,z:86,bg:'n',h:null,playlist:[],adminPin:DEFAULT_ADMIN_PIN,adminBorder:'',borderScale:100,adIntervalSec:DEFAULT_AD_INTERVAL_SEC},S=0,dials=[],mine='';
 try{
-    const storedDials = JSON.parse(localStorage.getItem('pcd'));
+    const storedDials = JSON.parse(get('pcd')||'null');
     if(storedDials && Array.isArray(storedDials)) dials = storedDials;
-    const storedCustomThemes = JSON.parse(localStorage.getItem('customThemesObject'));
+    const storedCustomThemes = JSON.parse(get('customThemesObject')||'null');
     if(storedCustomThemes && typeof storedCustomThemes === 'object'){
         for(let idx in storedCustomThemes){
-            if(D[idx]) { D[idx].bg = storedCustomThemes[idx]; D[idx].g = storedCustomThemes[idx]; }
+            if(D[idx] && storedCustomThemes[idx]) {
+                D[idx].p = [`url("${storedCustomThemes[idx]}")`, 'cover'];
+            }
         }
     }
-    Object.assign(cfg,JSON.parse(localStorage.getItem('pcw')));
-    mine=localStorage.getItem('pcu')||'';Object.assign(G,JSON.parse(localStorage.getItem('pcg')));Object.assign(T,JSON.parse(localStorage.getItem('pct')));
+    const savedCfg = JSON.parse(get('pcw')||'null');
+    if(savedCfg && typeof savedCfg === 'object') Object.assign(cfg, savedCfg);
+    mine = get('pcu');
+    const savedG = JSON.parse(get('pcg')||'null');
+    if(savedG && typeof savedG === 'object') Object.assign(G, savedG);
+    const savedT = JSON.parse(get('pct')||'null');
+    if(savedT && typeof savedT === 'object') Object.assign(T, savedT);
 }catch(e){}
 
 if(!D[cfg.k])cfg.k=0;
+if(cfg.l!=='ur'&&cfg.l!=='en')cfg.l='ur';
+if(cfg.m!=='a'&&cfg.m!=='d')cfg.m='a';
 if(!Array.isArray(cfg.playlist)) cfg.playlist = [];
+if(!cfg.adminPin) cfg.adminPin = DEFAULT_ADMIN_PIN;
+if(typeof cfg.adminBorder !== 'string') cfg.adminBorder = '';
+if(typeof cfg.borderScale !== 'number' || Number.isNaN(cfg.borderScale)) cfg.borderScale = 100;
+if(typeof cfg.adIntervalSec !== 'number' || !Number.isFinite(cfg.adIntervalSec) || cfg.adIntervalSec < 5) {
+  cfg.adIntervalSec = DEFAULT_AD_INTERVAL_SEC;
+}
+cfg.a = Math.max(0, Math.min(5, +cfg.a || 0));
+cfg.d = Math.max(0, Math.min(5, +cfg.d || 0));
+
+const getAdIntervalMs = () => Math.max(5, Number(cfg.adIntervalSec) || DEFAULT_AD_INTERVAL_SEC) * 1000;
+
+function syncAdIntervalInputs(){
+ const totalSec = Math.max(5, Number(cfg.adIntervalSec) || DEFAULT_AD_INTERVAL_SEC);
+ const mins = Math.floor(totalSec / 60);
+ const secs = totalSec % 60;
+ if($('adIntervalMinInput')) $('adIntervalMinInput').value = mins;
+ if($('adIntervalSecInput')) $('adIntervalSecInput').value = secs;
+}
+
+const shrink=(f,maxDim=600,q=0.8)=>new Promise((r,rej)=>{
+ const i=new Image(),url=URL.createObjectURL(f);
+ i.onload=()=>{
+  const k=Math.min(1,maxDim/Math.max(i.width,i.height));
+  const c=document.createElement('canvas');
+  c.width=Math.round(i.width*k);
+  c.height=Math.round(i.height*k);
+  const g=c.getContext('2d');
+  g.clearRect(0,0,c.width,c.height);
+  g.drawImage(i,0,0,c.width,c.height);
+  URL.revokeObjectURL(url);
+  const isPng=f.type==='image/png'||/\.png(\?|$)/i.test(f.name||'');
+  r(isPng?c.toDataURL('image/png'):c.toDataURL('image/jpeg',q));
+ };
+ i.onerror=()=>{URL.revokeObjectURL(url);rej(new Error('img'));};
+ i.src=url;
+});
+
+function processBorderImage(imgEl){
+ const size=600,c=document.createElement('canvas');
+ c.width=size;c.height=size;
+ const g=c.getContext('2d');
+ g.clearRect(0,0,size,size);
+ const scale=Math.max(size/imgEl.naturalWidth,size/imgEl.naturalHeight);
+ const w=imgEl.naturalWidth*scale,h=imgEl.naturalHeight*scale;
+ const x=(size-w)/2,y=(size-h)/2;
+ g.save();
+ g.beginPath();
+ g.arc(size/2,size/2,size/2,0,Math.PI*2);
+ g.clip();
+ g.drawImage(imgEl,x,y,w,h);
+ g.restore();
+ const d=g.getImageData(0,0,size,size),px=d.data;
+ for(let i=0;i<px.length;i+=4){
+  if(px[i]<18&&px[i+1]<18&&px[i+2]<18&&px[i+3]>0){
+   px[i+3]=0;
+  }
+ }
+ g.putImageData(d,0,0);
+ return c.toDataURL('image/png');
+}
+
+function loadAdminBorderImage(){
+ if(cfg.adminBorder){
+  const im=new Image();
+  im.onload=()=>{adminBorderImg=im;draw()};
+  im.src=cfg.adminBorder;
+ }else{
+  adminBorderImg=null;
+  draw();
+ }
+}
+loadAdminBorderImage();
 build();
-const num=n=>cfg.l==='ur'?ur(n):String(n);
-const shrink=f=>new Promise(r=>{const i=new Image();i.onload=()=>{const k=Math.min(1,700/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);r(c.toDataURL('image/jpeg',.8))};i.src=URL.createObjectURL(f)});
+const num=n=>cfg.l==='ur'?ur(n):String(n==null?'':n);
+const readAsDataUrl=f=>new Promise((res,rej)=>{const frd=new FileReader();frd.onload=()=>res(frd.result);frd.onerror=rej;frd.readAsDataURL(f);});
+
+const URDU_PLACE_MAP={
+ 'Karachi':'کراچی','Karachi Division':'کراچی ڈویژن','Karachi District':'ضلع کراچی',
+ 'Shershah':'شیر شاہ','Sher Shah':'شیر شاہ','Shershah Village':'شیر شاہ ویلیج','Sher Shah Village':'شیر شاہ ویلیج',
+ 'Sindh Industrial Trading Estate':'سائٹ ایریا','SITE':'سائٹ ایریا','Site':'سائٹ ایریا',
+ 'Clifton':'کلفٹن','Gulshan-e-Iqbal':'گلشن اقبال','Gulshan e Iqbal':'گلشن اقبال','Gulistan-e-Johar':'گلستان جوہر',
+ 'North Nazimabad':'نارتھ ناظم آباد','Nazimabad':'ناظم آباد','PECHS':'پی ای سی ایچ ایس','Korangi':'کورنگی',
+ 'Landhi':'لانڈھی','Malir':'ملیر','Orangi Town':'اورنگی ٹاؤن','Orangi':'اورنگی','Lyari':'لیاری','Saddar':'صدر',
+ 'Village':'ویلیج','Town':'ٹاؤن','Division':'ڈویژن','District':'ضلع','Road':'روڈ','Street':'اسٹریٹ',
+ 'Sector':'سیکٹر','Block':'بلاک','Phase':'فیز','Area':'علاقہ','Pakistan':'پاکستان','Sindh':'سندھ','Province':'صوبہ',
+ 'Colony':'کالونی','Chowk':'چوک','Goth':'گوٹھ','Society':'سوسائٹی','Cantonment':'کنٹونمنٹ','Defence':'ڈیفنس',
+ 'Bahria Town':'بحریہ ٹاؤن','Gulberg':'گلبرگ','Lahore':'لاہور','Islamabad':'اسلام آباد','Rawalpindi':'راولپنڈی',
+ 'Faisalabad':'فیصل آباد','Peshawar':'پشاور','Quetta':'کوئٹہ','Multan':'ملتان','Hyderabad':'حیدرآباد',
+ 'Punjab':'پنجاب','Balochistan':'بلوچستان','Khyber Pakhtunkhwa':'خیبر پختونخوا'
+};
+
+function applyTextPalette(){
+ activePalette={ ...UNIVERSAL_WATCH_PALETTE };
+ wrap.style.setProperty('--dyn-primary',activePalette.pri);
+ wrap.style.setProperty('--dyn-secondary',activePalette.sec);
+ wrap.style.setProperty('--dyn-num',activePalette.num);
+ wrap.style.setProperty('--dyn-hand',activePalette.handH);
+ wrap.style.setProperty('--dyn-shadow',activePalette.sh);
+ wrap.style.setProperty('--dig-glow',activePalette.glow);
+ wrap.style.setProperty('--theme-text-stroke','rgba(255,255,255,0.22)');
+}
 
 function status(n){let t=n.getHours()*60+n.getMinutes()+n.getSeconds()/60;if(t<T.fajr)t+=1440;
  const g=SG.find(x=>t>=x[0]&&t<x[1])||SG[0];return{f:(t-g[0])/(g[1]-g[0]),red:g[1]-t<=g[2]}}
 
+function formatDigitalDigits(val){
+ const s=String(val==null?'':val);
+ if(cfg.d===4) return ar(s);
+ if(cfg.d===5) return ur(s);
+ return s;
+}
+
 function texts(n){
- const L=STR[cfg.l],t=n.getHours()*60+n.getMinutes(),p=NP.find(x=>x[1]>t)||NP[0];
- $('npn').textContent=L.pr[p[0]];$('npt').textContent=f12(p[1]);
+ const L=STR[cfg.l]||STR.ur;
+ const t=n.getHours()*60+n.getMinutes();
+ const p=(Array.isArray(NP)&&NP.find(x=>x[1]>t))||(Array.isArray(NP)&&NP[0])||[0,T.dhuhr];
+ $('npn').textContent=(L.pr&&L.pr[p[0]])||'';
+ $('npt').textContent=f12(p[1]);
  const off=(cfg.h===null?(TZ==='Asia/Karachi'||G.cc==='pk'?-1:0):cfg.h)+HOFF;
- try{const q=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric',month:'numeric',year:'numeric'}).formatToParts(new Date(n.getTime()+off*864e5)),g=k=>+q.find(x=>x.type===k).value;
-  $('hd').textContent=num(g('day'));$('hmn').textContent=L.months[g('month')-1];$('hy').textContent=num(g('year'))+L.ah}catch(e){}
+ try{
+  const q=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric',month:'numeric',year:'numeric'}).formatToParts(new Date(n.getTime()+off*864e5));
+  const g=k=>{
+   const found=q.find(x=>x.type===k);
+   return found ? +found.value : 0;
+  };
+  const dVal=g('day')||1;
+  const mVal=g('month')||1;
+  const yVal=g('year')||1448;
+  $('hd').textContent=num(dVal);
+  $('hmn').textContent=(L.months&&L.months[mVal-1])||'';
+  $('hy').textContent=num(yVal)+L.ah;
+ }catch(e){}
  $('greg').textContent=n.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
- const h=n.getHours(),dd=cfg.m==='d'&&cfg.d==5,f=v=>dd?ur(v):v;
- $('hh').textContent=f(String(h%12||12).padStart(2,'0'));$('mm').textContent=f(String(n.getMinutes()).padStart(2,'0'));$('ap').textContent=h<12?'AM':'PM';
+ const h=n.getHours();
+ const hr12=String(h%12||12).padStart(2,'0');
+ const min2=String(n.getMinutes()).padStart(2,'0');
+ $('hh').textContent=formatDigitalDigits(hr12);
+ $('mm').textContent=formatDigitalDigits(min2);
+ $('ap').textContent=h<12?'AM':'PM';
 }
 
 function arc(r,a,b){ctx.beginPath();ctx.arc(S/2,S/2,r,a,b)}
-function hand(a,l,w,col,tp){const c=S/2;ctx.save();ctx.translate(c,c);ctx.rotate(a);ctx.fillStyle=ctx.strokeStyle=col;ctx.shadowColor='rgba(0,0,0,.45)';ctx.shadowBlur=S*.012;
- if(tp){ctx.beginPath();ctx.moveTo(-l*.15,-w/2);ctx.lineTo(l*.25,-w/2);ctx.lineTo(l,0);ctx.lineTo(l*.25,w/2);ctx.lineTo(-l*.15,w/2);ctx.fill()}
- else{ctx.lineWidth=w;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-l*.15,0);ctx.lineTo(l,0);ctx.stroke()}ctx.restore()}
+function hand(a,l,w,col,tp){
+ const c=S/2;
+ ctx.save();
+ ctx.translate(c,c);
+ ctx.rotate(a);
+ ctx.fillStyle=ctx.strokeStyle=col;
+ ctx.shadowColor=activePalette.sh;
+ ctx.shadowBlur=Math.max(2,S*.008);
+ if(tp===1){
+  ctx.beginPath();
+  ctx.moveTo(-l*.08,-w*.55);
+  ctx.lineTo(l*.82,-w*.18);
+  ctx.lineTo(l,0);
+  ctx.lineTo(l*.82,w*.18);
+  ctx.lineTo(-l*.08,w*.55);
+  ctx.closePath();
+  ctx.fill();
+ }else if(tp===2){
+  ctx.lineWidth=w;ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(-l*.08,0);ctx.lineTo(l,0);ctx.stroke();
+  ctx.beginPath();ctx.arc(l*.68,0,w*.65,0,Math.PI*2);ctx.fill();
+ }else if(tp===3){
+  ctx.beginPath();
+  ctx.moveTo(-l*.08,-w*.75);
+  ctx.lineTo(l,0);
+  ctx.lineTo(-l*.08,w*.75);
+  ctx.closePath();
+  ctx.fill();
+ }else{
+  ctx.lineWidth=w;ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(-l*.1,0);ctx.lineTo(l,0);ctx.stroke();
+ }
+ ctx.restore();
+}
 
-const HS=[{h:[.27,.03],m:[.38,.02],tp:1},{h:[.25,.014],m:[.37,.01],tp:0},{h:[.24,.034],m:[.35,.022],tp:0}];
+const HS=[
+ {h:[.27,.012],m:[.38,.008],tp:1},
+ {h:[.26,.011],m:[.37,.0075],tp:3},
+ {h:[.25,.010],m:[.37,.0065],tp:2},
+ {h:[.26,.011],m:[.38,.007],tp:1},
+ {h:[.27,.0125],m:[.39,.008],tp:0},
+ {h:[.26,.0085],m:[.38,.0055],tp:0}
+];
+
 function dial(n,th,Ri){
- const c=S/2,s=cfg.a,gc=th.i;
+ const c=S/2,s=cfg.a,gc=activePalette.num,stStyle=s%4;
  const pt=(a,r)=>[c+Math.cos(a)*r,c+Math.sin(a)*r];
  ctx.textAlign='center';ctx.textBaseline='middle';
- for(let i=0;i<60;i++){const a=i*Math.PI/30-Math.PI/2,M=i%5==0;
-  if(s==2){if(M){const[x,y]=pt(a,Ri-S*.02);ctx.fillStyle=gc;ctx.beginPath();ctx.arc(x,y,S*(i%15?.008:.014),0,7);ctx.fill()}continue}
-  const[x1,y1]=pt(a,Ri),[x2,y2]=pt(a,Ri-S*(M?(s?.04:.05):.022));
-  ctx.globalAlpha=M?1:.5;ctx.strokeStyle=gc;ctx.lineWidth=S*(M?.006:.0025);ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke()}
+ const showDigits=(stStyle!==2);
+ 
+ for(let i=0;i<60;i++){
+  const a=i*Math.PI/30-Math.PI/2,M=i%5==0;
+  if(stStyle===2){
+   if(M){
+    const[x1,y1]=pt(a,Ri),[x2,y2]=pt(a,Ri-S*.032);
+    ctx.strokeStyle=activePalette.sec;ctx.lineWidth=Math.max(1.2,S*.0055);ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+   }
+   continue;
+  }
+  if(M && showDigits) continue;
+  const[x1,y1]=pt(a,Ri),[x2,y2]=pt(a,Ri-S*(M?(stStyle==1?.025:.032):.012));
+  ctx.globalAlpha=M?.92:.36;ctx.strokeStyle=M?gc:activePalette.sec;ctx.lineWidth=Math.max(0.8,S*(M?.0045:.002));ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+ }
  ctx.globalAlpha=1;
- if(s<2){ctx.fillStyle=gc;ctx.font='bold '+S*(s?.058:.07)+'px serif';
-  (s?[12,1,2,3,4,5,6,7,8,9,10,11]:[12,3,6,9]).forEach(h=>{const[x,y]=pt(h*Math.PI/6-Math.PI/2,Ri-S*.09);ctx.fillText(num(h),x,y)})}
- const h=n.getHours()%12,m=n.getMinutes(),sc=n.getSeconds(),A=x=>x*2*Math.PI-Math.PI/2,H=HS[s];
- hand(A((h+m/60)/12),S*H.h[0],S*H.h[1],th.i,H.tp);
- hand(A((m+sc/60)/60),S*H.m[0],S*H.m[1],th.m,H.tp);
- hand(A(sc/60),S*.4,S*.004,RED,0);
- ctx.fillStyle=th.i;ctx.beginPath();ctx.arc(c,c,S*.018,0,7);ctx.fill();
- ctx.fillStyle=RED;ctx.beginPath();ctx.arc(c,c,S*.007,0,7);ctx.fill();
+
+ if(showDigits){
+  const dialFontPx=Math.max(10.5,Math.min(30,S*.058));
+  ctx.fillStyle=gc;
+  ctx.strokeStyle='rgba(255,255,255,0.22)';
+  ctx.lineWidth=Math.max(0.35,S*.0012);
+  ctx.shadowColor=activePalette.sh;
+  ctx.shadowBlur=Math.max(2,S*.008);
+  ctx.font='700 '+dialFontPx+'px sans-serif';
+  [12,1,2,3,4,5,6,7,8,9,10,11].forEach(h=>{
+   const a=h*Math.PI/6-Math.PI/2;
+   let txt=String(h);
+   if(stStyle===1) txt=rom(h);
+   const tx=pt(a,Ri-S*.048)[0],ty=pt(a,Ri-S*.048)[1];
+   ctx.fillText(txt,tx,ty);
+   ctx.strokeText(txt,tx,ty);
+  });
+  ctx.shadowBlur=0;
+ }
+ const h=n.getHours()%12,m=n.getMinutes(),sc=n.getSeconds(),A=x=>x*2*Math.PI-Math.PI/2,H=HS[s%HS.length];
+ hand(A((h+m/60)/12),S*H.h[0],Math.max(1.8,S*H.h[1]),activePalette.handH,H.tp);
+ hand(A((m+sc/60)/60),S*H.m[0],Math.max(1.4,S*H.m[1]),activePalette.handM,H.tp);
+ hand(A(sc/60),S*.44,Math.max(0.9,S*.0025),RED,0);
+ ctx.fillStyle=activePalette.handH;ctx.beginPath();ctx.arc(c,c,Math.max(2.5,S*.013),0,7);ctx.fill();
+ ctx.fillStyle=RED;ctx.beginPath();ctx.arc(c,c,Math.max(1.2,S*.0055),0,7);ctx.fill();
 }
 
 function draw(){
  if(!S)return;
- const n=new Date(),th=D[cfg.k],c=S/2,bw=S*.022,lw=S*.016,R=c-bw-lw/2-S*.002;
+ const n=new Date(),c=S/2,lw=Math.max(1.5,S*.009),R=c-lw/2-S*.02;
  ctx.clearRect(0,0,S,S);
- const g=ctx.createLinearGradient(0,0,S,S);g.addColorStop(0,th.g[0]);g.addColorStop(.5,th.g[1]);g.addColorStop(1,th.g[0]);
- ctx.strokeStyle=g;ctx.lineWidth=bw;arc(c-bw/2,0,7);ctx.stroke();
- const st=status(n),col=st.red?RED:th.ac;
- ctx.lineWidth=lw;ctx.strokeStyle=th.tr;arc(R,0,7);ctx.stroke();
- ctx.strokeStyle=col;ctx.shadowColor=col;ctx.shadowBlur=S*.02;ctx.lineCap='round';
+
+ const st=status(n),col=st.red?RED:GREEN;
+ ctx.lineWidth=lw;ctx.strokeStyle=FIXED_TRACK;arc(R,0,7);ctx.stroke();
+ 
+ ctx.strokeStyle=col;ctx.shadowColor=col;ctx.shadowBlur=Math.max(3,S*.02);ctx.lineCap='round';
  arc(R,-Math.PI/2,-Math.PI/2+Math.max(.002,st.f)*2*Math.PI);ctx.stroke();ctx.shadowBlur=0;ctx.lineCap='butt';
- if(cfg.m==='a')dial(n,th,R-lw/2-S*.014);
+ 
+ if(cfg.m==='a')dial(n,D[cfg.k],R-lw/2-S*.014);
+
+ if(adminBorderImg&&adminBorderImg.complete&&adminBorderImg.naturalWidth){
+  const bScale=(cfg.borderScale||100)/100;
+  const bw=S*bScale,bh=S*bScale;
+  const bx=c-bw/2,by=c-bh/2;
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(c,c,c,0,Math.PI*2);
+  ctx.clip();
+  ctx.drawImage(adminBorderImg,bx,by,bw,bh);
+  ctx.restore();
+ }
 }
 function tick(){load();checkAd();texts(new Date());draw()}
 function rs(){S=wrap.clientWidth;const d=devicePixelRatio||1;cv.width=cv.height=S*d;ctx.setTransform(d,0,0,d,0,0)}
 
 function bgApply(){
- const b=$('bg'),v=cfg.bg,P=D[cfg.k].p;let img=P?P[0]:'none',sz=P?P[1]:'auto',mk=MP;
- if(v[0]=='u'&&dials[+v.slice(1)]){img=`url("${dials[+v.slice(1)]}")`;sz='cover';mk=MH}
- else if(v=='me'&&mine){img=`url("${mine}")`;sz='cover';mk=MH}
+ const b=$('bg'),v=cfg.bg,P=(D[cfg.k]&&D[cfg.k].p)||['none','auto'];let img=P[0]||'none',sz=P[1]||'auto';
+ if(v[0]=='u'&&dials[+v.slice(1)]){img=`url("${dials[+v.slice(1)]}")`;sz='cover'}
+ else if(v=='me'&&mine){img=`url("${mine}")`;sz='cover'}
  else cfg.bg='n';
- b.style.backgroundImage=img;b.style.backgroundSize=sz;b.style.backgroundPosition='center';b.style.opacity=sz=='cover'?.6:1;
- b.style.webkitMaskImage=b.style.maskImage=mk;
+ b.style.backgroundImage=img;b.style.backgroundSize=sz;b.style.backgroundPosition='center';b.style.opacity=sz=='cover'?.88:1;
+ b.style.webkitMaskImage='none';b.style.maskImage='none';
+ applyTextPalette();
 }
+
+/* ===== لوکیشن / جی پی ایس سسٹم ===== */
+let geoFix=!!get('pcg'),lastAcc=9999,lastFixAt=0,lastGeoAt=0,locState='ask',gpsWatch=null,permHooked=false;
+const addrMem={ur:get('plaur'),en:get('plaen')},addrKey={ur:'',en:''},inflight={ur:false,en:false};
+const LOC_MSG={
+ ur:{ask:'لوکیشن آن کریں',wait:'ایڈریس تلاش ہو رہا ہے…',denied:'لوکیشن کی اجازت دیں',unavail:'لوکیشن دستیاب نہیں',insecure:'لوکیشن کے لیے HTTPS ضروری ہے',fail:'ایڈریس دستیاب نہیں'},
+ en:{ask:'Turn on location',wait:'Finding address…',denied:'Allow location access',unavail:'Location unavailable',insecure:'HTTPS required for location',fail:'Address unavailable'}
+};
+const AR_RE=/[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/,AR_RE_G=new RegExp(AR_RE.source,'g');
+const coordKey=()=>G.lat.toFixed(4)+','+G.lng.toFixed(4);
+
+function distM(a,b,c,d){
+ const t=Math.PI/180,x=Math.sin((c-a)*t/2)**2+Math.cos(a*t)*Math.cos(c*t)*Math.sin((d-b)*t/2)**2;
+ return 12742000*Math.asin(Math.sqrt(x));
+}
+
+function cleanAddressByLang(raw,lang){
+ if(!raw)return '';
+ const keys=Object.keys(URDU_PLACE_MAP).sort((a,b)=>b.length-a.length),out=[];
+ const skipNames=new Set(['karachi','karachi division','karachi district','sindh','pakistan','کراچی','کراچی ڈویژن','ضلع کراچی','سندھ','پاکستان']);
+ String(raw).replace(/[,،]+/g,',').replace(/[0-9٠-٩۰-۹]/g,'').split(',').forEach(p=>{
+  if(lang==='ur'){
+   keys.forEach(k=>{p=p.replace(new RegExp('\\b'+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','gi'),URDU_PLACE_MAP[k])});
+   if(AR_RE.test(p))p=p.replace(/[A-Za-z]/g,'');
+  }else p=p.replace(AR_RE_G,'');
+  p=p.replace(/[-–—/\\()[\]{}]+/g,' ').replace(/\s+/g,' ').trim();
+  const norm=p.toLowerCase();
+  if(p&&!skipNames.has(norm)&&!skipNames.has(p)&&!out.some(u=>u.toLowerCase()===norm))out.push(p);
+ });
+ return out.slice(0,2).join(lang==='ur'?'، ':', ');
+}
+
+function buildAddressFromNominatim(j,lang){
+ const a=(j&&j.address)||{},f=(...k)=>{for(const x of k)if(a[x])return a[x];return ''};
+ const road=f('road','pedestrian','footway','residential','path');
+ const area=f('neighbourhood','quarter','suburb','city_district');
+ const area2=(!road&&a.suburb&&a.suburb!==area)?a.suburb:'';
+ const town=f('town','village','municipality');
+ const list=[road,area,area2,town].filter(Boolean);
+ let out=cleanAddressByLang(list.join(', '),lang);
+ if(!out&&j&&j.display_name)out=cleanAddressByLang(j.display_name.split(',').slice(0,2).join(','),lang);
+ return out;
+}
+
+async function fetchJson(url,ms=12000){
+ const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);
+ try{
+  const r=await fetch(url,{headers:{'Accept':'application/json'},signal:c.signal});
+  if(!r.ok)throw new Error('http '+r.status);
+  return await r.json();
+ }finally{clearTimeout(t)}
+}
+
+async function fetchAddressForLang(lat,lon,lang){
+ try{
+  const j=await fetchJson(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=18&addressdetails=1&accept-language=${lang==='ur'?'ur,en':'en'}&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lon)}`);
+  if(j&&j.address&&j.address.country_code)G.cc=j.address.country_code;
+  const addr=buildAddressFromNominatim(j,lang);
+  if(addr)return addr;
+ }catch(e){}
+ const j2=await fetchJson(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lon)}&localityLanguage=${lang==='ur'?'ur':'en'}`);
+ if(j2&&j2.countryCode)G.cc=String(j2.countryCode).toLowerCase();
+ const addr=cleanAddressByLang([j2.locality,j2.city].filter(Boolean).join(', '),lang);
+ if(!addr)throw new Error('no address');
+ return addr;
+}
+
+function getAnySavedAddress(lang){
+ if(addrMem[lang])return cleanAddressByLang(addrMem[lang],lang);
+ return cleanAddressByLang(addrMem[lang==='ur'?'en':'ur'],lang)||'';
+}
+
+function setLocationTextSafely(nextText,lang){
+ const el=$('loc');if(!el)return;
+ lang=lang||cfg.l;
+ let txt=String(nextText||'').trim();
+ if(!txt)txt=getAnySavedAddress(lang);
+ if(!txt)txt=(LOC_MSG[lang]||LOC_MSG.ur)[locState]||LOC_MSG.ur.ask;
+ if(el.textContent!==txt)el.textContent=txt;
+}
+
+async function ensureAddress(lang,force){
+ if(!geoFix||inflight[lang])return;
+ const key=coordKey();
+ if(!force&&addrKey[lang]===key)return;
+ inflight[lang]=true;lastGeoAt=Date.now();
+ if(!addrMem[lang]&&locState!=='denied')locState='wait';
+ try{
+  const addr=await fetchAddressForLang(G.lat,G.lng,lang);
+  if(addr){addrMem[lang]=addr;addrKey[lang]=key;put('pla'+lang,addr);locState='ok'}
+ }catch(e){if(!addrMem[lang])locState='fail'}
+ finally{inflight[lang]=false;setLocationTextSafely('',cfg.l)}
+}
+
+function refreshAddressDisplay(forceFetch=false){
+ setLocationTextSafely('',cfg.l);
+ if(forceFetch)ensureAddress(cfg.l);
+}
+
+function updateCoordsAndAddresses(lat,lng){onFix({coords:{latitude:lat,longitude:lng,accuracy:50}})}
+
+function onFix(p){
+ const lat=p.coords.latitude,lng=p.coords.longitude,now=Date.now();
+ const acc=Number.isFinite(p.coords.accuracy)?p.coords.accuracy:9999;
+ if(!Number.isFinite(lat)||!Number.isFinite(lng))return;
+ if(lastFixAt&&acc>lastAcc*3&&acc>200&&now-lastFixAt<60000)return;
+ const first=!lastFixAt,moved=first||!geoFix||distM(G.lat,G.lng,lat,lng)>25;
+ geoFix=true;lastAcc=acc;lastFixAt=now;
+ if(locState==='denied'||locState==='ask'||locState==='unavail')locState='wait';
+ if(!moved)return;
+ G.lat=lat;G.lng=lng;put('pcg',JSON.stringify(G));
+ lastK='';retry=0;load();
+ if(first||now-lastGeoAt>8000)ensureAddress(cfg.l);
+}
+
+function onGeoErr(e){
+ if(e&&e.code===1){locState='denied';if(gpsWatch!==null){navigator.geolocation.clearWatch(gpsWatch);gpsWatch=null}}
+ else if(!geoFix)locState='unavail';
+ setLocationTextSafely('',cfg.l);
+}
+
+function startLiveGpsWatch(){
+ if(!navigator.geolocation||gpsWatch!==null)return;
+ gpsWatch=navigator.geolocation.watchPosition(onFix,onGeoErr,{enableHighAccuracy:true,maximumAge:5000,timeout:30000});
+}
+
+function locate(){
+ if(!navigator.geolocation){locState='unavail';setLocationTextSafely('',cfg.l);return}
+ if(window.isSecureContext===false){locState='insecure';setLocationTextSafely('',cfg.l);return}
+ if(!permHooked&&navigator.permissions&&navigator.permissions.query){
+  permHooked=true;
+  navigator.permissions.query({name:'geolocation'}).then(ps=>{ps.onchange=()=>{
+   if(ps.state==='granted')locate();
+   else if(ps.state==='denied')onGeoErr({code:1});
+  }}).catch(()=>{});
+ }
+ startLiveGpsWatch();
+ navigator.geolocation.getCurrentPosition(onFix,e=>{
+  if(e&&e.code!==1)navigator.geolocation.getCurrentPosition(onFix,onGeoErr,{enableHighAccuracy:false,timeout:20000,maximumAge:60000});
+  else onGeoErr(e);
+ },{enableHighAccuracy:true,timeout:20000,maximumAge:0});
+}
+
+$('loc').style.cursor='pointer';
+$('loc').onclick=()=>{if(!geoFix||locState==='denied'||locState==='unavail')locate();else ensureAddress(cfg.l,true)};
+setInterval(()=>{if(geoFix&&addrKey[cfg.l]!==coordKey()&&Date.now()-lastGeoAt>10000)ensureAddress(cfg.l)},10000);
+
 function apply(){
- const L=STR[cfg.l],th=D[cfg.k],s=fr.style,op=a=>a.map((x,i)=>`<option value="${i}">${x}</option>`).join('');
- s.setProperty('--bg1',th.bg[0]);s.setProperty('--bg2',th.bg[1]);s.setProperty('--g0',th.g[0]);s.setProperty('--g1',th.g[1]);s.setProperty('--gl',th.gl);s.setProperty('--ac',th.ac);s.setProperty('--tx',th.tx);s.setProperty('--i',th.i);s.setProperty('--wb',th.wb);
+ const L=STR[cfg.l]||STR.ur,op=a=>a.map((x,i)=>`<option value="${i}">${x}</option>`).join('');
  wrap.style.setProperty('--sz',cfg.z);
  fr.dataset.mode=cfg.m==='a'?'analog':'digital';fr.dataset.ds=cfg.d;fr.dataset.lang=cfg.l;
  document.documentElement.lang=cfg.l;
  $('mode').innerHTML=`<option value="a">${L.mode[0]}</option><option value="d">${L.mode[1]}</option>`;
  $('thm').innerHTML=op(L.dn);$('sty').innerHTML=op(cfg.m==='a'?L.as:L.ds);
+ $('bdx').textContent=L.bdRm;
+ $('bds').value=cfg.borderScale;
+ $('bdsVal').textContent=cfg.borderScale+'%';
+ syncAdIntervalInputs();
  $('hj').innerHTML=`<option value="a">${L.hja}</option>`+[-2,-1,0,1,2].map(v=>`<option value="${v}">${L.hj} ${v>0?'+':''}${v}</option>`).join('');
  let o=`<option value="n">${L.bg0}</option>`;
  if(mine)o+=`<option value="me">${L.me}</option>`;
  o+=dials.map((x,i)=>`<option value="u${i}">${L.ad} ${i+1}</option>`).join('');
  $('dl').innerHTML=o;
+ $('uBgTxt').textContent=L.uBgUp;$('ubgx').textContent=L.uBgRm;
  $('lsz').textContent=L.sz;$('gps').textContent=L.gps;$('bgx').textContent=L.rm;$('pin').placeholder=L.pin;$('lup').textContent=L.up;$('dd').textContent=L.del;
  
- let c='';try{c=localStorage.getItem('pcl'+cfg.l)}catch(e){}
- $('loc').textContent=c||L.loc;
+ refreshAddressDisplay(true);
  bgApply();
  $('lang').value=cfg.l;$('dl').value=cfg.bg;$('sty').value=cfg[cfg.m];$('mode').value=cfg.m;$('thm').value=cfg.k;$('hj').value=cfg.h===null?'a':cfg.h;$('sz').value=cfg.z;
  renderPlaylistUI();
@@ -319,76 +773,129 @@ function apply(){
  put('pcw',JSON.stringify(cfg));
  rs();tick();
 }
-function locate(){
- if(!navigator.geolocation)return;
- $('loc').textContent = STR[cfg.l].loc;
- navigator.geolocation.getCurrentPosition(async p=>{
-  G.lat=p.coords.latitude;G.lng=p.coords.longitude;
-  try{
-   for(const l of['ur','en']){
-    const r=await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&zoom=18&addressdetails=1&accept-language=${l}&lat=${G.lat}&lon=${G.lng}`),j=await r.json(),a=j.address||{};
-    if(l==='en')G.cc=a.country_code||G.cc;
-    const x=[a.road,a.suburb||a.neighbourhood||a.quarter||a.city_district,a.city||a.town||a.village||a.municipality].filter((v,i,k)=>v&&k.indexOf(v)==i).join(STR[l].sep);
-    if(x)put('pcl'+l,x)}
-  }catch(e){}
-  put('pcg',JSON.stringify(G));lastK='';retry=0;apply()},()=>{ $('loc').textContent = STR[cfg.l].loc; },{timeout:12000,enableHighAccuracy:true});
+
+function setAdminBorderScale(val){
+ const minVal=+$('bds').min||50;
+ const maxVal=+$('bds').max||150;
+ const clamped=Math.max(minVal,Math.min(maxVal,Math.round(+val||100)));
+ cfg.borderScale=clamped;
+ $('bds').value=clamped;
+ $('bdsVal').textContent=clamped+'%';
+ put('pcw',JSON.stringify(cfg));
+ draw();
 }
 
-// ===== پلے لسٹ بیسڈ ملٹی ایڈ سسٹم (15 تک) =====
+function stepAdminBorderScale(delta){
+ setAdminBorderScale((cfg.borderScale||100)+delta);
+}
+
+async function clearAdminBorder(){
+ cfg.adminBorder='';
+ cfg.borderScale=100;
+ put('pcw',JSON.stringify(cfg));
+ $('bdf').value='';
+ $('bds').value=100;
+ $('bdsVal').textContent='100%';
+ loadAdminBorderImage();
+}
+
+function resetAdminBorderScale(){
+ setAdminBorderScale(100);
+}
+
+function saveAdIntervalSetting(){
+ const rawMin = parseInt($('adIntervalMinInput').value, 10);
+ const rawSec = parseInt($('adIntervalSecInput').value, 10);
+ const mins = Number.isFinite(rawMin) && rawMin > 0 ? rawMin : 0;
+ const secs = Number.isFinite(rawSec) && rawSec > 0 ? rawSec : 0;
+ const totalSec = Math.max(5, (mins * 60) + secs);
+ cfg.adIntervalSec = totalSec;
+ syncAdIntervalInputs();
+ if(!isAdShowing){
+  nextAdEligibleAt = Date.now() + getAdIntervalMs();
+ }
+ put('pcw', JSON.stringify(cfg));
+ const dispMin = Math.floor(totalSec / 60);
+ const dispSec = totalSec % 60;
+ $('adIntervalStatus').textContent = `محفوظ (${dispMin} منٹ ${dispSec} سیکنڈ)`;
+ setTimeout(()=>{ if($('adIntervalStatus')) $('adIntervalStatus').textContent = ''; }, 2500);
+}
+
+function saveNewAdminPin(){
+  const val = $('newAdminPinInput').value.trim();
+  if(!val) return;
+  cfg.adminPin = val;
+  put('pcw', JSON.stringify(cfg));
+  $('newAdminPinInput').value = '';
+  $('pin').value = val;
+  $('pinSaveStatus').textContent = 'تبدیل ہو گیا';
+  setTimeout(()=>{ $('pinSaveStatus').textContent = ''; }, 2500);
+}
+
 let currentAdIndex = 0;
 let adDisplayStartTime = 0;
 let isAdShowing = false;
+let nextAdEligibleAt = Date.now() + getAdIntervalMs();
+
+function isAdActiveNow(item, nowMs = Date.now()){
+    if(!item) return false;
+    if(item.startDate){ const s = Date.parse(item.startDate); if(!Number.isNaN(s) && nowMs < s) return false; }
+    if(item.endDate){ const e = Date.parse(item.endDate); if(!Number.isNaN(e) && nowMs > e) return false; }
+    return true;
+}
+
+function findNextActiveAdIndex(startIdx, nowMs = Date.now()){
+    if(!Array.isArray(cfg.playlist) || cfg.playlist.length === 0) return -1;
+    for(let offset = 0; offset < cfg.playlist.length; offset++){
+        const idx = (startIdx + offset) % cfg.playlist.length;
+        if(isAdActiveNow(cfg.playlist[idx], nowMs)) return idx;
+    }
+    return -1;
+}
 
 async function addNewAdToPlaylist(input) {
     const file = input.files[0];
     if (!file) return;
     input.value = '';
-    if(cfg.playlist.length >= 15) {
-        alert("آپ زیادہ سے زیادہ 15 اشتہارات شامل کر سکتے ہیں۔");
-        return;
-    }
-    const dataUrl = await shrink(file);
+    if(cfg.playlist.length >= MAX_ADS) { alert("آپ زیادہ سے زیادہ 20 اشتہارات شامل کر سکتے ہیں۔"); return; }
     const isVideo = file.type.startsWith('video/');
-    cfg.playlist.push({
-        src: dataUrl,
-        type: isVideo ? 'video' : 'image',
-        duration: 15 // بائی ڈیفالٹ دورانیہ (سیکنڈ)
-    });
-    put('pcw', JSON.stringify(cfg));
-    renderPlaylistUI();
+    try{
+        const mediaSrc = isVideo ? await readAsDataUrl(file) : await shrink(file, 640, 0.75);
+        cfg.playlist.push({
+            src: mediaSrc, type: isVideo ? 'video' : 'image', duration: isVideo ? 15 : 10, startDate: '', endDate: ''
+        });
+        put('pcw', JSON.stringify(cfg)); renderPlaylistUI();
+    }catch(e){ alert('فائل اپلوڈ نہیں ہو سکی۔'); }
 }
 
-function updateAdDuration(index, val) {
-    const dur = Math.max(5, +val || 15);
-    cfg.playlist[index].duration = dur;
-    put('pcw', JSON.stringify(cfg));
-}
-
+function updateAdDuration(index, val) { cfg.playlist[index].duration = Math.max(3, +val || 10); put('pcw', JSON.stringify(cfg)); }
+function updateAdSchedule(index, field, val) { if(!cfg.playlist[index]) return; cfg.playlist[index][field] = val; put('pcw', JSON.stringify(cfg)); }
 function removeAdFromPlaylist(index) {
+    const wasShowingThisAd = isAdShowing && currentAdIndex === index;
     cfg.playlist.splice(index, 1);
-    if (currentAdIndex >= cfg.playlist.length) currentAdIndex = 0;
-    put('pcw', JSON.stringify(cfg));
-    renderPlaylistUI();
-}
-
-function clearPlaylist() {
-    stopAd();
-    cfg.playlist = [];
-    currentAdIndex = 0;
-    put('pcw', JSON.stringify(cfg));
-    renderPlaylistUI();
+    if (cfg.playlist.length === 0) { currentAdIndex = 0; stopAd(); nextAdEligibleAt = Date.now() + getAdIntervalMs(); }
+    else { if (currentAdIndex >= cfg.playlist.length) currentAdIndex = 0; if (wasShowingThisAd) { stopAd(); nextAdEligibleAt = Date.now() + getAdIntervalMs(); } }
+    put('pcw', JSON.stringify(cfg)); renderPlaylistUI();
 }
 
 function renderPlaylistUI() {
     const container = $('playlistContainer');
     container.innerHTML = '';
+    const now = Date.now();
     cfg.playlist.forEach((item, index) => {
+        const active = isAdActiveNow(item, now);
         const div = document.createElement('div');
         div.className = 'playlist-item';
         div.innerHTML = `
-            <span style="flex-grow:1; font-size:12px; font-weight:bold;">${index + 1}. (${item.type.toUpperCase()})</span>
-            دورانیہ (س): <input type="number" value="${item.duration}" onchange="updateAdDuration(${index}, this.value)" style="width:45px;">
-            <button onclick="removeAdFromPlaylist(${index})" style="background:#830b0b; color:#fff; border:none; border-radius:2px; padding:2px 6px; cursor:pointer;">X</button>
+            <div class="playlist-row">
+                <span style="flex-grow:1; font-size:12px; font-weight:bold;">${index + 1}. (${item.type==='video'?'ویڈیو':'تصویر'}) <span style="color:${active?'#3EF2C4':'#ff8a80'};font-size:10px;">${active?'فعال':'غیر فعال'}</span></span>
+                دورانیہ (س): <input type="number" min="3" max="300" value="${item.duration}" onchange="updateAdDuration(${index}, this.value)" style="width:45px;">
+                <button onclick="removeAdFromPlaylist(${index})" style="background:#830b0b; color:#fff; border:none; border-radius:2px; padding:3px 7px; cursor:pointer; font-size:11px;">حذف</button>
+            </div>
+            <div class="ad-schedule-info" style="display:grid; grid-template-columns:1fr 1fr; gap:4px;">
+                <label>شروع: <input type="datetime-local" value="${item.startDate||''}" onchange="updateAdSchedule(${index}, 'startDate', this.value)" style="width:100%; font-size:10px;"></label>
+                <label>ختم: <input type="datetime-local" value="${item.endDate||''}" onchange="updateAdSchedule(${index}, 'endDate', this.value)" style="width:100%; font-size:10px;"></label>
+            </div>
         `;
         container.appendChild(div);
     });
@@ -397,135 +904,105 @@ function renderPlaylistUI() {
 function showAd(index) {
     if (!cfg.playlist || cfg.playlist.length === 0) return;
     const item = cfg.playlist[index];
-    if (!item) return;
+    if (!item || !isAdActiveNow(item)) return;
 
-    isAdShowing = true;
-    adDisplayStartTime = Date.now();
-    fr.classList.add('ad-mode');
-    $('adOverlay').style.display = 'block';
-
+    isAdShowing = true; adDisplayStartTime = Date.now(); fr.classList.add('ad-mode'); $('adOverlay').style.display = 'block';
     const img = $('adImg'), vid = $('adVid');
-    if (item.type === 'video') {
-        img.style.display = 'none';
-        vid.src = item.src;
-        vid.style.display = 'block';
-        vid.play().catch(() => {});
-    } else {
-        vid.pause();
-        vid.style.display = 'none';
-        img.src = item.src;
-        img.style.display = 'block';
-    }
+    if (item.type === 'video') { img.style.display = 'none'; img.removeAttribute('src'); vid.src = item.src; vid.style.display = 'block'; vid.currentTime = 0; vid.play().catch(() => {}); }
+    else { vid.pause(); vid.style.display = 'none'; vid.removeAttribute('src'); img.src = item.src; img.style.display = 'block'; }
 }
 
 function stopAd() {
     isAdShowing = false;
-    const vid = $('adVid');
-    vid.pause();
-    vid.style.display = 'none';
-    $('adImg').style.display = 'none';
-    $('adOverlay').style.display = 'none';
-    fr.classList.remove('ad-mode');
+    const vid = $('adVid'); vid.pause(); vid.style.display = 'none'; $('adImg').style.display = 'none'; $('adOverlay').style.display = 'none'; fr.classList.remove('ad-mode');
 }
+
+function dismissAdTemporarily() { stopAd(); nextAdEligibleAt = Date.now() + getAdIntervalMs(); if (cfg.playlist.length > 0) currentAdIndex = (currentAdIndex + 1) % cfg.playlist.length; }
 
 function checkAd() {
-    if (!cfg.playlist || cfg.playlist.length === 0) {
-        if (isAdShowing) stopAd();
+    if (!cfg.playlist || cfg.playlist.length === 0) { if (isAdShowing) stopAd(); return; }
+    const now = Date.now();
+    if (isAdShowing) {
+        const currentItem = cfg.playlist[currentAdIndex];
+        if (!currentItem || !isAdActiveNow(currentItem, now)) { stopAd(); nextAdEligibleAt = now + getAdIntervalMs(); currentAdIndex = (currentAdIndex + 1) % cfg.playlist.length; return; }
+        if (now - adDisplayStartTime >= (currentItem.duration || 10) * 1000) { stopAd(); nextAdEligibleAt = now + getAdIntervalMs(); currentAdIndex = (currentAdIndex + 1) % cfg.playlist.length; }
         return;
     }
-
-    const now = Date.now();
-    if (!isAdShowing) {
-        currentAdIndex = 0;
-        showAd(currentAdIndex);
-    } else {
-        const currentItem = cfg.playlist[currentAdIndex];
-        const durationMs = (currentItem ? currentItem.duration : 15) * 1000;
-        if (now - adDisplayStartTime >= durationMs) {
-            stopAd();
-            setTimeout(() => {
-                currentAdIndex = (currentAdIndex + 1) % cfg.playlist.length;
-                showAd(currentAdIndex);
-            }, 1000); // 1 سیکنڈ کا وقفہ اگلی پوسٹ کے درمیان
-        }
+    if (now >= nextAdEligibleAt) {
+        const activeIdx = findNextActiveAdIndex(currentAdIndex, now);
+        if (activeIdx !== -1) { currentAdIndex = activeIdx; showAd(currentAdIndex); }
     }
 }
 
-// ===== جدید تھیم مینیجر (ہر تھیم انفرادی طور پر تبدیل کریں) =====
 async function handleThemeSlotUpload(index, input) {
     const file = input.files[0];
     if (!file) return;
     input.value = '';
-    const dataUrl = await shrink(file);
-    
+    const dataUrl = await shrink(file, 500, 0.72);
     let customThemes = {};
-    try {
-        customThemes = JSON.parse(localStorage.getItem('customThemesObject')) || {};
-    } catch(e){}
-    
-    customThemes[index] = [dataUrl, dataUrl];
-    localStorage.setItem('customThemesObject', JSON.stringify(customThemes));
-    
-    if(D[index]) {
-        D[index].bg = [dataUrl, dataUrl];
-        D[index].g = [dataUrl, dataUrl];
-    }
+    try { customThemes = JSON.parse(get('customThemesObject')||'{}') || {}; } catch(e){}
+    customThemes[index] = dataUrl;
+    try { put('customThemesObject', JSON.stringify(customThemes)); } catch(e){ alert('اسٹوریج بھر گئی۔'); return; }
+    if(D[index]) D[index].p = [`url("${dataUrl}")`, 'cover'];
     apply();
 }
 
 function resetSlotTheme(index) {
     let customThemes = {};
-    try {
-        customThemes = JSON.parse(localStorage.getItem('customThemesObject')) || {};
-    } catch(e){}
+    try { customThemes = JSON.parse(get('customThemesObject')||'{}') || {}; } catch(e){}
     delete customThemes[index];
-    localStorage.setItem('customThemesObject', JSON.stringify(customThemes));
-    
-    if(D_DEFAULT[index]) {
-        D[index].bg = D_DEFAULT[index].bg;
-        D[index].g = D_DEFAULT[index].g;
-        D[index].i = D_DEFAULT[index].i;
-        D[index].gl = D_DEFAULT[index].gl;
-        D[index].ac = D_DEFAULT[index].ac;
-    }
+    put('customThemesObject', JSON.stringify(customThemes));
+    if(D_DEFAULT[index] && D[index]) D[index].p = D_DEFAULT[index].p ? [...D_DEFAULT[index].p] : undefined;
     apply();
 }
 
-function resetToDefaultThemes() {
-    localStorage.removeItem('customThemesObject');
-    D = JSON.parse(JSON.stringify(D_DEFAULT));
-    apply();
-}
+function resetToDefaultThemes() { try{localStorage.removeItem('customThemesObject')}catch(e){} D = JSON.parse(JSON.stringify(D_DEFAULT)); apply(); }
 
 function renderThemeSlotsUI() {
-    const container = $('themeSlotsContainer');
-    container.innerHTML = '';
+    const container = $('themeSlotsContainer'); container.innerHTML = '';
     STR[cfg.l].dn.forEach((name, index) => {
-        const slot = document.createElement('div');
-        slot.className = 'theme-slot';
+        const slot = document.createElement('div'); slot.className = 'theme-slot';
         slot.innerHTML = `
             <div style="font-weight:bold; margin-bottom:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${name}</div>
             <input type="file" accept="image/*" onchange="handleThemeSlotUpload(${index}, this)" style="width:100%; font-size:9px; margin-bottom:4px;">
-            <button onclick="resetSlotTheme(${index})" style="background:#555; color:#fff; border:none; padding:2px 4px; font-size:9px; border-radius:2px; cursor:pointer;">صاف کریں</button>
+            <button onclick="resetSlotTheme(${index})" style="background:#555; color:#fff; border:none; padding:2px 4px; font-size:9px; border-radius:2px; cursor:pointer;">صاف</button>
         `;
         container.appendChild(slot);
     });
 }
 
-
 $('lang').onchange=e=>{cfg.l=e.target.value;apply()};
 $('mode').onchange=e=>{cfg.m=e.target.value;apply()};
 $('sty').onchange=e=>{cfg[cfg.m]=+e.target.value;apply()};
 $('thm').onchange=e=>{cfg.k=+e.target.value;apply()};
+$('bdf').onchange=e=>{
+ const f=e.target.files[0];if(!f)return;
+ const url=URL.createObjectURL(f);
+ const rawImg=new Image();
+ rawImg.onload=()=>{
+  URL.revokeObjectURL(url);
+  cfg.adminBorder=processBorderImage(rawImg);
+  put('pcw',JSON.stringify(cfg));
+  loadAdminBorderImage();
+ };
+ rawImg.onerror=()=>{URL.revokeObjectURL(url)};
+ rawImg.src=url;
+};
+$('bds').oninput=e=>{setAdminBorderScale(e.target.value)};
 $('dl').onchange=e=>{cfg.bg=e.target.value;apply()};
 $('hj').onchange=e=>{cfg.h=e.target.value==='a'?null:+e.target.value;apply()};
 $('sz').oninput=e=>{cfg.z=+e.target.value;apply()};
 
-$('bgf').onchange=async e=>{const f=e.target.files[0];if(!f)return;mine=await shrink(f);put('pcu',mine);cfg.bg='me';apply()};
-$('bgx').onclick=()=>{mine='';try{localStorage.removeItem('pcu')}catch(e){}$('bgf').value='';cfg.bg='n';apply()};
-$('pin').oninput=e=>{$('adm').style.display=e.target.value===ADMIN_PIN?'flex':'none'};
-$('df').onchange=async e=>{const f=e.target.files[0];if(!f)return;dials.push(await shrink(f));put('pcd',JSON.stringify(dials));cfg.bg='u'+(dials.length-1);$('df').value='';apply()};
-$('dd').onclick=()=>{if(cfg.bg[0]!='u')return;dials.splice(+cfg.bg.slice(1),1);put('pcd',JSON.stringify(dials));cfg.bg='n';apply()};
+const handleUserPhotoUpload=async e=>{const f=e.target.files[0];if(!f)return;mine=await shrink(f);put('pcu',mine);cfg.bg='me';apply()};
+const removeUserPhoto=()=>{mine='';try{localStorage.removeItem('pcu')}catch(e){}$('bgf').value='';if($('ubgf'))$('ubgf').value='';if(cfg.bg==='me')cfg.bg='n';apply()};
+
+$('ubgf').onchange=handleUserPhotoUpload;
+$('ubgx').onclick=removeUserPhoto;
+$('bgf').onchange=handleUserPhotoUpload;
+$('bgx').onclick=removeUserPhoto;
+$('pin').oninput=e=>{$('adm').style.display=e.target.value===(cfg.adminPin||DEFAULT_ADMIN_PIN)?'flex':'none'};
+$('df').onchange=async e=>{const f=e.target.files[0];if(!f)return;dials.push(await shrink(f));put('pcd',JSON.stringify(dials));$('df').value='';apply()};
+$('dd').onclick=()=>{if(cfg.bg[0]!='u')return;const rmIdx=+cfg.bg.slice(1);dials.splice(rmIdx,1);put('pcd',JSON.stringify(dials));cfg.bg='n';apply()};
 
 new ResizeObserver(()=>{rs();draw()}).observe(wrap);
 apply();locate();setInterval(tick,1000);
