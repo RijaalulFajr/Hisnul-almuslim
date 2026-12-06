@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>قرآن مجید و اسلامی کتب</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<style>
+  @font-face {
+    font-family: 'CustomNoori';
+    src: url('https://cdn.jsdelivr.net/gh/shaq5161-design/Repository-name@main/Jameel%20Noori%20Nastaleeq%20Regular.ttf') format('truetype');
+    font-display: swap;
+  }
+
+  :root {
+    --emerald-dark: #072219;
+    --emerald-mid: #0e3b2c;
+    --gold: #d4af37;
+    --gold-light: #f0d575;
+    --text-main: #f4f1ea;
+    --text-muted: #b8c4be;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+  body {
+    background: linear-gradient(165deg, var(--emerald-dark) 0%, #061b14 100%);
+    color: var(--text-main);
+    font-family: 'Amiri', serif;
+    min-height: 100vh;
+    padding-bottom: 60px;
+  }
+
+  header {
+    background: rgba(5, 24, 17, 0.95);
+    border-bottom: 1px solid var(--gold);
+    padding: 18px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  header h1 { color: var(--gold-light); font-size: 1.9rem; margin: 0 auto; }
+
+  .container { max-width: 1200px; margin: 20px auto; padding: 0 15px; }
+
+  .section-title {
+    color: var(--gold);
+    border-bottom: 2px solid var(--gold);
+    padding-bottom: 8px;
+    margin: 30px 0 20px 0;
+    font-size: 1.8rem;
+    display: none;
+  }
+
+  .grid-6 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 12px;
+  }
+
+  .grid-books {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 12px;
+  }
+
+  .card {
+    background: var(--emerald-mid);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.2s, border-color 0.2s;
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .card:hover { transform: translateY(-3px); border-color: var(--gold); }
+
+  .card-img-wrap {
+    width: 100%;
+    height: 140px;
+    position: relative;
+    background: #041812;
+    overflow: hidden;
+  }
+
+  .card-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background-color: #0d3628;
+  }
+
+  .card-info {
+    padding: 8px;
+    text-align: center;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .card-title {
+    font-family: 'CustomNoori', serif;
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: var(--gold-light);
+    line-height: 1.4;
+  }
+
+  .admin-panel {
+    background: #113428;
+    padding: 16px;
+    border-radius: 12px;
+    margin-top: 36px;
+    border: 1px dashed var(--gold);
+    display: none;
+  }
+
+  .admin-panel.active {
+    display: block;
+  }
+
+  .admin-panel h2 { color: var(--gold); margin-bottom: 12px; font-size: 1.4rem; }
+  .form-group { margin-bottom: 12px; }
+  .form-group label { display: block; margin-bottom: 4px; font-size: 0.9rem; }
+  .form-group input, .form-group select {
+    width: 100%;
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid var(--gold);
+    background: var(--emerald-dark);
+    color: var(--text-main);
+  }
+
+  button.btn-primary {
+    background: var(--gold);
+    color: var(--emerald-dark);
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  .admin-toggle-btn {
+    background: transparent;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  .admin-toggle-btn:hover {
+    background: var(--gold);
+    color: var(--emerald-dark);
+  }
+
+  .search-filter {
+    margin-bottom: 16px;
+    display: none;
+    gap: 10px;
+  }
+
+  .search-filter input, .search-filter select {
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid var(--gold);
+    background: var(--emerald-mid);
+    color: white;
+  }
+
+  .search-filter input { flex-grow: 1; }
+
+  .reader-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #000;
+    z-index: 1000;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    touch-action: none;
+  }
+
+  .reader-toolbar {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    background: rgba(5, 24, 17, 0.95);
+    border-bottom: 1px solid var(--gold);
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: opacity 0.3s ease;
+    opacity: 1;
+    z-index: 1001;
+  }
+
+  .reader-toolbar.hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .pdf-viewer-container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  #pdfCanvas {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+
+  .reader-nav-controls {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(5, 24, 17, 0.85);
+    border: 1px solid var(--gold);
+    padding: 10px 20px;
+    border-radius: 30px;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    transition: opacity 0.3s ease;
+    opacity: 1;
+    z-index: 1001;
+  }
+
+  .reader-nav-controls.hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .reader-nav-btn {
+    background: var(--gold);
+    color: var(--emerald-dark);
+    border: none;
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+    font-family: inherit;
+  }
+
+  .auth-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.8);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .auth-box {
+    background: var(--emerald-mid);
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid var(--gold);
+    width: 300px;
+    text-align: center;
+  }
+
+  .auth-box input {
+    width: 100%;
+    padding: 10px;
+    margin: 15px 0;
+    border-radius: 5px;
+    border: 1px solid var(--gold);
+    background: var(--emerald-dark);
+    color: white;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div></div>
+  <h1>قرآن مجید و اسلامی کتب</h1>
+  <button class="admin-toggle-btn" id="adminToggleBtn" onclick="toggleAdminPanel()">ایڈمن</button>
+</header>
+
+<div class="container">
+
+  <h2 class="section-title" id="quranTitle">قرآن مجید</h2>
+  <div class="grid-6" id="quranEditionsContainer"></div>
+
+  <h2 class="section-title" id="libraryTitle">دیگر کتب و ذخیرہ</h2>
+
+  <div class="search-filter" id="searchFilterArea">
+    <input type="text" id="searchInput" placeholder="کتاب تلاش کریں..." onkeyup="filterBooks()">
+    <select id="categoryFilter" onchange="filterBooks()">
+      <option value="all">تمام زمرے</option>
+      <option value="hadith">احادیث</option>
+      <option value="fiqh">فقہ</option>
+      <option value="history">تاریخ</option>
+      <option value="other">دیگر</option>
+    </select>
+  </div>
+
+  <div class="grid-books" id="booksContainer"></div>
+
+  <div class="admin-panel" id="adminPanel">
+    <h2>نئی کتاب یا قرآن اپلوڈ کریں (ایڈمن)</h2>
+    <div class="form-group">
+      <label>کتاب / نسخے کا نام</label>
+      <input type="text" id="adminBookTitle" placeholder="مثلاً: قرآن مجید (تاج کمپنی 16 سطر)">
+    </div>
+    <div class="form-group">
+      <label>زمرہ (کیٹگری)</label>
+      <select id="adminBookCategory">
+        <option value="quran">قرآن مجید</option>
+        <option value="hadith">احادیث</option>
+        <option value="fiqh">فقہ</option>
+        <option value="history">تاریخ</option>
+        <option value="other">دیگر</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>سرورق (تصویر)</label>
+      <input type="file" id="adminBookCover" accept="image/*">
+    </div>
+    <div class="form-group">
+      <label>پی ڈی ایف فائل</label>
+      <input type="file" id="adminBookPdf" accept="application/pdf">
+    </div>
+    <button class="btn-primary" onclick="handleBookUpload()">سسٹم میں شامل کریں</button>
+
+    <hr style="border: 0; border-top: 1px dashed var(--gold); margin: 20px 0;">
+    
+    <h2>پاسورڈ تبدیل کریں</h2>
+    <div class="form-group">
+      <label>نیا پاسورڈ</label>
+      <input type="password" id="newAdminPass" placeholder="نیا پاسورڈ درج کریں">
+    </div>
+    <button class="btn-primary" onclick="changeAdminPassword()">پاسورڈ تبدیل کریں</button>
+  </div>
+
+</div>
+
+<div class="reader-modal" id="readerModal">
+  <div class="reader-toolbar" id="readerToolbar">
+    <span id="bookTitleDisplay" style="color: var(--gold); font-weight: bold; font-family: inherit;">کتاب کا نام</span>
+    <button class="reader-nav-btn" onclick="closeReader()">بند کریں</button>
+  </div>
+  <div class="pdf-viewer-container" id="readerContainer">
+    <canvas id="pdfCanvas"></canvas>
+  </div>
+  <div class="reader-nav-controls" id="readerControls">
+    <button class="reader-nav-btn" id="prevPage">پچھلا صفحہ</button>
+    <span style="color: white; font-family: inherit;" id="pageIndicator">صفحہ 1 / 1</span>
+    <button class="reader-nav-btn" id="nextPage">اگلا صفحہ</button>
+  </div>
+</div>
+
+<div class="auth-modal" id="authModal">
+  <div class="auth-box">
+    <h3 style="color: var(--gold);">ایڈمن تصدیق</h3>
+    <input type="password" id="adminPassInput" placeholder="پاسورڈ درج کریں">
+    <br>
+    <button class="btn-primary" onclick="verifyAdmin()">داخل ہوں</button>
+    <button class="btn-primary" style="background: transparent; border-color: #666;" onclick="closeAuthModal()">منسوخ</button>
+  </div>
+</div>
+
+<script>
+  pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+  let quranEditions = [];
+  let dynamicBooks = [];
+  let pdfDoc = null;
+  let pageNum = 1;
+  let pageRendering = false;
+  let pageNumPending = null;
+  const canvas = document.getElementById('pdfCanvas');
+  const ctx = canvas.getContext('2d');
+  
+  function getAdminPassword() {
+    return localStorage.getItem('admin_password') || 'admin';
+  }
+
+  let isAdminLoggedIn = false;
+  let controlsTimeout;
+
+  function toggleAdminPanel() {
+    if (isAdminLoggedIn) {
+      document.getElementById('adminPanel').classList.toggle('active');
+    } else {
+      document.getElementById('authModal').style.display = 'flex';
+    }
+  }
+
+  function verifyAdmin() {
+    const pass = document.getElementById('adminPassInput').value;
+    if (pass === getAdminPassword()) {
+      isAdminLoggedIn = true;
+      document.getElementById('authModal').style.display = 'none';
+      document.getElementById('adminPassInput').value = '';
+      document.getElementById('adminPanel').classList.add('active');
+      document.getElementById('adminToggleBtn').innerText = 'ایڈمن (بند کریں)';
+    }
+  }
+
+  function closeAuthModal() {
+    document.getElementById('authModal').style.display = 'none';
+  }
+
+  function changeAdminPassword() {
+    const newPass = document.getElementById('newAdminPass').value;
+    if (newPass.trim() === "") {
+      return;
+    }
+    localStorage.setItem('admin_password', newPass);
+    document.getElementById('newAdminPass').value = '';
+  }
+
+  function renderQuran() {
+    const container = document.getElementById('quranEditionsContainer');
+    const title = document.getElementById('quranTitle');
+
+    if(quranEditions.length === 0) {
+      container.innerHTML = '';
+      title.style.display = 'none';
+      return;
+    }
+    
+    title.style.display = 'block';
+    container.innerHTML = quranEditions.map(v => `
+      <div class="card" onclick="openBook('${v.pdf}', '${v.title}')">
+        <div class="card-img-wrap"><img src="${v.cover}" alt="${v.title}"></div>
+        <div class="card-info"><div class="card-title">${v.title}</div></div>
+      </div>
+    `).join('');
+  }
+
+  function renderBooks(booksList = dynamicBooks) {
+    const container = document.getElementById('booksContainer');
+    const title = document.getElementById('libraryTitle');
+    const filterArea = document.getElementById('searchFilterArea');
+
+    if(booksList.length === 0) {
+      container.innerHTML = '';
+      title.style.display = 'none';
+      filterArea.style.display = 'none';
+      return;
+    }
+    
+    title.style.display = 'block';
+    filterArea.style.display = 'flex';
+    container.innerHTML = booksList.map(b => `
+      <div class="card" onclick="openBook('${b.pdf}', '${b.title}')">
+        <div class="card-img-wrap"><img src="${b.cover}" alt="${b.title}"></div>
+        <div class="card-info"><div class="card-title">${b.title}</div></div>
+      </div>
+    `).join('');
+  }
+
+  function filterBooks() {
+    const query = document.getElementById('searchInput').value.toLowerCase();
+    const cat = document.getElementById('categoryFilter').value;
+    
+    const filtered = dynamicBooks.filter(b => {
+      const matchesSearch = b.title.toLowerCase().includes(query);
+      const matchesCat = (cat === 'all' || b.category === cat);
+      return matchesSearch && matchesCat;
+    });
+    renderBooks(filtered);
+  }
+
+  function handleBookUpload() {
+    const titleInput = document.getElementById('adminBookTitle');
+    const catInput = document.getElementById('adminBookCategory');
+    const coverInput = document.getElementById('adminBookCover');
+    const pdfInput = document.getElementById('adminBookPdf');
+
+    if(!titleInput.value || !coverInput.files[0] || !pdfInput.files[0]) {
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const newBook = {
+        id: 'b-' + Date.now(),
+        title: titleInput.value,
+        category: catInput.value,
+        cover: e.target.result,
+        pdf: URL.createObjectURL(pdfInput.files[0])
+      };
+      
+      if(newBook.category === 'quran') {
+        quranEditions.push(newBook);
+        renderQuran();
+      } else {
+        dynamicBooks.push(newBook);
+        renderBooks();
+      }
+      
+      titleInput.value = '';
+      coverInput.value = '';
+      pdfInput.value = '';
+    };
+    reader.readAsDataURL(coverInput.files[0]);
+  }
+
+  const readerModal = document.getElementById('readerModal');
+  const readerToolbar = document.getElementById('readerToolbar');
+  const readerControls = document.getElementById('readerControls');
+
+  function showControls() {
+    readerToolbar.classList.remove('hidden');
+    readerControls.classList.remove('hidden');
+    clearTimeout(controlsTimeout);
+    controlsTimeout = setTimeout(hideControls, 2500);
+  }
+
+  function hideControls() {
+    readerToolbar.classList.add('hidden');
+    readerControls.classList.add('hidden');
+  }
+
+  function toggleControls() {
+    if (readerToolbar.classList.contains('hidden')) {
+      showControls();
+    } else {
+      hideControls();
+      clearTimeout(controlsTimeout);
+    }
+  }
+
+  function openBook(pdfUrl, title) {
+    document.getElementById('bookTitleDisplay').innerText = title;
+    readerModal.style.display = 'flex';
+    showControls();
+    
+    pdfjsLib.getDocument(pdfUrl).promise.then(function(pdfDoc_) {
+      pdfDoc = pdfDoc_;
+      document.getElementById('pageIndicator').innerText = `صفحہ 1 / ${pdfDoc.numPages}`;
+      pageNum = 1;
+      queueRenderPage(pageNum);
+    }).catch(function(error) {
+      // Quiet fail
+    });
+  }
+
+  function closeReader() {
+    readerModal.style.display = 'none';
+    pdfDoc = null;
+    clearTimeout(controlsTimeout);
+  }
+
+  function renderPage(num) {
+    pageRendering = true;
+    pdfDoc.getPage(num).then(function(page) {
+      const viewport = page.getViewport({ scale: 1.5 });
+      canvas.height = viewport.height;
+      canvas.width = viewport.width;
+
+      const renderContext = {
+        canvasContext: ctx,
+        viewport: viewport
+      };
+      const renderTask = page.render(renderContext);
+
+      renderTask.promise.then(function() {
+        pageRendering = false;
+        if (pageNumPending !== null) {
+          renderPage(pageNumPending);
+          pageNumPending = null;
+        }
+      });
+    });
+    document.getElementById('pageIndicator').innerText = `صفحہ ${num} / ${pdfDoc.numPages}`;
+  }
+
+  function queueRenderPage(num) {
+    if (pageRendering) {
+      pageNumPending = num;
+    } else {
+      renderPage(num);
+    }
+  }
+
+  document.getElementById('prevPage').addEventListener('click', function(e) {
+    e.stopPropagation();
+    if (pageNum <= 1) return;
+    pageNum--;
+    queueRenderPage(pageNum);
+    showControls();
+  });
+
+  document.getElementById('nextPage').addEventListener('click', function(e) {
+    e.stopPropagation();
+    if (!pdfDoc || pageNum >= pdfDoc.numPages) return;
+    pageNum++;
+    queueRenderPage(pageNum);
+    showControls();
+  });
+
+  // اردو/عربی سمت کے مطابق سوائپ: دائیں سے بائیں (diffX > 0) = پچھلا صفحہ، بائیں سے دائیں (diffX < 0) = اگلا صفحہ
+  let touchStartX = 0;
+  let didSwipe = false;
+
+  readerModal.addEventListener('touchstart', function(e) {
+    touchStartX = e.touches[0].clientX;
+    didSwipe = false;
+  }, { passive: true });
+
+  readerModal.addEventListener('touchmove', function(e) {
+    if (Math.abs(touchStartX - e.touches[0].clientX) > 15) {
+      didSwipe = true;
+    }
+  }, { passive: true });
+
+  readerModal.addEventListener('touchend', function(e) {
+    if (!pdfDoc) return;
+    const touchEndX = e.changedTouches[0].clientX;
+    const diffX = touchStartX - touchEndX;
+
+    if (Math.abs(diffX) > 50) {
+      if (diffX > 0) {
+        // انگلی بائیں طرف گئی -> پچھلا صفحہ
+        if (pageNum > 1) {
+          pageNum--;
+          queueRenderPage(pageNum);
+        }
+      } else {
+        // انگلی دائیں طرف گئی -> اگلا صفحہ
+        if (pageNum < pdfDoc.numPages) {
+          pageNum++;
+          queueRenderPage(pageNum);
+        }
+      }
+      hideControls();
+      clearTimeout(controlsTimeout);
+    } else if (!didSwipe) {
+      toggleControls();
+    }
+  }, { passive: true });
+
+  document.getElementById('readerContainer').addEventListener('click', function() {
+    toggleControls();
+  });
+</script>
+</body>
+</html>
