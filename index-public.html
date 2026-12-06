@@ -34,7 +34,6 @@ const SHIM='<script>(function(){var M='+JSON.stringify(PK)+',P=Storage.prototype
 /* ===== ہر صفحے میں چھوٹی سی تبدیلی (باقی کوڈ جوں کا توں) ===== */
 const PATCH={
  home:[
-  ['<!-- Five Module Hubs -->','<section style="position:relative;margin-top:14px;height:min(86vw,360px);background:#031a15;border:1px solid #e4bd6c;border-radius:14px;overflow:hidden"><iframe id="rfClockFrame" style="border:0;width:100%;height:100%"></iframe><div onclick="parent.RF.open(\'clock\')" style="position:absolute;inset:0;cursor:pointer"></div></section>\n<!-- Five Module Hubs -->'],
   [/href="#(clock|quran|hisn|prayers|zakat|social)"/g,'href="#" onclick="parent.RF.open(\'$1\');return false"'],
   ['function detectHomeBarGps() {','function detectHomeBarGps(){parent.RF.locate().then(RF_home).catch(function(){alert("مقام کی اجازت نہیں ملی")});return;}\nfunction detectHomeBarGps_old() {'],
   ['if (val === adminPass) {','try{adminPass=localStorage.getItem(PASS_KEY)||"admin"}catch(e){}\nif (val === adminPass) {'],
@@ -43,7 +42,6 @@ var f=function(m){m=((m%1440)+1440)%1440;var h=Math.floor(m/60),p=h>=12?'PM':'AM
 if(a)document.getElementById('calBarAddress').textContent=a;
 if(T){document.getElementById('calBarSunrise').textContent=f(T.sunrise);document.getElementById('calBarFajr').textContent=f(T.fajr);document.getElementById('calBarSunset').textContent=f(T.maghrib)}}catch(e){}}
 RF_home();
-parent.RF.clockInto(document.getElementById('rfClockFrame'));
 <\/script>`,'L']
  ],
  clock:[
@@ -86,7 +84,7 @@ async function build(n,css){
 const $=id=>document.getElementById(id);
 
 /* ===== مشترکہ جی پی ایس اور اوقات (سب صفحات یہی استعمال کرتے ہیں) ===== */
-const RF={
+var RF=window.RF={
  async open(n){
   try{
    const f=document.createElement('iframe');f.allow='geolocation;autoplay;fullscreen';
@@ -94,11 +92,9 @@ const RF={
    $('ov').style.display='flex';history.pushState({m:n},'');
   }catch(e){alert('فائل نہیں کھل سکی: '+FILES[n])}
  },
- async clockInto(f){f.srcdoc=await build('clock','#ctl{display:none!important}#wrap{margin-bottom:0!important}')},
  close(){
   $('ov').style.display='none';$('slot').innerHTML='';
   const w=$('home').contentWindow;if(w&&w.RF_home)w.RF_home();
-  const cf=w&&w.document.getElementById('rfClockFrame');if(cf)RF.clockInto(cf);
  },
  async times(G){
   const d=new Date(),z=n=>String(n).padStart(2,'0'),hf=['pk','in','bd','af'].includes(G.cc),
