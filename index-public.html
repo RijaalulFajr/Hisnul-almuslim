@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>رجال الفجر</title>
+<style>
+html,body{margin:0;height:100%;background:#0b1c16}
+iframe{border:0;width:100%;height:100%;display:block}
+#ov{display:none;position:fixed;inset:0;z-index:99;background:#0b1c16;flex-direction:column}
+#bar{padding:6px 10px;background:#133329;border-bottom:2px solid #e4bd6c}
+#bar button{background:#e4bd6c;color:#0b1c16;border:0;border-radius:8px;padding:6px 18px;font:700 15px sans-serif}
+#slot{flex:1;display:flex}
+#slot iframe{flex:1}
+#err{color:#e4bd6c;font:18px sans-serif;padding:20px;text-align:center}
+</style>
+</head>
+<body>
+<iframe id="home" allow="geolocation;autoplay;fullscreen"></iframe>
+<div id="ov"><div id="bar"><button onclick="history.back()">← ہوم</button></div><div id="slot"></div></div>
+
+<script>
+/* ===== ورژن: false = ایڈمن ورژن، true = پبلک ورژن (ایڈمن پینل بالکل نظر نہیں آئے گا) ===== */
+const PUBLIC=true;
+const HIDE={home:'.admin-toggle-btn,.admin-panel{display:none!important}',quran:'#adminToggleBtn,#adminPanel,#authModal{display:none!important}',hisn:'.admin-toggle-btn,#admin-panel{display:none!important}',prayers:'#toggleAdminBtn,#adminPanel,#adminAuthModalBackdrop{display:none!important}',clock:'#pin,#adm{display:none!important}',social:'.tabs-header,#adminSection{display:none!important}'};
+
+/* ===== فائلوں کے نام: ساتوں فائلیں اسی فولڈر میں انہی ناموں سے رکھیں ===== */
+const FILES={home:'home.html',clock:'clock.html',quran:'quran.html',hisn:'inbex.html',prayers:'namaz.html',zakat:'calculator.html',social:'socialmedia.html'};
+
+/* ===== ایک ہی ایڈمن پاسورڈ: سب صفحات کی الگ الگ چابیاں ایک چابی پر جوڑ دی گئی ہیں ===== */
+const PK=['admin_password','hisnul_muslim_admin_pass_v1','rijal_al_fajr_admin_pass_v2','admin_password_key_v7','rajal_al_fajr_admin_pass'];
+const SHIM='<script>(function(){var M='+JSON.stringify(PK)+',P=Storage.prototype,g=P.getItem,s=P.setItem;function m(k){return M.indexOf(k)>-1?"RF_ADMIN_PASS":k}P.getItem=function(k){return g.call(this,m(k))};P.setItem=function(k,v){return s.call(this,m(k),v)}})()<\/script>';
+
+/* ===== ہر صفحے میں چھوٹی سی تبدیلی (باقی کوڈ جوں کا توں) ===== */
+const PATCH={
+ home:[
+  ['<!-- Five Module Hubs -->','<section style="position:relative;margin-top:14px;height:min(86vw,360px);background:#031a15;border:1px solid #e4bd6c;border-radius:14px;overflow:hidden"><iframe id="rfClockFrame" style="border:0;width:100%;height:100%"></iframe><div onclick="parent.RF.open(\'clock\')" style="position:absolute;inset:0;cursor:pointer"></div></section>\n<!-- Five Module Hubs -->'],
+  [/href="#(clock|quran|hisn|prayers|zakat|social)"/g,'href="#" onclick="parent.RF.open(\'$1\');return false"'],
+  ['function detectHomeBarGps() {','function detectHomeBarGps(){parent.RF.locate().then(RF_home).catch(function(){alert("مقام کی اجازت نہیں ملی")});return;}\nfunction detectHomeBarGps_old() {'],
+  ['if (val === adminPass) {','try{adminPass=localStorage.getItem(PASS_KEY)||"admin"}catch(e){}\nif (val === adminPass) {'],
+  ['</script>',`function RF_home(){try{var T=JSON.parse(localStorage.getItem('pct')||'null'),a=localStorage.getItem('plaur');
+var f=function(m){m=((m%1440)+1440)%1440;var h=Math.floor(m/60),p=h>=12?'PM':'AM';h=h%12||12;return ('0'+h).slice(-2)+':'+('0'+m%60).slice(-2)+' '+p};
+if(a)document.getElementById('calBarAddress').textContent=a;
+if(T){document.getElementById('calBarSunrise').textContent=f(T.sunrise);document.getElementById('calBarFajr').textContent=f(T.fajr);document.getElementById('calBarSunset').textContent=f(T.maghrib)}}catch(e){}}
+RF_home();
+parent.RF.clockInto(document.getElementById('rfClockFrame'));
+</script>`,'L']
+ ],
+ clock:[
+  ['const MK={sr:20,zw:10,ss:20,end:2};',"const MK=(function(){var d={sr:20,zw:10,ss:20,end:2};try{var m=JSON.parse(localStorage.getItem('rf_makruh'));if(m){d.sr=+m.ishraqMins;d.zw=+m.zawalMins;d.ss=+m.ghurubMins}}catch(e){}return d})();"],
+  ['const ishraq=T.sunrise+20;','const ishraq=T.sunrise+MK.sr;'],
+  ['if(!cfg.adminPin) cfg.adminPin = DEFAULT_ADMIN_PIN;',"if(!cfg.adminPin) cfg.adminPin = DEFAULT_ADMIN_PIN;\ntry{cfg.adminPin=localStorage.getItem('RF_ADMIN_PASS')||DEFAULT_ADMIN_PIN}catch(e){}"],
+  ['cfg.adminPin = val;',"cfg.adminPin = val;try{localStorage.setItem('RF_ADMIN_PASS',val)}catch(e){}"]
+ ],
+ prayers:[
+  ['ghurubMins: 15','ghurubMins: 20'],
+  ['const zawalEndMins = zuhrMins - 5;','const zawalEndMins = zuhrMins;'],
+  ['state.makruh.ghurubMins = Math.max(0, parseInt(els.makruhGhurubMins.value, 10) || 0);',"state.makruh.ghurubMins = Math.max(0, parseInt(els.makruhGhurubMins.value, 10) || 0);\n    try{localStorage.setItem('rf_makruh',JSON.stringify(state.makruh))}catch(e){}"],
+  ['function detectGpsLocation() {','function detectGpsLocation(){RF_detect();return;}\nfunction detectGpsLocation_old() {'],
+  ['renderAll();',`function RF_apply(){try{var T=JSON.parse(localStorage.getItem('pct')||'null'),a=localStorage.getItem('plaur'),m=JSON.parse(localStorage.getItem('rf_makruh')||'null');
+if(m)state.makruh=Object.assign(state.makruh,m);
+if(T){var S=function(id,v){var p=state.prayers.find(function(x){return x.id===id});if(p&&isFinite(v))p.startTime=formatMinutesTo12h(v)};var ish=state.makruh.ishraqMins||20;
+S('sahar',T.fajr-10);S('fajr',T.fajr);S('tulu',T.sunrise);S('ishraq',T.sunrise+ish);S('chasht',T.sunrise+90);S('zuhr',T.dhuhr);S('asr',T.asr);S('iftar',T.maghrib);S('maghrib',T.maghrib);S('isha',T.isha)}
+if(a)state.locUr=a}catch(e){}}
+function RF_detect(){showToast('مقام معلوم کیا جا رہا ہے...');parent.RF.locate().then(function(){RF_apply();renderAll();showToast('مقام اور اوقات اپڈیٹ ہو گئے')}).catch(function(){showToast('مقام کی اجازت نہیں ملی')})}
+RF_apply();
+renderAll();`,'L']
+ ]
+};
+
+async function build(n,css){
+ let t=await (await fetch(FILES[n])).text();
+ t=t.replace('<head>',()=>'<head>'+SHIM);
+ (PATCH[n]||[]).forEach(p=>{
+  const [a,b,mode]=p;
+  if(a instanceof RegExp){t=t.replace(a,b);return}
+  if(!t.includes(a)){console.warn('patch not found in '+n+':',a.slice(0,40));return}
+  if(mode==='L'){const i=t.lastIndexOf(a);t=t.slice(0,i)+b+t.slice(i+a.length)}
+  else t=t.split(a).join(b);
+ });
+ const c=(PUBLIC?HIDE[n]||'':'')+(css||'');
+ if(c)t=t.replace('</head>',()=>'<style>'+c+'</style></head>');
+ return t;
+}
+
+const $=id=>document.getElementById(id);
+
+/* ===== مشترکہ جی پی ایس اور اوقات (سب صفحات یہی استعمال کرتے ہیں) ===== */
+const RF={
+ async open(n){
+  try{
+   const f=document.createElement('iframe');f.allow='geolocation;autoplay;fullscreen';
+   f.srcdoc=await build(n);$('slot').innerHTML='';$('slot').appendChild(f);
+   $('ov').style.display='flex';history.pushState({m:n},'');
+  }catch(e){alert('فائل نہیں کھل سکی: '+FILES[n])}
+ },
+ async clockInto(f){f.srcdoc=await build('clock','#ctl{display:none!important}#wrap{margin-bottom:0!important}')},
+ close(){
+  $('ov').style.display='none';$('slot').innerHTML='';
+  const w=$('home').contentWindow;if(w&&w.RF_home)w.RF_home();
+  const cf=w&&w.document.getElementById('rfClockFrame');if(cf)RF.clockInto(cf);
+ },
+ async times(G){
+  const d=new Date(),z=n=>String(n).padStart(2,'0'),hf=['pk','in','bd','af'].includes(G.cc),
+  p2m=s=>{const m=String(s).match(/(\d+):(\d+)/);return +m[1]*60+ +m[2]};
+  const j=await (await fetch(`https://api.aladhan.com/v1/timings/${z(d.getDate())}-${z(d.getMonth()+1)}-${d.getFullYear()}?latitude=${G.lat}&longitude=${G.lng}&school=${hf?1:0}${hf?'&method=1':''}`)).json(),t=j.data.timings;
+  localStorage.setItem('pct',JSON.stringify({fajr:p2m(t.Fajr),sunrise:p2m(t.Sunrise),dhuhr:p2m(t.Dhuhr),asr:p2m(t.Asr),maghrib:p2m(t.Maghrib),isha:p2m(t.Isha)}));
+  localStorage.setItem('rf_date',d.toDateString());
+ },
+ locate(){
+  return new Promise((ok,no)=>{
+   if(!navigator.geolocation)return no();
+   navigator.geolocation.getCurrentPosition(async p=>{
+    const G={lat:p.coords.latitude,lng:p.coords.longitude,cc:'pk'};
+    try{
+     const j=await (await fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=18&addressdetails=1&accept-language=ur,en&lat='+G.lat+'&lon='+G.lng)).json(),a=j.address||{};
+     if(a.country_code)G.cc=a.country_code;
+     const ad=[a.road,a.neighbourhood||a.quarter||a.suburb,a.town||a.village||a.city_district].filter(Boolean).slice(0,2).join('، ');
+     if(ad)localStorage.setItem('plaur',ad);
+    }catch(e){}
+    localStorage.setItem('pcg',JSON.stringify(G));
+    try{await RF.times(G)}catch(e){}
+    ok();
+   },no,{enableHighAccuracy:true,timeout:15000});
+  });
+ }
+};
+onpopstate=()=>{if($('ov').style.display==='flex')RF.close()};
+
+(async function(){
+ try{
+  const g=JSON.parse(localStorage.getItem('pcg')||'null');
+  if(g&&localStorage.getItem('rf_date')!==new Date().toDateString()){try{await RF.times(g)}catch(e){}}
+  $('home').srcdoc=await build('home');
+ }catch(e){
+  document.body.innerHTML='<div id="err">home.html اور باقی چھ فائلیں index.html کے ساتھ اسی فولڈر میں رکھیں، اور اسے سرور / ایپ کے ذریعے کھولیں۔</div>';
+ }
+})();
+</script>
+</body>
+</html>
