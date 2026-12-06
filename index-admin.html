@@ -38,13 +38,13 @@ const PATCH={
   [/href="#(clock|quran|hisn|prayers|zakat|social)"/g,'href="#" onclick="parent.RF.open(\'$1\');return false"'],
   ['function detectHomeBarGps() {','function detectHomeBarGps(){parent.RF.locate().then(RF_home).catch(function(){alert("مقام کی اجازت نہیں ملی")});return;}\nfunction detectHomeBarGps_old() {'],
   ['if (val === adminPass) {','try{adminPass=localStorage.getItem(PASS_KEY)||"admin"}catch(e){}\nif (val === adminPass) {'],
-  ['</script>',`function RF_home(){try{var T=JSON.parse(localStorage.getItem('pct')||'null'),a=localStorage.getItem('plaur');
+  ['<\/script>',`function RF_home(){try{var T=JSON.parse(localStorage.getItem('pct')||'null'),a=localStorage.getItem('plaur');
 var f=function(m){m=((m%1440)+1440)%1440;var h=Math.floor(m/60),p=h>=12?'PM':'AM';h=h%12||12;return ('0'+h).slice(-2)+':'+('0'+m%60).slice(-2)+' '+p};
 if(a)document.getElementById('calBarAddress').textContent=a;
 if(T){document.getElementById('calBarSunrise').textContent=f(T.sunrise);document.getElementById('calBarFajr').textContent=f(T.fajr);document.getElementById('calBarSunset').textContent=f(T.maghrib)}}catch(e){}}
 RF_home();
 parent.RF.clockInto(document.getElementById('rfClockFrame'));
-</script>`,'L']
+<\/script>`,'L']
  ],
  clock:[
   ['const MK={sr:20,zw:10,ss:20,end:2};',"const MK=(function(){var d={sr:20,zw:10,ss:20,end:2};try{var m=JSON.parse(localStorage.getItem('rf_makruh'));if(m){d.sr=+m.ishraqMins;d.zw=+m.zawalMins;d.ss=+m.ghurubMins}}catch(e){}return d})();"],
