@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>آل ان ون سوشل میڈیا اور ویب براؤزر</title>
+    <!-- Font Awesome Icons CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* کسٹم فونٹس */
+        @font-face {
+            font-family: 'Aslam';
+            src: url('https://cdn.jsdelivr.net/gh/shaq5161-design/Repository-name@main/Aslam%20-%20%5BUrduFonts.com%5D.ttf') format('truetype');
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Jameel Noori Nastaleeq';
+            src: url('https://cdn.jsdelivr.net/gh/shaq5161-design/Repository-name@main/Jameel%20Noori%20Nastaleeq%20Regular.ttf') format('truetype');
+            font-display: swap;
+        }
+
+        :root {
+            --bg-dark: #0b1c16;
+            --card-bg: #133329;
+            --gold: #e4bd6c;
+            --cream: #f7f3e8;
+            --text-white: #ffffff;
+            --border-gold: rgba(228, 189, 108, 0.45);
+            --danger: #e5484d;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Jameel Noori Nastaleeq', serif;
+            background-color: var(--bg-dark);
+            color: var(--text-white);
+            min-height: 100vh;
+            padding: 15px;
+        }
+
+        /* صرف سرخیوں اور ٹیبز کے لیے Aslam فونٹ */
+        .main-title, .grid-title, .tab-btn, .back-btn {
+            font-family: 'Aslam', serif;
+        }
+
+        /* "ہمارے پلیٹ فارمز" کے لیے موٹا اور کھلا جمیل نوری نستعلیق */
+        .bold-open-nastaleeq {
+            font-family: 'Jameel Noori Nastaleeq', serif !important;
+            font-weight: 900 !important;
+            letter-spacing: 2px !important;
+            word-spacing: 4px !important;
+            line-height: 2 !important;
+        }
+
+        /* "پاسورڈ اپ ڈیٹ کریں" والے پیلے بٹن کے لیے موٹا اور کھلا جمیل نوری نستعلیق */
+        .btn-update-bold {
+            font-family: 'Jameel Noori Nastaleeq', serif !important;
+            font-weight: 900 !important;
+            font-size: 1.6rem !important;
+            letter-spacing: 1.5px !important;
+            word-spacing: 3px !important;
+            line-height: 1.8 !important;
+            background: var(--gold);
+            color: #0b1c16;
+            border: none;
+            padding: 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 5px;
+        }
+
+        /* باقی بٹنز کے لیے عام اسٹائل */
+        .btn-gold {
+            font-family: 'Aslam', serif;
+            background: var(--gold);
+            color: #0b1c16;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1.25rem;
+            cursor: pointer;
+            margin-top: 5px;
+            line-height: 1.5;
+        }
+
+        .app-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Tabs Header */
+        .tabs-header {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            justify-content: center;
+        }
+
+        .tab-btn {
+            background: var(--card-bg);
+            color: var(--gold);
+            border: 1px solid var(--border-gold);
+            padding: 10px 20px;
+            border-radius: 12px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active, .tab-btn:hover {
+            background: var(--gold);
+            color: var(--bg-dark);
+            box-shadow: 0 0 10px rgba(228, 189, 108, 0.5);
+        }
+
+        .view-section {
+            display: none;
+        }
+
+        .view-section.active {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* Links Grid */
+        .grid-title {
+            font-size: 2.1rem;
+            color: var(--gold);
+            text-align: center;
+            border-bottom: 2px solid var(--border-gold);
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        @media (min-width: 600px) {
+            .links-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        /* پہلا کارڈ (بلاگ) پوری چوڑائی میں بڑا */
+        .link-card.featured-card {
+            grid-column: 1 / -1;
+            padding: 28px 16px;
+            background: linear-gradient(145deg, #163b2f, #102b22);
+            border-color: var(--gold);
+        }
+
+        .link-card.featured-card i {
+            font-size: 46px;
+        }
+
+        .link-card.featured-card .link-name {
+            font-size: 1.6rem;
+        }
+
+        .link-card {
+            background: var(--card-bg);
+            border: 2px solid var(--border-gold);
+            border-radius: 16px;
+            padding: 20px 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: var(--text-white);
+            transition: transform 0.2s, border-color 0.2s;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .link-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold);
+            background: #194436;
+        }
+
+        .link-card i {
+            font-size: 36px;
+            color: var(--gold);
+            margin-bottom: 12px;
+        }
+
+        .link-name {
+            font-size: 1.35rem;
+            font-weight: bold;
+            word-break: break-word;
+            line-height: 1.5;
+        }
+
+        /* Fullscreen Web Viewer */
+        .fullscreen-viewer {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: var(--bg-dark);
+            z-index: 9999;
+            flex-direction: column;
+        }
+
+        .viewer-toolbar {
+            background: var(--card-bg);
+            padding: 8px 15px;
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            border-bottom: 2px solid var(--gold);
+        }
+
+        .back-btn {
+            background: var(--gold);
+            color: var(--bg-dark);
+            border: none;
+            padding: 8px 20px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        iframe {
+            flex: 1;
+            width: 100%;
+            height: 100%;
+            border: none;
+            background: #fff;
+        }
+
+        /* Admin Panel Styles */
+        .admin-box {
+            background: #14221d;
+            border: 2px solid var(--gold);
+            border-radius: 16px;
+            padding: 20px;
+        }
+
+        .admin-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .form-group label {
+            color: var(--gold);
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .form-group input {
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border-gold);
+            background: #07100d;
+            color: var(--text-white);
+            font-size: 1.1rem;
+            direction: ltr;
+            text-align: right;
+            font-family: sans-serif;
+        }
+
+        .admin-list {
+            margin-top: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .admin-item {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            background: #07100d;
+            border: 1px solid var(--border-gold);
+            padding: 12px 15px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+        }
+
+        .admin-item-info {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            min-width: 0;
+            flex: 1;
+        }
+
+        .item-url {
+            color: #aaa;
+            font-size: 0.9rem;
+            direction: ltr;
+            text-align: right;
+            word-break: break-all;
+            font-family: sans-serif;
+        }
+
+        .admin-actions {
+            display: flex;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .del-btn, .status-btn {
+            border: none;
+            padding: 7px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+        }
+
+        .del-btn { background: var(--danger); color: #fff; }
+        .status-btn { background: var(--gold); color: #0b1c16; }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <header class="tabs-header">
+        <button class="tab-btn active" onclick="switchTab('view')">رابطے اور براؤزر</button>
+        <button class="tab-btn" onclick="switchTab('admin')">ایڈمن</button>
+    </header>
+
+    <!-- Viewing Section -->
+    <section id="viewSection" class="view-section active">
+        <div id="gridArea">
+            <h2 class="grid-title bold-open-nastaleeq">ہمارے پلیٹ فارمز</h2>
+            <div class="links-grid" id="linksGrid"></div>
+        </div>
+    </section>
+
+    <!-- Fullscreen Web Viewer -->
+    <div id="fullscreenViewer" class="fullscreen-viewer">
+        <div class="viewer-toolbar">
+            <button class="back-btn" onclick="closeFullscreenViewer()">
+                <i class="fa-solid fa-arrow-right"></i> واپس جائیں
+            </button>
+        </div>
+        <iframe id="fullscreenIframe"></iframe>
+    </div>
+
+    <!-- Admin Section -->
+    <section id="adminSection" class="view-section">
+        <div id="loginArea" class="admin-box">
+            <h2 class="grid-title" style="font-size: 1.8rem;">ایڈمن لاگ ان</h2>
+            <div class="form-group" style="margin-top:15px;">
+                <label for="passInput">پاسورڈ درج کریں</label>
+                <input type="password" id="passInput" placeholder="Password">
+            </div>
+            <button class="btn-gold" onclick="checkLogin()">تصدیق کریں</button>
+        </div>
+
+        <div id="adminPanelArea" class="admin-box" style="display:none;">
+            <h2 class="grid-title" style="font-size: 1.8rem;">پاسورڈ تبدیل کریں</h2>
+            <form class="admin-form" onsubmit="handleChangePassword(event)">
+                <div class="form-group">
+                    <label for="newPassInput">نیا پاسورڈ (انگریزی ہندسوں میں)</label>
+                    <input type="password" id="newPassInput" required placeholder="New Password">
+                </div>
+                <button type="submit" class="btn-update-bold">پاسورڈ اپ ڈیٹ کریں</button>
+            </form>
+
+            <h2 class="grid-title" style="font-size: 1.8rem; margin-top:30px;">نیا لنک شامل کریں</h2>
+            <form class="admin-form" id="linkForm" onsubmit="handleAddLink(event)">
+                <div class="form-group">
+                    <label for="linkName">پلیٹ فارم کا نام</label>
+                    <input type="text" id="linkName" required placeholder="مثلاً: فیس بک، ویب سائٹ" style="direction: rtl; text-align: right; font-family: 'Jameel Noori Nastaleeq', serif;">
+                </div>
+                <div class="form-group">
+                    <label for="linkUrl">مکمل ویب ایڈریس (URL)</label>
+                    <input type="url" id="linkUrl" required placeholder="https://www.example.com">
+                </div>
+                <button type="submit" class="btn-gold">محفوظ کریں</button>
+            </form>
+
+            <h2 class="grid-title" style="font-size: 1.8rem; margin-top:30px;">محفوظ شدہ لنکس کی فہرست</h2>
+            <div class="admin-list" id="adminList"></div>
+            <button class="del-btn" style="margin-top:20px; width:100%; padding:12px; font-size:1.2rem;" onclick="logoutAdmin()">لاگ آؤٹ</button>
+        </div>
+    </section>
+</div>
+
+<script>
+    const STORAGE_KEY = 'dynamic_links_db_v10';
+    const PASS_KEY = 'admin_password_key_v7';
+
+    let adminPassword = 'admin';
+    let isLoggedIn = false;
+
+    try {
+        const savedPass = localStorage.getItem(PASS_KEY);
+        if (savedPass) adminPassword = savedPass;
+    } catch (e) {}
+
+    let links = [
+        { name: 'بلاگ', url: 'https://gracepluswelfare.blogspot.com/', isInternal: true },
+        { name: 'یوٹیوب', url: 'https://youtube.com/@gracepluswelfare', isInternal: false },
+        { name: 'واٹس ایپ رابطہ', url: 'https://wa.me/923456162191', isInternal: false },
+        { name: 'واٹس ایپ چینل', url: 'https://whatsapp.com/channel/0029VbCyODgLikg2FYuvE42Z', isInternal: false },
+        { name: 'فیس بک', url: 'https://www.facebook.com/gracepluswelfare', isInternal: false },
+        { name: 'ٹک ٹاک', url: 'https://www.tiktok.com/@gracepluswelfare', isInternal: false },
+        { name: 'انسٹاگرام', url: 'https://www.instagram.com/gracepluswelfare', isInternal: false },
+        { name: 'لنکڈ اِن', url: 'https://www.linkedin.com/company/gracepluswelfare/', isInternal: false },
+        { name: 'تھریڈز', url: 'https://www.threads.com/@gracepluswelfare', isInternal: false }
+    ];
+
+    try {
+        const savedLinks = localStorage.getItem(STORAGE_KEY);
+        if (savedLinks) links = JSON.parse(savedLinks);
+    } catch (e) {}
+
+    function saveToStorage() {
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(links));
+            localStorage.setItem(PASS_KEY, adminPassword);
+        } catch (e) {}
+    }
+
+    function switchTab(tabId) {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
+        
+        if (tabId === 'view') {
+            document.querySelector('.tab-btn:nth-child(1)').classList.add('active');
+            document.getElementById('viewSection').classList.add('active');
+            renderUserGrid();
+        } else {
+            document.querySelector('.tab-btn:nth-child(2)').classList.add('active');
+            document.getElementById('adminSection').classList.add('active');
+            updateAdminVisibility();
+        }
+    }
+
+    function updateAdminVisibility() {
+        if (isLoggedIn) {
+            document.getElementById('loginArea').style.display = 'none';
+            document.getElementById('adminPanelArea').style.display = 'block';
+            renderAdminPanel();
+        } else {
+            document.getElementById('loginArea').style.display = 'block';
+            document.getElementById('adminPanelArea').style.display = 'none';
+        }
+    }
+
+    function checkLogin() {
+        const pass = document.getElementById('passInput').value.trim();
+        if (pass === adminPassword) {
+            isLoggedIn = true;
+            updateAdminVisibility();
+            document.getElementById('passInput').value = '';
+        } else {
+            alert('غلط پاسورڈ!');
+        }
+    }
+
+    function logoutAdmin() {
+        isLoggedIn = false;
+        updateAdminVisibility();
+    }
+
+    function handleChangePassword(e) {
+        e.preventDefault();
+        const newPass = document.getElementById('newPassInput').value.trim();
+        if (!newPass) return;
+        adminPassword = newPass;
+        saveToStorage();
+        alert('پاسورڈ کامیابی سے تبدیل کر دیا گیا ہے!');
+        document.getElementById('newPassInput').value = '';
+    }
+
+    function getPlatformIcon(name) {
+        const lower = name.toLowerCase();
+        if (lower.includes('یوٹیوب') || lower.includes('youtube')) return 'fa-brands fa-youtube';
+        if (lower.includes('واٹس ایپ') || lower.includes('whatsapp')) return 'fa-brands fa-whatsapp';
+        if (lower.includes('فیس بک') || lower.includes('facebook')) return 'fa-brands fa-facebook';
+        if (lower.includes('ٹک ٹاک') || lower.includes('tiktok')) return 'fa-brands fa-tiktok';
+        if (lower.includes('انسٹاگرام') || lower.includes('instagram')) return 'fa-brands fa-instagram';
+        if (lower.includes('لنکڈ') || lower.includes('linkedin')) return 'fa-brands fa-linkedin';
+        if (lower.includes('تھریڈز') || lower.includes('threads')) return 'fa-brands fa-at';
+        return 'fa-solid fa-globe';
+    }
+
+    function renderUserGrid() {
+        const grid = document.getElementById('linksGrid');
+        grid.innerHTML = links.map((item, index) => {
+            const iconClass = getPlatformIcon(item.name);
+            const featuredClass = index === 0 ? 'featured-card' : '';
+            return `
+                <div class="link-card ${featuredClass}" onclick="handleLinkClick(${index})">
+                    <i class="${iconClass}"></i>
+                    <span class="link-name">${item.name}</span>
+                </div>
+            `;
+        }).join('');
+    }
+
+    function handleLinkClick(index) {
+        const item = links[index];
+        if (!item) return;
+
+        if (item.isInternal) {
+            openFullScreenViewer(item.url);
+        } else {
+            window.open(item.url, '_blank');
+        }
+    }
+
+    function openFullScreenViewer(url) {
+        const viewer = document.getElementById('fullscreenViewer');
+        const iframe = document.getElementById('fullscreenIframe');
+        
+        iframe.src = url;
+        viewer.style.display = 'flex';
+    }
+
+    function closeFullscreenViewer() {
+        const viewer = document.getElementById('fullscreenViewer');
+        const iframe = document.getElementById('fullscreenIframe');
+        
+        viewer.style.display = 'none';
+        iframe.src = 'about:blank';
+    }
+
+    function renderAdminPanel() {
+        const list = document.getElementById('adminList');
+        if (links.length === 0) {
+            list.innerHTML = '<div class="admin-item">کوئی لنک محفوظ نہیں ہے۔</div>';
+            return;
+        }
+        list.innerHTML = links.map((item, index) => `
+            <div class="admin-item">
+                <div class="admin-item-info">
+                    <strong>${item.name}</strong>
+                    <span class="item-url">${item.url}</span>
+                    <small style="color:var(--gold); font-size:0.9rem;">طریقہ: ${item.isInternal ? 'اندرونی مکمل اسکرین' : 'بیرونی لنک'}</small>
+                </div>
+                <div class="admin-actions">
+                    <button class="status-btn" onclick="toggleInternalStatus(${index})">موڈ بدلیں</button>
+                    <button class="del-btn" onclick="deleteLink(${index})">حذف</button>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function toggleInternalStatus(index) {
+        links[index].isInternal = !links[index].isInternal;
+        saveToStorage();
+        renderAdminPanel();
+    }
+
+    function handleAddLink(e) {
+        e.preventDefault();
+        const nameInput = document.getElementById('linkName');
+        const urlInput = document.getElementById('linkUrl');
+
+        links.push({
+            name: nameInput.value.trim(),
+            url: urlInput.value.trim(),
+            isInternal: false
+        });
+
+        nameInput.value = '';
+        urlInput.value = '';
+        saveToStorage();
+        renderAdminPanel();
+        alert('نیا لنک کامیابی سے شامل کر دیا گیا ہے!');
+    }
+
+    function deleteLink(index) {
+        if (confirm('کیا آپ واقعی اس لنک کو حذف کرنا چاہتے ہیں؟')) {
+            links.splice(index, 1);
+            saveToStorage();
+            renderAdminPanel();
+        }
+    }
+
+    // Initialize View
+    renderUserGrid();
+</script>
+
+</body>
+</html>
