@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>رجال الفجر - ایڈمن مینجمنٹ</title>
+  <style>
+    @font-face {
+      font-family: 'AslamCustom';
+      src: url('https://cdn.jsdelivr.net/gh/shaq5161-design/Repository-name@main/Aslam%20-%20%5BUrduFonts.com%5D.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'JameelNooriCustom';
+      src: url('https://cdn.jsdelivr.net/gh/shaq5161-design/Repository-name@main/Jameel%20Noori%20Nastaleeq%20Regular.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap');
+
+    :root {
+      --bg-dark: #0b1c16;
+      --card-bg: #133329;
+      --gold: #e4bd6c;
+      --cream: #f7f3e8;
+      --text-white: #ffffff;
+      --border-gold: rgba(228, 189, 108, 0.45);
+      --danger: #e5484d;
+      --success: #2e7d32;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'JameelNooriCustom', 'Noto Nastaliq Urdu', serif;
+      background-color: var(--bg-dark);
+      color: var(--text-white);
+      padding: 12px;
+      line-height: 1.6;
+    }
+
+    .app-shell {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Top Header */
+    .top-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 6px 12px;
+      border-bottom: 2px solid var(--gold);
+    }
+
+    .brand-title {
+      font-family: 'AslamCustom', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--gold);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+      line-height: 1.2;
+    }
+
+    .admin-toggle-btn {
+      background: var(--card-bg);
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      border-radius: 6px;
+      padding: 6px 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      font-family: 'JameelNooriCustom', sans-serif;
+      cursor: pointer;
+    }
+
+    /* Admin Drawer */
+    .admin-panel {
+      display: none;
+      background: #14221d;
+      border: 1px solid var(--gold);
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 12px;
+      font-size: 0.9rem;
+    }
+
+    .admin-panel.open {
+      display: block;
+    }
+
+    .admin-section-box {
+      background: #0d1915;
+      border: 1px solid var(--border-gold);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .admin-section-heading {
+      font-family: 'AslamCustom', serif;
+      font-size: 1.35rem;
+      color: var(--gold);
+      border-bottom: 1px solid var(--border-gold);
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+    }
+
+    .field-group {
+      margin-bottom: 12px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .field-group input,
+    .field-group select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-gold);
+      background: #07100d;
+      color: var(--text-white);
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+
+    .duration-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .duration-unit-box {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .duration-unit-box span {
+      font-size: 0.78rem;
+      color: var(--cream);
+      text-align: center;
+    }
+
+    .gallery-picker-btn {
+      display: block;
+      width: 100%;
+      padding: 10px;
+      background: #07100d;
+      border: 1px dashed var(--gold);
+      border-radius: 8px;
+      color: var(--gold);
+      text-align: center;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .url-row {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .url-row input {
+      direction: ltr;
+      text-align: left;
+      font-family: sans-serif;
+      font-size: 0.85rem;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #0b1c16;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--cream);
+      border: 1px solid var(--border-gold);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .slide-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: #07100d;
+      border: 1px solid var(--border-gold);
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin-top: 8px;
+      font-size: 0.85rem;
+    }
+
+    .del-btn {
+      background: var(--danger);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      font-family: inherit;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Welcome Banner */
+    .welcome-section {
+      margin-top: 14px;
+    }
+
+    .slider-box {
+      position: relative;
+      width: 100%;
+      height: 220px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #071410;
+      border: 1px solid var(--gold);
+      touch-action: pan-y;
+      user-select: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+
+    .slide.active {
+      display: block;
+    }
+
+    .slide img,
+    .slide video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .sound-btn {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      z-index: 5;
+      background: rgba(11, 28, 22, 0.85);
+      color: var(--gold);
+      border: 1px solid var(--border-gold);
+      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      padding: 7px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sound-btn svg {
+      width: 100%;
+      height: 100%;
+      fill: var(--gold);
+    }
+
+    .nav-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 4;
+      background: rgba(11, 28, 22, 0.75);
+      color: var(--gold);
+      border: 1px solid var(--border-gold);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-arrow.next { right: 8px; }
+    .nav-arrow.prev { left: 8px; }
+
+    .pause-badge {
+      display: none;
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 5;
+      background: rgba(11, 28, 22, 0.85);
+      color: var(--gold);
+      border: 1px solid var(--border-gold);
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 0.7rem;
+    }
+
+    .slider-box.paused .pause-badge {
+      display: block;
+    }
+
+    .slide-counter {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      z-index: 5;
+      background: rgba(11, 28, 22, 0.85);
+      color: var(--gold);
+      border: 1px solid var(--border-gold);
+      border-radius: 12px;
+      padding: 2px 8px;
+      font-size: 0.72rem;
+    }
+
+    /* Five Module Hubs */
+    .modules-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .module-btn {
+      flex: 1;
+      background: var(--card-bg);
+      border: 2px solid var(--gold);
+      border-radius: 14px;
+      padding: 14px 4px;
+      color: var(--text-white);
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 110px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    }
+
+    .module-icon {
+      font-size: 2.6rem;
+      line-height: 1;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .module-label {
+      font-size: 0.95rem;
+      font-weight: 700;
+      line-height: 1.4;
+      word-spacing: 2px;
+    }
+
+    /* Three Stacked Full-Width 16:9 YouTube-Sized Ad Banners */
+    .ads-section {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .ads-section:empty,
+    .ads-section.all-hidden {
+      display: none;
+    }
+
+    .ad-banner-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #0d221b;
+      border: 1px solid var(--gold);
+      border-radius: 12px;
+      overflow: hidden;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ad-banner-box.has-active-ad {
+      display: flex;
+    }
+
+    .ad-banner-box img,
+    .ad-banner-box video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .ad-counter {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      z-index: 4;
+      background: rgba(11, 28, 22, 0.85);
+      color: var(--gold);
+      border: 1px solid var(--border-gold);
+      border-radius: 10px;
+      padding: 1px 8px;
+      font-size: 0.7rem;
+    }
+
+    /* Monthly Calendar */
+    .month-calendar {
+      margin-top: 16px;
+      background: var(--cream);
+      color: #14221d;
+      border-radius: 14px;
+      padding: 14px;
+      border: 2px solid var(--gold);
+    }
+
+    .cal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-weight: 700;
+      color: var(--card-bg);
+      font-size: 0.95rem;
+    }
+
+    .cal-grid {
+      direction: ltr;
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      text-align: center;
+    }
+
+    .cal-dow {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--card-bg);
+      padding-bottom: 4px;
+    }
+
+    .cal-cell {
+      background: #ffffff;
+      border: 1px solid #dfd7c3;
+      border-radius: 6px;
+      padding: 4px 2px;
+      min-height: 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .cal-cell.empty {
+      background: transparent;
+      border-color: transparent;
+    }
+
+    .cal-en {
+      font-family: sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #14221d;
+      text-align: left;
+      line-height: 1.1;
+      padding-left: 3px;
+    }
+
+    .cal-hj-wrap {
+      direction: rtl;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      line-height: 1.2;
+    }
+
+    .cal-hj {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #1f5e4b;
+    }
+
+    .cal-hj-month {
+      font-size: 0.55rem;
+      font-weight: 700;
+      color: #8a5a00;
+      line-height: 1.2;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-header">
+      <h1 class="brand-title">رجال الفجر</h1>
+      <button type="button" class="admin-toggle-btn" onclick="toggleAdminPanel()">ایڈمن</button>
+    </header>
+
+    <section class="admin-panel" id="adminPanel">
+      <div id="loginBox">
+        <div class="field-group">
+          <label for="adminPassInput">ایڈمن پاسورڈ</label>
+          <input type="password" id="adminPassInput" placeholder="پاسورڈ درج کریں">
+        </div>
+        <button type="button" class="btn-gold" onclick="loginAdmin()">لاگ ان</button>
+      </div>
+
+      <div id="controlsBox" style="display:none;">
+        <!-- Password Settings -->
+        <div class="admin-section-box">
+          <h3 class="admin-section-heading">سیکیورٹی اور پاسورڈ</h3>
+          <div class="field-group">
+            <input type="password" id="newPassInput" placeholder="نیا پاسورڈ درج کریں">
+          </div>
+          <button type="button" class="btn-gold" onclick="changePassword()">پاسورڈ محفوظ کریں</button>
+        </div>
+
+        <!-- Welcome Slider Controls -->
+        <div class="admin-section-box">
+          <h3 class="admin-section-heading">استقبالیہ سلائیڈر کی سیٹنگ</h3>
+          <div class="field-group">
+            <label>گیلری سے تصاویر یا ویڈیوز منتخب کریں</label>
+            <input type="file" id="mediaFileInput" accept="image/*,video/*" multiple style="display:none;" onchange="onGalleryFilesSelected(this)">
+            <button type="button" class="gallery-picker-btn" onclick="document.getElementById('mediaFileInput').click()">
+              📁 گیلری سے فائلیں منتخب کریں
+            </button>
+            <div id="selectedFilesNotice" style="font-size:0.82rem; color:#a8e6cf; margin-top:4px;"></div>
+          </div>
+
+          <div class="field-group">
+            <label>یا میڈیا کے لنکس درج کریں</label>
+            <div id="urlInputsContainer">
+              <div class="url-row">
+                <input type="url" class="media-url-field" placeholder="https://...">
+              </div>
+            </div>
+            <button type="button" class="btn-outline" onclick="addMoreUrlInput()">+ مزید لنک خانہ</button>
+          </div>
+
+          <div class="field-group">
+            <label for="durationInput">سلائیڈ کا دورانیہ (سیکنڈز)</label>
+            <input type="number" id="durationInput" min="1" value="5">
+          </div>
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn-gold" onclick="handleMediaAdd()">تمام منتخب کردہ شامل کریں</button>
+            <button type="button" class="btn-outline" onclick="clearAllSlides()">تمام سلائیڈز ہٹائیں</button>
+          </div>
+          <div id="adminSlideList" style="margin-top:10px;"></div>
+        </div>
+
+        <!-- Separate Advertisement Section -->
+        <div class="admin-section-box" style="border: 2px solid var(--gold);">
+          <h2 class="admin-section-heading" style="font-size: 1.55rem;">اشتہار</h2>
+          
+          <div class="field-group">
+            <label for="adSlotSelect">اشتہاری پٹی منتخب کریں</label>
+            <select id="adSlotSelect" onchange="renderAdminAdsList()">
+              <option value="0">پٹی نمبر ۱ (سب سے اوپر)</option>
+              <option value="1">پٹی نمبر ۲ (درمیان میں)</option>
+              <option value="2">پٹی نمبر ۳ (سب سے نیچے)</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label>اشتہار کے لیے تصویر یا ویڈیو منتخب کریں (ایک یا متعدد)</label>
+            <input type="file" id="adFileInput" accept="image/*,video/*" multiple style="display:none;" onchange="onAdFilesSelected(this)">
+            <button type="button" class="gallery-picker-btn" onclick="document.getElementById('adFileInput').click()">
+              📁 گیلری سے اشتہار منتخب کریں
+            </button>
+            <div id="selectedAdFileNotice" style="font-size:0.82rem; color:#a8e6cf; margin-top:4px;"></div>
+          </div>
+
+          <div class="field-group">
+            <label for="adUrlInput">یا اشتہار کا لنک درج کریں (اختیاری)</label>
+            <input type="url" id="adUrlInput" placeholder="https://..." style="direction:ltr; text-align:left; font-family:sans-serif;">
+          </div>
+
+          <div class="field-group">
+            <label>اشتہار چلنے کا دورانیہ (گھنٹے، منٹ، سیکنڈز — باری باری چلنے کے لیے)</label>
+            <div class="duration-grid">
+              <div class="duration-unit-box">
+                <span>گھنٹے</span>
+                <input type="number" id="adDurationHours" min="0" value="0">
+              </div>
+              <div class="duration-unit-box">
+                <span>منٹ</span>
+                <input type="number" id="adDurationMinutes" min="0" value="0">
+              </div>
+              <div class="duration-unit-box">
+                <span>سیکنڈز</span>
+                <input type="number" id="adDurationSeconds" min="0" value="5">
+              </div>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="adStartTime">اشتہار شروع ہونے کی تاریخ اور وقت:</label>
+            <input type="datetime-local" id="adStartTime">
+          </div>
+
+          <div class="field-group">
+            <label for="adEndTime">اشتہار ختم ہونے کی تاریخ اور وقت (اس کے بعد خود بخود حذف ہو جائے گا):</label>
+            <input type="datetime-local" id="adEndTime">
+          </div>
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn-gold" onclick="handleAddAdItem()">اشتہار شامل کریں</button>
+            <button type="button" class="btn-outline" onclick="clearSlotAds()">اس پٹی کے تمام اشتہارات ہٹائیں</button>
+          </div>
+
+          <div id="adminAdsList" style="margin-top:12px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Welcome Banner Carousel -->
+    <section class="welcome-section" id="welcomeSection"></section>
+
+    <!-- Five Module Hubs -->
+    <nav class="modules-row" aria-label="ماڈیولز">
+      <a href="#clock" class="module-btn">
+        <span class="module-icon">⏰</span>
+        <span class="module-label">رجال الفجر</span>
+      </a>
+      <a href="#quran" class="module-btn">
+        <span class="module-icon">📖</span>
+        <span class="module-label">قرآن مجید</span>
+      </a>
+      <a href="#hisn" class="module-btn">
+        <span class="module-icon">🤲</span>
+        <span class="module-label">حصن المسلم</span>
+      </a>
+      <a href="#prayers" class="module-btn">
+        <span class="module-icon">🕌</span>
+        <span class="module-label">اوقاتِ نماز</span>
+      </a>
+      <a href="#zakat" class="module-btn">
+        <span class="module-icon">🪙</span>
+        <span class="module-label">زکوٰۃ کیلکولیٹر</span>
+      </a>
+    </nav>
+
+    <!-- Three Full-Width 16:9 Advertisement Strips (Hidden when empty) -->
+    <section class="ads-section all-hidden" id="adsSection">
+      <div class="ad-banner-box" id="adStrip_0"></div>
+      <div class="ad-banner-box" id="adStrip_1"></div>
+      <div class="ad-banner-box" id="adStrip_2"></div>
+    </section>
+
+    <section class="month-calendar" id="monthlyCalendarSection"></section>
+  </div>
+
+  <script>
+    const PASS_KEY = 'rajal_al_fajr_admin_pass';
+    const DB_NAME = 'RajalAlFajrMediaDB_v6';
+    const STORE_NAME = 'slidesStore';
+    const ADS_STORE_NAME = 'adsItemsStore';
+
+    const ICON_MUTED = `<path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.05-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>`;
+    const ICON_UNMUTED = `<path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.74 2.5-2.26 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77 0-4.28-2.99-7.86-7-8.77z"/>`;
+
+    let adminPass = 'admin';
+    try {
+      adminPass = localStorage.getItem(PASS_KEY) || 'admin';
+    } catch (e) {}
+
+    let slides = [];
+    let stagedFiles = [];
+    let activeIndex = 0;
+    let timerId = null;
+    let isHolding = false;
+    let touchStartX = 0;
+
+    // Ads State: 3 independent strips, each holding multiple scheduled ads
+    let adsBySlot = [[], [], []];
+    let adActiveIndices = [0, 0, 0];
+    let adTimers = [null, null, null];
+    let stagedAdFiles = [];
+
+    const welcomeSection = document.getElementById('welcomeSection');
+    const calendarSection = document.getElementById('monthlyCalendarSection');
+
+    function openMediaDB() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) {
+          reject(new Error('IndexedDB unavailable'));
+          return;
+        }
+        try {
+          const req = indexedDB.open(DB_NAME, 1);
+          req.onupgradeneeded = e => {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains(STORE_NAME)) {
+              db.createObjectStore(STORE_NAME, { keyPath: 'id', autoIncrement: true });
+            }
+            if (!db.objectStoreNames.contains(ADS_STORE_NAME)) {
+              db.createObjectStore(ADS_STORE_NAME, { keyPath: 'id', autoIncrement: true });
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        } catch (err) {
+          reject(err);
+        }
+      });
+    }
+
+    async function loadAllData() {
+      try {
+        const db = await openMediaDB();
+
+        // Load Welcome Slides
+        const txSlides = db.transaction(STORE_NAME, 'readonly');
+        const reqSlides = txSlides.objectStore(STORE_NAME).getAll();
+        reqSlides.onsuccess = () => {
+          const raw = reqSlides.result || [];
+          slides.forEach(s => { if (s.isObjectUrl && s.url) URL.revokeObjectURL(s.url); });
+          slides = raw.map(item => ({
+            dbId: item.id, type: item.type, name: item.name || '', duration: item.duration || 5,
+            url: item.blob ? URL.createObjectURL(item.blob) : item.url, isObjectUrl: Boolean(item.blob)
+          }));
+          if (activeIndex >= slides.length) activeIndex = 0;
+          renderWelcomeBanner();
+          renderAdminSlideList();
+        };
+
+        // Load Ads
+        const txAds = db.transaction(ADS_STORE_NAME, 'readonly');
+        const reqAds = txAds.objectStore(ADS_STORE_NAME).getAll();
+        reqAds.onsuccess = async () => {
+          const rawAds = reqAds.result || [];
+          const now = Date.now();
+          adsBySlot.forEach(arr => arr.forEach(a => { if (a.isObjectUrl && a.url) URL.revokeObjectURL(a.url); }));
+          adsBySlot = [[], [], []];
+
+          for (const item of rawAds) {
+            if (now >= item.endTime) {
+              await deleteAdItemFromDB(item.id);
+              continue;
+            }
+            if (item.slotIndex >= 0 && item.slotIndex < 3) {
+              adsBySlot[item.slotIndex].push({
+                dbId: item.id,
+                slotIndex: item.slotIndex,
+                type: item.type,
+                name: item.name || 'اشتہار',
+                duration: item.duration || 5,
+                startTime: item.startTime,
+                endTime: item.endTime,
+                url: item.blob ? URL.createObjectURL(item.blob) : item.url,
+                isObjectUrl: Boolean(item.blob)
+              });
+            }
+          }
+          renderAllAdStrips();
+          renderAdminAdsList();
+        };
+      } catch (err) {
+        renderWelcomeBanner();
+        renderAdminSlideList();
+        renderAllAdStrips();
+      }
+    }
+
+    async function saveRecordToDB(rec) {
+      try {
+        const db = await openMediaDB();
+        return await new Promise((resolve) => {
+          const tx = db.transaction(STORE_NAME, 'readwrite');
+          const req = tx.objectStore(STORE_NAME).add(rec);
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => resolve(null);
+        });
+      } catch (err) { return null; }
+    }
+
+    async function deleteRecordFromDB(dbId) {
+      if (dbId == null) return;
+      try {
+        const db = await openMediaDB();
+        await new Promise((resolve) => {
+          const tx = db.transaction(STORE_NAME, 'readwrite');
+          tx.objectStore(STORE_NAME).delete(dbId);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => resolve();
+        });
+      } catch (err) {}
+    }
+
+    async function clearAllSlidesDB() {
+      try {
+        const db = await openMediaDB();
+        await new Promise((resolve) => {
+          const tx = db.transaction(STORE_NAME, 'readwrite');
+          tx.objectStore(STORE_NAME).clear();
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => resolve();
+        });
+      } catch (err) {}
+    }
+
+    async function saveAdItemToDB(rec) {
+      try {
+        const db = await openMediaDB();
+        return await new Promise((resolve) => {
+          const tx = db.transaction(ADS_STORE_NAME, 'readwrite');
+          const req = tx.objectStore(ADS_STORE_NAME).add(rec);
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => resolve(null);
+        });
+      } catch (err) { return null; }
+    }
+
+    async function deleteAdItemFromDB(dbId) {
+      if (dbId == null) return;
+      try {
+        const db = await openMediaDB();
+        await new Promise((resolve) => {
+          const tx = db.transaction(ADS_STORE_NAME, 'readwrite');
+          tx.objectStore(ADS_STORE_NAME).delete(dbId);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => resolve();
+        });
+      } catch (err) {}
+    }
+
+    function toUrduDigits(num) {
+      const urduMap = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+      return String(num).replace(/\d/g, d => urduMap[d]);
+    }
+
+    function formatDurationUrdu(totalSec) {
+      const hrs = Math.floor(totalSec / 3600);
+      const mins = Math.floor((totalSec % 3600) / 60);
+      const secs = totalSec % 60;
+      const parts = [];
+      if (hrs > 0) parts.push(`${toUrduDigits(hrs)} گھنٹہ`);
+      if (mins > 0) parts.push(`${toUrduDigits(mins)} منٹ`);
+      if (secs > 0 || parts.length === 0) parts.push(`${toUrduDigits(secs)} سیکنڈ`);
+      return parts.join(' ');
+    }
+
+    function formatDateTimeUrdu(ts) {
+      const d = new Date(ts);
+      const dateStr = d.toLocaleDateString('ur-PK', { day: 'numeric', month: 'short' });
+      const timeStr = d.toLocaleTimeString('ur-PK', { hour: '2-digit', minute: '2-digit' });
+      return `${dateStr}، ${timeStr}`;
+    }
+
+    function toggleAdminPanel() {
+      document.getElementById('adminPanel').classList.toggle('open');
+    }
+
+    function loginAdmin() {
+      const val = document.getElementById('adminPassInput').value.trim();
+      if (val === adminPass) {
+        document.getElementById('loginBox').style.display = 'none';
+        document.getElementById('controlsBox').style.display = 'block';
+        renderAdminSlideList();
+        renderAdminAdsList();
+      } else {
+        alert('غلط پاسورڈ');
+      }
+    }
+
+    function changePassword() {
+      const newPass = document.getElementById('newPassInput').value.trim();
+      if (!newPass) {
+        alert('براہِ کرم نیا پاسورڈ درج کریں۔');
+        return;
+      }
+      adminPass = newPass;
+      try { localStorage.setItem(PASS_KEY, newPass); } catch (e) {}
+      alert('پاسورڈ کامیابی سے تبدیل ہو گیا!');
+      document.getElementById('newPassInput').value = '';
+    }
+
+    /* --- Welcome Slider Functions --- */
+    function onGalleryFilesSelected(input) {
+      if (input.files && input.files.length > 0) {
+        const picked = Array.from(input.files);
+        picked.forEach(file => {
+          const isVid = file.type.startsWith('video/') || /\.(mp4|webm|ogg|mov|m4v|3gp)$/i.test(file.name);
+          stagedFiles.push({ file, type: isVid ? 'video' : 'image', name: file.name, url: URL.createObjectURL(file) });
+        });
+        document.getElementById('selectedFilesNotice').textContent =
+          'منتخب شدہ فائلیں: ' + toUrduDigits(stagedFiles.length) + ' — اب نیچے "تمام منتخب کردہ شامل کریں" دبائیں';
+      }
+    }
+
+    function addMoreUrlInput() {
+      const container = document.getElementById('urlInputsContainer');
+      const row = document.createElement('div');
+      row.className = 'url-row';
+      row.innerHTML = `
+        <input type="url" class="media-url-field" placeholder="https://...">
+        <button type="button" class="del-btn" onclick="this.parentElement.remove()">✕</button>
+      `;
+      container.appendChild(row);
+    }
+
+    function detectTypeFromUrl(url) {
+      const lower = url.toLowerCase();
+      if (/\.(mp4|webm|ogg|mov|m4v)(\?|$)/.test(lower)) return 'video';
+      return 'image';
+    }
+
+    async function handleMediaAdd() {
+      const duration = Math.max(1, parseInt(document.getElementById('durationInput').value, 10) || 5);
+      const itemsToAdd = [];
+
+      stagedFiles.forEach(item => {
+        itemsToAdd.push({ type: item.type, blob: item.file, url: item.url, name: item.name, duration, isObjectUrl: true });
+      });
+
+      const urlFields = document.querySelectorAll('.media-url-field');
+      urlFields.forEach((field) => {
+        const link = field.value.trim();
+        if (link) {
+          itemsToAdd.push({ type: detectTypeFromUrl(link), blob: null, url: link, name: 'لنک ' + toUrduDigits(slides.length + itemsToAdd.length + 1), duration, isObjectUrl: false });
+        }
+      });
+
+      if (itemsToAdd.length === 0) {
+        alert('براہِ کرم گیلری سے فائلیں منتخب کریں یا لنک درج کریں۔');
+        return;
+      }
+
+      for (const item of itemsToAdd) {
+        const dbId = await saveRecordToDB({ type: item.type, blob: item.blob, url: item.isObjectUrl ? '' : item.url, name: item.name, duration: item.duration });
+        slides.push({ dbId, type: item.type, name: item.name, duration: item.duration, url: item.url, isObjectUrl: item.isObjectUrl });
+      }
+
+      stagedFiles = [];
+      const fileInput = document.getElementById('mediaFileInput');
+      if (fileInput) fileInput.value = '';
+      document.getElementById('selectedFilesNotice').textContent = '';
+      document.getElementById('urlInputsContainer').innerHTML = `
+        <div class="url-row">
+          <input type="url" class="media-url-field" placeholder="https://...">
+        </div>
+      `;
+
+      renderWelcomeBanner();
+      renderAdminSlideList();
+    }
+
+    async function deleteSlide(index) {
+      const target = slides[index];
+      if (!target) return;
+      if (target.isObjectUrl && target.url) URL.revokeObjectURL(target.url);
+      await deleteRecordFromDB(target.dbId);
+      slides.splice(index, 1);
+      if (activeIndex >= slides.length) activeIndex = Math.max(0, slides.length - 1);
+      renderWelcomeBanner();
+      renderAdminSlideList();
+    }
+
+    async function clearAllSlides() {
+      slides.forEach(s => { if (s.isObjectUrl && s.url) URL.revokeObjectURL(s.url); });
+      stagedFiles.forEach(s => { if (s.url) URL.revokeObjectURL(s.url); });
+      slides = []; stagedFiles = []; activeIndex = 0;
+      const fileInput = document.getElementById('mediaFileInput');
+      if (fileInput) fileInput.value = '';
+      document.getElementById('selectedFilesNotice').textContent = '';
+      await clearAllSlidesDB();
+      renderWelcomeBanner();
+      renderAdminSlideList();
+    }
+
+    function renderAdminSlideList() {
+      const list = document.getElementById('adminSlideList');
+      if (!list) return;
+      if (!slides.length) {
+        list.innerHTML = '<div class="slide-item">کوئی استقبالیہ سلائیڈ شامل نہیں ہے۔</div>';
+        return;
+      }
+      list.innerHTML = `<div style="color:var(--gold); font-size:0.85rem; margin-bottom:4px; font-weight:700;">کل محفوظ شدہ سلائیڈز: ${toUrduDigits(slides.length)}</div>` +
+        slides.map((s, i) => `
+          <div class="slide-item">
+            <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
+              ${toUrduDigits(i + 1)}. ${s.type === 'video' ? 'ویڈیو' : 'تصویر'} (${s.name || 'میڈیا'}) — ${toUrduDigits(s.duration)} سیکنڈ
+            </span>
+            <button type="button" class="del-btn" onclick="deleteSlide(${i})">حذف</button>
+          </div>
+        `).join('');
+    }
+
+    function renderWelcomeBanner() {
+      clearTimeout(timerId);
+      if (!slides.length) {
+        welcomeSection.innerHTML = `<div class="slider-box" id="sliderBox" style="color:var(--gold);font-size:0.95rem;text-align:center;padding:16px;">استقبالیہ پٹی — ایڈمن پینل سے گیلری یا لنک کے ذریعے تصاویر اور ویڈیوز شامل کریں</div>`;
+        return;
+      }
+
+      const slidesHtml = slides.map((item, idx) => {
+        const activeClass = idx === activeIndex ? 'active' : '';
+        if (item.type === 'video') {
+          return `
+            <div class="slide ${activeClass}">
+              <video id="vid_${idx}" src="${item.url}" playsinline preload="metadata" autoplay loop></video>
+              <button type="button" class="sound-btn" aria-label="آواز" onclick="toggleMute(${idx}, event)">
+                <svg id="icon_vid_${idx}" viewBox="0 0 24 24">
+                  ${ICON_UNMUTED}
+                </svg>
+              </button>
+            </div>
+          `;
+        }
+        return `<div class="slide ${activeClass}"><img src="${item.url}" alt="استقبالیہ سلائیڈ"></div>`;
+      }).join('');
+
+      welcomeSection.innerHTML = `
+        <div class="slider-box" id="sliderBox">
+          <span class="pause-badge">روکا گیا</span>
+          <span class="slide-counter">${toUrduDigits(activeIndex + 1)} / ${toUrduDigits(slides.length)}</span>
+          ${slides.length > 1 ? `<button type="button" class="nav-arrow next" onclick="stepSlide(1, event)">›</button><button type="button" class="nav-arrow prev" onclick="stepSlide(-1, event)">‹</button>` : ''}
+          ${slidesHtml}
+        </div>
+      `;
+
+      const box = document.getElementById('sliderBox');
+      box.addEventListener('pointerdown', holdStart);
+      box.addEventListener('pointerup', holdEnd);
+      box.addEventListener('pointercancel', holdEnd);
+      box.addEventListener('pointerleave', holdEnd);
+      box.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
+      box.addEventListener('touchend', e => {
+        const diff = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(diff) > 30 && slides.length > 1) stepSlide(diff < 0 ? 1 : -1, e);
+      });
+
+      runCurrentSlide();
+    }
+
+    function holdStart() {
+      isHolding = true; clearTimeout(timerId);
+      const box = document.getElementById('sliderBox');
+      if (box) box.classList.add('paused');
+      const vid = document.getElementById(`vid_${activeIndex}`);
+      if (vid && !vid.paused) vid.pause();
+    }
+
+    function holdEnd() {
+      if (!isHolding) return;
+      isHolding = false;
+      const box = document.getElementById('sliderBox');
+      if (box) box.classList.remove('paused');
+      const current = slides[activeIndex];
+      if (!current) return;
+      if (current.type === 'video') {
+        const vid = document.getElementById(`vid_${activeIndex}`);
+        if (vid) vid.play().catch(() => {});
+      } else if (slides.length > 1) {
+        scheduleNext(current.duration * 1000);
+      }
+    }
+
+    function scheduleNext(ms) {
+      clearTimeout(timerId);
+      if (slides.length <= 1 || isHolding) return;
+      timerId = setTimeout(() => {
+        activeIndex = (activeIndex + 1) % slides.length;
+        renderWelcomeBanner();
+      }, ms);
+    }
+
+    function runCurrentSlide() {
+      const current = slides[activeIndex];
+      if (!current) return;
+      if (current.type === 'video') {
+        const vid = document.getElementById(`vid_${activeIndex}`);
+        const icon = document.getElementById(`icon_vid_${activeIndex}`);
+        if (vid) {
+          vid.currentTime = 0;
+          vid.muted = false;
+          vid.onended = () => {
+            if (!isHolding && slides.length > 1) {
+              activeIndex = (activeIndex + 1) % slides.length;
+              renderWelcomeBanner();
+            }
+          };
+          vid.play().catch(() => {
+            vid.muted = true;
+            if (icon) icon.innerHTML = ICON_MUTED;
+            vid.play().catch(() => { scheduleNext(current.duration * 1000); });
+          });
+        }
+      } else if (slides.length > 1) {
+        scheduleNext(current.duration * 1000);
+      }
+    }
+
+    function stepSlide(delta, event) {
+      if (event) event.stopPropagation();
+      if (!slides.length) return;
+      activeIndex = (activeIndex + delta + slides.length) % slides.length;
+      renderWelcomeBanner();
+    }
+
+    function toggleMute(idx, event) {
+      event.stopPropagation();
+      const vid = document.getElementById(`vid_${idx}`);
+      const icon = document.getElementById(`icon_vid_${idx}`);
+      if (!vid || !icon) return;
+      vid.muted = !vid.muted;
+      if (vid.paused) vid.play().catch(() => {});
+      icon.innerHTML = vid.muted ? ICON_MUTED : ICON_UNMUTED;
+    }
+
+    function toggleAdMute(slotIndex, event) {
+      event.stopPropagation();
+      const vid = document.getElementById(`adVid_${slotIndex}`);
+      const icon = document.getElementById(`icon_adVid_${slotIndex}`);
+      if (!vid || !icon) return;
+      vid.muted = !vid.muted;
+      if (vid.paused) vid.play().catch(() => {});
+      icon.innerHTML = vid.muted ? ICON_MUTED : ICON_UNMUTED;
+    }
+
+    /* --- Advertisement Strips Functions --- */
+    function onAdFilesSelected(input) {
+      if (input.files && input.files.length > 0) {
+        stagedAdFiles = Array.from(input.files);
+        document.getElementById('selectedAdFileNotice').textContent =
+          'منتخب شدہ اشتہارات: ' + toUrduDigits(stagedAdFiles.length);
+      }
+    }
+
+    async function handleAddAdItem() {
+      const slotIndex = parseInt(document.getElementById('adSlotSelect').value, 10);
+      const hrs = Math.max(0, parseInt(document.getElementById('adDurationHours').value, 10) || 0);
+      const mins = Math.max(0, parseInt(document.getElementById('adDurationMinutes').value, 10) || 0);
+      const secs = Math.max(0, parseInt(document.getElementById('adDurationSeconds').value, 10) || 0);
+      const totalDurationSeconds = (hrs * 3600) + (mins * 60) + secs;
+
+      if (totalDurationSeconds < 1) {
+        alert('براہِ کرم اشتہار چلنے کا دورانیہ کم از کم ۱ سیکنڈ مقرر کریں۔');
+        return;
+      }
+
+      const startTimeVal = document.getElementById('adStartTime').value;
+      const endTimeVal = document.getElementById('adEndTime').value;
+      const adUrlVal = document.getElementById('adUrlInput').value.trim();
+
+      if (!startTimeVal || !endTimeVal) {
+        alert('براہِ کرم اشتہار کے شروع ہونے اور ختم ہونے دونوں کی تاریخ اور وقت منتخب کریں۔');
+        return;
+      }
+
+      const startTime = new Date(startTimeVal).getTime();
+      const endTime = new Date(endTimeVal).getTime();
+
+      if (endTime <= startTime) {
+        alert('ختم ہونے کا وقت، شروع ہونے کے وقت کے بعد ہونا چاہیے۔');
+        return;
+      }
+
+      const newItems = [];
+      stagedAdFiles.forEach(file => {
+        const isVid = file.type.startsWith('video/') || /\.(mp4|webm|ogg|mov|m4v|3gp)$/i.test(file.name);
+        newItems.push({
+          slotIndex,
+          type: isVid ? 'video' : 'image',
+          blob: file,
+          url: URL.createObjectURL(file),
+          name: file.name,
+          duration: totalDurationSeconds,
+          startTime,
+          endTime,
+          isObjectUrl: true
+        });
+      });
+
+      if (adUrlVal) {
+        newItems.push({
+          slotIndex,
+          type: detectTypeFromUrl(adUrlVal),
+          blob: null,
+          url: adUrlVal,
+          name: 'لنک اشتہار',
+          duration: totalDurationSeconds,
+          startTime,
+          endTime,
+          isObjectUrl: false
+        });
+      }
+
+      if (!newItems.length) {
+        alert('براہِ کرم اشتہار کے لیے تصویر، ویڈیو یا لنک منتخب کریں۔');
+        return;
+      }
+
+      for (const item of newItems) {
+        const dbId = await saveAdItemToDB({
+          slotIndex: item.slotIndex,
+          type: item.type,
+          blob: item.blob,
+          url: item.isObjectUrl ? '' : item.url,
+          name: item.name,
+          duration: item.duration,
+          startTime: item.startTime,
+          endTime: item.endTime
+        });
+        adsBySlot[slotIndex].push({
+          dbId,
+          slotIndex: item.slotIndex,
+          type: item.type,
+          name: item.name,
+          duration: item.duration,
+          startTime: item.startTime,
+          endTime: item.endTime,
+          url: item.url,
+          isObjectUrl: item.isObjectUrl
+        });
+      }
+
+      stagedAdFiles = [];
+      document.getElementById('adFileInput').value = '';
+      document.getElementById('adUrlInput').value = '';
+      document.getElementById('selectedAdFileNotice').textContent = '';
+
+      renderSingleAdStrip(slotIndex);
+      renderAdminAdsList();
+      alert('اشتہار کامیابی سے شامل کر دیا گیا ہے!');
+    }
+
+    async function deleteSingleAdItem(slotIndex, adIndex) {
+      const list = adsBySlot[slotIndex];
+      const target = list[adIndex];
+      if (!target) return;
+      if (target.isObjectUrl && target.url) URL.revokeObjectURL(target.url);
+      await deleteAdItemFromDB(target.dbId);
+      list.splice(adIndex, 1);
+      adActiveIndices[slotIndex] = 0;
+      renderSingleAdStrip(slotIndex);
+      renderAdminAdsList();
+    }
+
+    async function clearSlotAds() {
+      const slotIndex = parseInt(document.getElementById('adSlotSelect').value, 10);
+      const list = adsBySlot[slotIndex];
+      for (const item of list) {
+        if (item.isObjectUrl && item.url) URL.revokeObjectURL(item.url);
+        await deleteAdItemFromDB(item.dbId);
+      }
+      adsBySlot[slotIndex] = [];
+      adActiveIndices[slotIndex] = 0;
+      renderSingleAdStrip(slotIndex);
+      renderAdminAdsList();
+    }
+
+    async function purgeExpiredAds() {
+      const now = Date.now();
+      for (let slot = 0; slot < 3; slot++) {
+        let changed = false;
+        const remaining = [];
+        for (const item of adsBySlot[slot]) {
+          if (now >= item.endTime) {
+            if (item.isObjectUrl && item.url) URL.revokeObjectURL(item.url);
+            await deleteAdItemFromDB(item.dbId);
+            changed = true;
+          } else {
+            remaining.push(item);
+          }
+        }
+        if (changed) {
+          adsBySlot[slot] = remaining;
+          adActiveIndices[slot] = 0;
+          renderSingleAdStrip(slot);
+          renderAdminAdsList();
+        }
+      }
+    }
+
+    function updateAdsSectionVisibility() {
+      const adsSection = document.getElementById('adsSection');
+      if (!adsSection) return;
+      const anyVisible = [0, 1, 2].some(i => {
+        const el = document.getElementById(`adStrip_${i}`);
+        return el && el.classList.contains('has-active-ad');
+      });
+      if (anyVisible) {
+        adsSection.classList.remove('all-hidden');
+      } else {
+        adsSection.classList.add('all-hidden');
+      }
+    }
+
+    function renderAllAdStrips() {
+      for (let i = 0; i < 3; i++) {
+        renderSingleAdStrip(i);
+      }
+    }
+
+    function renderSingleAdStrip(slotIndex) {
+      clearTimeout(adTimers[slotIndex]);
+      const container = document.getElementById(`adStrip_${slotIndex}`);
+      if (!container) return;
+
+      const now = Date.now();
+      const activeAds = adsBySlot[slotIndex].filter(ad => now >= ad.startTime && now < ad.endTime);
+
+      if (!activeAds.length) {
+        container.innerHTML = '';
+        container.classList.remove('has-active-ad');
+        updateAdsSectionVisibility();
+        return;
+      }
+
+      container.classList.add('has-active-ad');
+      updateAdsSectionVisibility();
+
+      if (adActiveIndices[slotIndex] >= activeAds.length) {
+        adActiveIndices[slotIndex] = 0;
+      }
+
+      const currentIdx = adActiveIndices[slotIndex];
+      const currentAd = activeAds[currentIdx];
+
+      const counterHtml = activeAds.length > 1
+        ? `<span class="ad-counter">${toUrduDigits(currentIdx + 1)} / ${toUrduDigits(activeAds.length)}</span>`
+        : '';
+
+      if (currentAd.type === 'video') {
+        container.innerHTML = `
+          ${counterHtml}
+          <video id="adVid_${slotIndex}" src="${currentAd.url}" autoplay muted playsinline ${activeAds.length === 1 ? 'loop' : ''}></video>
+          <button type="button" class="sound-btn" aria-label="آواز" onclick="toggleAdMute(${slotIndex}, event)">
+            <svg id="icon_adVid_${slotIndex}" viewBox="0 0 24 24">
+              ${ICON_MUTED}
+            </svg>
+          </button>
+        `;
+        const vidEl = document.getElementById(`adVid_${slotIndex}`);
+        if (vidEl) {
+          vidEl.muted = true;
+          if (activeAds.length > 1) {
+            const advanceVideo = () => {
+              clearTimeout(adTimers[slotIndex]);
+              adActiveIndices[slotIndex] = (adActiveIndices[slotIndex] + 1) % activeAds.length;
+              renderSingleAdStrip(slotIndex);
+            };
+            vidEl.onended = advanceVideo;
+            adTimers[slotIndex] = setTimeout(advanceVideo, currentAd.duration * 1000);
+          }
+          vidEl.play().catch(() => {});
+        }
+      } else {
+        container.innerHTML = `
+          ${counterHtml}
+          <img src="${currentAd.url}" alt="اشتہار">
+        `;
+        if (activeAds.length > 1) {
+          adTimers[slotIndex] = setTimeout(() => {
+            adActiveIndices[slotIndex] = (adActiveIndices[slotIndex] + 1) % activeAds.length;
+            renderSingleAdStrip(slotIndex);
+          }, currentAd.duration * 1000);
+        }
+      }
+    }
+
+    function renderAdminAdsList() {
+      const listEl = document.getElementById('adminAdsList');
+      if (!listEl) return;
+      const slotIndex = parseInt(document.getElementById('adSlotSelect').value, 10);
+      const items = adsBySlot[slotIndex] || [];
+      const now = Date.now();
+
+      if (!items.length) {
+        listEl.innerHTML = `<div class="slide-item">پٹی نمبر ${toUrduDigits(slotIndex + 1)} میں فی الحال کوئی اشتہار موجود نہیں ہے۔</div>`;
+        return;
+      }
+
+      listEl.innerHTML = `<div style="color:var(--gold); font-size:0.85rem; font-weight:700; margin-bottom:4px;">پٹی نمبر ${toUrduDigits(slotIndex + 1)} کے اشتہارات (${toUrduDigits(items.length)}):</div>` +
+        items.map((ad, idx) => {
+          let stateText = 'شیڈولڈ';
+          let stateColor = '#e4bd6c';
+          if (now >= ad.startTime && now < ad.endTime) {
+            stateText = '● چل رہا ہے';
+            stateColor = '#4caf50';
+          } else if (now >= ad.endTime) {
+            stateText = 'میعاد ختم';
+            stateColor = '#e5484d';
+          }
+          return `
+            <div class="slide-item" style="flex-direction:column; align-items:stretch;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <strong>${toUrduDigits(idx + 1)}. ${ad.type === 'video' ? 'ویڈیو' : 'تصویر'} (${ad.name}) — ${formatDurationUrdu(ad.duration)}</strong>
+                <button type="button" class="del-btn" onclick="deleteSingleAdItem(${slotIndex}, ${idx})">حذف</button>
+              </div>
+              <div style="font-size:0.78rem; color:#ccc; margin-top:4px;">
+                <span style="color:${stateColor}; font-weight:700;">[${stateText}]</span> | 
+                آغاز: ${formatDateTimeUrdu(ad.startTime)} — اختتام: ${formatDateTimeUrdu(ad.endTime)}
+              </div>
+            </div>
+          `;
+        }).join('');
+    }
+
+    /* --- Monthly Calendar --- */
+    function getIslamicMonthUrdu(monthNum) {
+      const islamicMonths = {
+        1: 'محرم الحرام', 2: 'صفر المظفر', 3: 'ربیع الاول', 4: 'ربیع الثانی',
+        5: 'جمادی الاولیٰ', 6: 'جمادی الاخریٰ', 7: 'رجب المرجب', 8: 'شعبان المعظم',
+        9: 'رمضان المبارک', 10: 'شوال المکرم', 11: 'ذوالقعدہ', 12: 'ذوالحجہ'
+      };
+      return islamicMonths[monthNum] || '';
+    }
+
+    function renderMonthlyCalendar() {
+      const now = new Date();
+      const year = now.getFullYear();
+      const month = now.getMonth();
+      const firstDay = new Date(year, month, 1).getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+      const monthNames = [
+        'جنوری', 'فروری', 'مارچ', 'اپریل', 'مئی', 'جون',
+        'جولائی', 'اگست', 'ستمبر', 'اکتوبر', 'نومبر', 'دسمبر'
+      ];
+      const dowNames = ['اتوار', 'پیر', 'منگل', 'بدھ', 'جمعرات', 'جمعہ', 'ہفتہ'];
+      const hijriPartsFormatter = new Intl.DateTimeFormat('en-US-u-ca-islamic-umalqura', {
+        day: 'numeric', month: 'numeric'
+      });
+
+      let cellsHtml = dowNames.map(d => `<div class="cal-dow">${d}</div>`).join('');
+      for (let i = 0; i < firstDay; i++) {
+        cellsHtml += `<div class="cal-cell empty"></div>`;
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const dObj = new Date(year, month, day);
+        const parts = hijriPartsFormatter.formatToParts(dObj);
+        const hjDayNum = parseInt(parts.find(p => p.type === 'day').value, 10);
+        const hjMonthNum = parseInt(parts.find(p => p.type === 'month').value, 10);
+
+        const hjDayUrdu = toUrduDigits(hjDayNum);
+        const monthStartLabel = hjDayNum === 1 ? `<span class="cal-hj-month">یکم ${getIslamicMonthUrdu(hjMonthNum)}</span>` : '';
+
+        cellsHtml += `
+          <div class="cal-cell">
+            <span class="cal-en">${day}</span>
+            <div class="cal-hj-wrap">
+              <span class="cal-hj">${hjDayUrdu}</span>
+              ${monthStartLabel}
+            </div>
+          </div>
+        `;
+      }
+
+      calendarSection.innerHTML = `
+        <div class="cal-header">
+          <span>${monthNames[month]} ${year}</span>
+          <span>ماہانہ کیلنڈر</span>
+        </div>
+        <div class="cal-grid">${cellsHtml}</div>
+      `;
+    }
+
+    // Initialize App
+    loadAllData();
+    renderMonthlyCalendar();
+
+    // Check every 15 seconds for newly started or expired ads
+    setInterval(() => {
+      purgeExpiredAds();
+      renderAllAdStrips();
+      renderAdminAdsList();
+    }, 15000);
+  </script>
+</body>
+</html>
