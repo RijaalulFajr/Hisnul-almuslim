@@ -53,6 +53,11 @@
       margin: 0 auto;
     }
 
+    .num-en {
+      font-family: Arial, Helvetica, sans-serif;
+      font-weight: 700;
+    }
+
     /* Top Header */
     .top-header {
       display: flex;
@@ -436,9 +441,108 @@
       font-size: 0.7rem;
     }
 
+    /* Comprehensive Bar Above Calendar */
+    .calendar-top-bar {
+      margin-top: 16px;
+      background: linear-gradient(145deg, rgba(19, 51, 41, 0.96), rgba(11, 28, 22, 0.98));
+      border: 2px solid var(--gold);
+      border-radius: 14px;
+      padding: 12px 14px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    .cal-bar-dates {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-gold);
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .cal-bar-greg {
+      color: var(--cream);
+    }
+
+    .cal-bar-hijri {
+      color: var(--gold);
+    }
+
+    .cal-bar-loc-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 2px;
+    }
+
+    .cal-bar-address {
+      flex: 1;
+      text-align: center;
+      font-family: 'JameelNooriCustom', 'Noto Nastaliq Urdu', serif;
+      font-size: 0.92rem;
+      color: var(--cream);
+      direction: rtl;
+      line-height: 1.5;
+      word-break: break-word;
+    }
+
+    .cal-bar-gps-btn {
+      background: rgba(228, 189, 108, 0.14);
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .cal-bar-gps-btn:hover {
+      background: var(--gold);
+      color: var(--bg-dark);
+    }
+
+    .cal-bar-times {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-gold);
+      text-align: center;
+    }
+
+    .cal-bar-time-card {
+      background: rgba(7, 20, 16, 0.72);
+      border: 1px solid var(--border-gold);
+      border-radius: 10px;
+      padding: 6px 4px;
+    }
+
+    .cal-bar-time-name {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--gold);
+      line-height: 1.3;
+    }
+
+    .cal-bar-time-val {
+      display: block;
+      font-family: sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-white);
+      direction: ltr;
+      margin-top: 2px;
+    }
+
     /* Monthly Calendar */
     .month-calendar {
-      margin-top: 16px;
+      margin-top: 10px;
       background: var(--cream);
       color: #14221d;
       border-radius: 14px;
@@ -453,7 +557,32 @@
       margin-bottom: 10px;
       font-weight: 700;
       color: var(--card-bg);
-      font-size: 0.95rem;
+      font-size: 0.98rem;
+      gap: 6px;
+    }
+
+    .cal-nav-btn {
+      background: var(--card-bg);
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      border-radius: 8px;
+      padding: 4px 11px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .cal-nav-btn:active {
+      background: var(--gold);
+      color: var(--bg-dark);
+    }
+
+    .cal-title-center {
+      text-align: center;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--card-bg);
     }
 
     .cal-grid {
@@ -516,6 +645,143 @@
       font-weight: 700;
       color: #8a5a00;
       line-height: 1.2;
+    }
+
+    /* Highlighted Upcoming Special Day Strip Below Calendar */
+    .upcoming-day-banner {
+      margin-top: 12px;
+      background: linear-gradient(135deg, rgba(228, 189, 108, 0.2), rgba(19, 51, 41, 0.96));
+      border: 2px solid var(--gold);
+      border-radius: 14px;
+      padding: 12px 14px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    .upcoming-day-header {
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .upcoming-badge {
+      background: var(--gold);
+      color: var(--bg-dark);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 2px 12px;
+      border-radius: 999px;
+    }
+
+    .upcoming-center-box {
+      text-align: center;
+      padding: 4px 0 8px;
+    }
+
+    .upcoming-title {
+      font-family: 'AslamCustom', serif;
+      font-size: 1.7rem;
+      color: var(--gold);
+      line-height: 1.4;
+      margin-bottom: 4px;
+      text-align: center;
+    }
+
+    .upcoming-meta {
+      font-size: 0.92rem;
+      color: var(--cream);
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    .upcoming-nav-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-gold);
+    }
+
+    .upcoming-step-btn {
+      background: rgba(7, 20, 16, 0.75);
+      color: var(--gold);
+      border: 1px solid var(--border-gold);
+      border-radius: 8px;
+      padding: 4px 12px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* English Date to Urdu / Hijri Date Converter Calculator */
+    .date-converter-card {
+      margin-top: 12px;
+      background: linear-gradient(145deg, rgba(19, 51, 41, 0.96), rgba(11, 28, 22, 0.98));
+      border: 2px solid var(--gold);
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    .date-converter-heading {
+      font-family: 'AslamCustom', serif;
+      font-size: 1.35rem;
+      color: var(--gold);
+      border-bottom: 1px solid var(--border-gold);
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+    }
+
+    .converter-controls {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .converter-date-input {
+      flex: 1;
+      min-width: 170px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-gold);
+      background: #07100d;
+      color: var(--text-white);
+      font-family: sans-serif;
+      font-size: 0.95rem;
+      direction: ltr;
+    }
+
+    .converter-result-box {
+      margin-top: 12px;
+      width: 100%;
+      background: rgba(7, 20, 16, 0.85);
+      border: 1.5px solid var(--border-gold);
+      border-radius: 12px;
+      padding: 14px 12px;
+      text-align: center;
+    }
+
+    .converter-result-line {
+      font-size: 1.28rem;
+      line-height: 1.95;
+      color: var(--cream);
+      margin-bottom: 8px;
+      word-spacing: 3px;
+    }
+
+    .converter-result-line:last-child {
+      margin-bottom: 0;
+    }
+
+    .converter-result-hijri {
+      font-size: 1.42rem;
+      line-height: 1.95;
+      font-weight: 700;
+      color: var(--gold);
+      word-spacing: 3px;
     }
   </style>
 </head>
@@ -586,9 +852,9 @@
           <div class="field-group">
             <label for="adSlotSelect">اشتہاری پٹی منتخب کریں</label>
             <select id="adSlotSelect" onchange="renderAdminAdsList()">
-              <option value="0">پٹی نمبر ۱ (سب سے اوپر)</option>
-              <option value="1">پٹی نمبر ۲ (درمیان میں)</option>
-              <option value="2">پٹی نمبر ۳ (سب سے نیچے)</option>
+              <option value="0">پٹی نمبر 1 (سب سے اوپر)</option>
+              <option value="1">پٹی نمبر 2 (درمیان میں)</option>
+              <option value="2">پٹی نمبر 3 (سب سے نیچے)</option>
             </select>
           </div>
 
@@ -678,7 +944,49 @@
       <div class="ad-banner-box" id="adStrip_2"></div>
     </section>
 
+    <!-- Comprehensive Bar Above Calendar -->
+    <section class="calendar-top-bar" id="calendarTopBar">
+      <div class="cal-bar-dates">
+        <span class="cal-bar-greg" id="calBarGregDate">دسمبر 6 اتوار</span>
+        <span class="cal-bar-hijri" id="calBarHijriDate">25 جمادی الاخری 1448</span>
+      </div>
+
+      <div class="cal-bar-loc-wrap">
+        <div class="cal-bar-address" id="calBarAddress">شیر شاہ کالونی، بلاک سی، اسٹریٹ نمبر 69، کراچی</div>
+        <button type="button" class="cal-bar-gps-btn" id="calBarGpsBtn" onclick="detectHomeBarGps()">مقام</button>
+      </div>
+
+      <div class="cal-bar-times">
+        <div class="cal-bar-time-card">
+          <span class="cal-bar-time-name">طلوع آفتاب</span>
+          <span class="cal-bar-time-val" id="calBarSunrise">07:03 AM</span>
+        </div>
+        <div class="cal-bar-time-card">
+          <span class="cal-bar-time-name">فجر</span>
+          <span class="cal-bar-time-val" id="calBarFajr">05:42 AM</span>
+        </div>
+        <div class="cal-bar-time-card">
+          <span class="cal-bar-time-name">غروب آفتاب</span>
+          <span class="cal-bar-time-val" id="calBarSunset">05:43 PM</span>
+        </div>
+      </div>
+    </section>
+
     <section class="month-calendar" id="monthlyCalendarSection"></section>
+
+    <!-- Highlighted Upcoming Special Day Strip Below Calendar -->
+    <section class="upcoming-day-banner" id="upcomingDayBanner"></section>
+
+    <!-- English Date to Urdu / Hijri Date Converter Calculator -->
+    <section class="date-converter-card" id="dateConverterSection">
+      <h3 class="date-converter-heading">انگریزی تاریخ سے اردو / ہجری تاریخ کیلکولیٹر</h3>
+      <div class="converter-controls">
+        <input type="date" id="engDateInput" class="converter-date-input" onchange="convertEnglishDateToUrdu()">
+        <button type="button" class="btn-gold" onclick="convertEnglishDateToUrdu()">تبدیل کریں</button>
+        <button type="button" class="btn-outline" onclick="setConverterToday()">آج کی تاریخ</button>
+      </div>
+      <div class="converter-result-box" id="converterResultBox"></div>
+    </section>
   </div>
 
   <script>
@@ -707,6 +1015,14 @@
     let adActiveIndices = [0, 0, 0];
     let adTimers = [null, null, null];
     let stagedAdFiles = [];
+
+    // Monthly Calendar Navigation State
+    const initCalDate = new Date();
+    let calViewYear = initCalDate.getFullYear();
+    let calViewMonth = initCalDate.getMonth();
+
+    // Upcoming Special Days State
+    let upcomingEventOffset = 0;
 
     const welcomeSection = document.getElementById('welcomeSection');
     const calendarSection = document.getElementById('monthlyCalendarSection');
@@ -855,26 +1171,26 @@
       } catch (err) {}
     }
 
-    function toUrduDigits(num) {
-      const urduMap = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
-      return String(num).replace(/\d/g, d => urduMap[d]);
+    function toEnglishDigits(num) {
+      const urduToEng = { '۰': '0', '۱': '1', '۲': '2', '۳': '3', '۴': '4', '۵': '5', '۶': '6', '۷': '7', '۸': '8', '۹': '9' };
+      return String(num).replace(/[۰-۹]/g, d => urduToEng[d]);
     }
 
-    function formatDurationUrdu(totalSec) {
+    function formatDurationEnglish(totalSec) {
       const hrs = Math.floor(totalSec / 3600);
       const mins = Math.floor((totalSec % 3600) / 60);
       const secs = totalSec % 60;
       const parts = [];
-      if (hrs > 0) parts.push(`${toUrduDigits(hrs)} گھنٹہ`);
-      if (mins > 0) parts.push(`${toUrduDigits(mins)} منٹ`);
-      if (secs > 0 || parts.length === 0) parts.push(`${toUrduDigits(secs)} سیکنڈ`);
+      if (hrs > 0) parts.push(`${hrs} گھنٹہ`);
+      if (mins > 0) parts.push(`${mins} منٹ`);
+      if (secs > 0 || parts.length === 0) parts.push(`${secs} سیکنڈ`);
       return parts.join(' ');
     }
 
-    function formatDateTimeUrdu(ts) {
+    function formatDateTimeEnglish(ts) {
       const d = new Date(ts);
-      const dateStr = d.toLocaleDateString('ur-PK', { day: 'numeric', month: 'short' });
-      const timeStr = d.toLocaleTimeString('ur-PK', { hour: '2-digit', minute: '2-digit' });
+      const dateStr = toEnglishDigits(d.toLocaleDateString('ur-PK', { day: 'numeric', month: 'short' }));
+      const timeStr = toEnglishDigits(d.toLocaleTimeString('ur-PK', { hour: '2-digit', minute: '2-digit' }));
       return `${dateStr}، ${timeStr}`;
     }
 
@@ -915,7 +1231,7 @@
           stagedFiles.push({ file, type: isVid ? 'video' : 'image', name: file.name, url: URL.createObjectURL(file) });
         });
         document.getElementById('selectedFilesNotice').textContent =
-          'منتخب شدہ فائلیں: ' + toUrduDigits(stagedFiles.length) + ' — اب نیچے "تمام منتخب کردہ شامل کریں" دبائیں';
+          'منتخب شدہ فائلیں: ' + stagedFiles.length + ' — اب نیچے "تمام منتخب کردہ شامل کریں" دبائیں';
       }
     }
 
@@ -948,7 +1264,7 @@
       urlFields.forEach((field) => {
         const link = field.value.trim();
         if (link) {
-          itemsToAdd.push({ type: detectTypeFromUrl(link), blob: null, url: link, name: 'لنک ' + toUrduDigits(slides.length + itemsToAdd.length + 1), duration, isObjectUrl: false });
+          itemsToAdd.push({ type: detectTypeFromUrl(link), blob: null, url: link, name: 'لنک ' + (slides.length + itemsToAdd.length + 1), duration, isObjectUrl: false });
         }
       });
 
@@ -1006,11 +1322,11 @@
         list.innerHTML = '<div class="slide-item">کوئی استقبالیہ سلائیڈ شامل نہیں ہے۔</div>';
         return;
       }
-      list.innerHTML = `<div style="color:var(--gold); font-size:0.85rem; margin-bottom:4px; font-weight:700;">کل محفوظ شدہ سلائیڈز: ${toUrduDigits(slides.length)}</div>` +
+      list.innerHTML = `<div style="color:var(--gold); font-size:0.85rem; margin-bottom:4px; font-weight:700;">کل محفوظ شدہ سلائیڈز: ${slides.length}</div>` +
         slides.map((s, i) => `
           <div class="slide-item">
             <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
-              ${toUrduDigits(i + 1)}. ${s.type === 'video' ? 'ویڈیو' : 'تصویر'} (${s.name || 'میڈیا'}) — ${toUrduDigits(s.duration)} سیکنڈ
+              ${i + 1}. ${s.type === 'video' ? 'ویڈیو' : 'تصویر'} (${s.name || 'میڈیا'}) — ${s.duration} سیکنڈ
             </span>
             <button type="button" class="del-btn" onclick="deleteSlide(${i})">حذف</button>
           </div>
@@ -1044,7 +1360,7 @@
       welcomeSection.innerHTML = `
         <div class="slider-box" id="sliderBox">
           <span class="pause-badge">روکا گیا</span>
-          <span class="slide-counter">${toUrduDigits(activeIndex + 1)} / ${toUrduDigits(slides.length)}</span>
+          <span class="slide-counter">${activeIndex + 1} / ${slides.length}</span>
           ${slides.length > 1 ? `<button type="button" class="nav-arrow next" onclick="stepSlide(1, event)">›</button><button type="button" class="nav-arrow prev" onclick="stepSlide(-1, event)">‹</button>` : ''}
           ${slidesHtml}
         </div>
@@ -1154,7 +1470,7 @@
       if (input.files && input.files.length > 0) {
         stagedAdFiles = Array.from(input.files);
         document.getElementById('selectedAdFileNotice').textContent =
-          'منتخب شدہ اشتہارات: ' + toUrduDigits(stagedAdFiles.length);
+          'منتخب شدہ اشتہارات: ' + stagedAdFiles.length;
       }
     }
 
@@ -1166,7 +1482,7 @@
       const totalDurationSeconds = (hrs * 3600) + (mins * 60) + secs;
 
       if (totalDurationSeconds < 1) {
-        alert('براہِ کرم اشتہار چلنے کا دورانیہ کم از کم ۱ سیکنڈ مقرر کریں۔');
+        alert('براہِ کرم اشتہار چلنے کا دورانیہ کم از کم 1 سیکنڈ مقرر کریں۔');
         return;
       }
 
@@ -1350,7 +1666,7 @@
       const currentAd = activeAds[currentIdx];
 
       const counterHtml = activeAds.length > 1
-        ? `<span class="ad-counter">${toUrduDigits(currentIdx + 1)} / ${toUrduDigits(activeAds.length)}</span>`
+        ? `<span class="ad-counter">${currentIdx + 1} / ${activeAds.length}</span>`
         : '';
 
       if (currentAd.type === 'video') {
@@ -1399,11 +1715,11 @@
       const now = Date.now();
 
       if (!items.length) {
-        listEl.innerHTML = `<div class="slide-item">پٹی نمبر ${toUrduDigits(slotIndex + 1)} میں فی الحال کوئی اشتہار موجود نہیں ہے۔</div>`;
+        listEl.innerHTML = `<div class="slide-item">پٹی نمبر ${slotIndex + 1} میں فی الحال کوئی اشتہار موجود نہیں ہے۔</div>`;
         return;
       }
 
-      listEl.innerHTML = `<div style="color:var(--gold); font-size:0.85rem; font-weight:700; margin-bottom:4px;">پٹی نمبر ${toUrduDigits(slotIndex + 1)} کے اشتہارات (${toUrduDigits(items.length)}):</div>` +
+      listEl.innerHTML = `<div style="color:var(--gold); font-size:0.85rem; font-weight:700; margin-bottom:4px;">پٹی نمبر ${slotIndex + 1} کے اشتہارات (${items.length}):</div>` +
         items.map((ad, idx) => {
           let stateText = 'شیڈولڈ';
           let stateColor = '#e4bd6c';
@@ -1417,19 +1733,19 @@
           return `
             <div class="slide-item" style="flex-direction:column; align-items:stretch;">
               <div style="display:flex; justify-content:space-between; align-items:center;">
-                <strong>${toUrduDigits(idx + 1)}. ${ad.type === 'video' ? 'ویڈیو' : 'تصویر'} (${ad.name}) — ${formatDurationUrdu(ad.duration)}</strong>
+                <strong>${idx + 1}. ${ad.type === 'video' ? 'ویڈیو' : 'تصویر'} (${ad.name}) — ${formatDurationEnglish(ad.duration)}</strong>
                 <button type="button" class="del-btn" onclick="deleteSingleAdItem(${slotIndex}, ${idx})">حذف</button>
               </div>
               <div style="font-size:0.78rem; color:#ccc; margin-top:4px;">
                 <span style="color:${stateColor}; font-weight:700;">[${stateText}]</span> | 
-                آغاز: ${formatDateTimeUrdu(ad.startTime)} — اختتام: ${formatDateTimeUrdu(ad.endTime)}
+                آغاز: ${formatDateTimeEnglish(ad.startTime)} — اختتام: ${formatDateTimeEnglish(ad.endTime)}
               </div>
             </div>
           `;
         }).join('');
     }
 
-    /* --- Monthly Calendar --- */
+    /* --- Comprehensive Top Bar Above Calendar --- */
     function getIslamicMonthUrdu(monthNum) {
       const islamicMonths = {
         1: 'محرم الحرام', 2: 'صفر المظفر', 3: 'ربیع الاول', 4: 'ربیع الثانی',
@@ -1439,10 +1755,170 @@
       return islamicMonths[monthNum] || '';
     }
 
-    function renderMonthlyCalendar() {
+    function renderCalendarTopBar() {
       const now = new Date();
-      const year = now.getFullYear();
-      const month = now.getMonth();
+      const weekdays = ['اتوار', 'پیر', 'منگل', 'بدھ', 'جمعرات', 'جمعہ', 'ہفتہ'];
+      const months = ['جنوری', 'فروری', 'مارچ', 'اپریل', 'مئی', 'جون', 'جولائی', 'اگست', 'ستمبر', 'اکتوبر', 'نومبر', 'دسمبر'];
+
+      const gregEl = document.getElementById('calBarGregDate');
+      const hijriEl = document.getElementById('calBarHijriDate');
+
+      if (gregEl) {
+        gregEl.textContent = `${months[now.getMonth()]} ${now.getDate()} ${weekdays[now.getDay()]}`;
+      }
+
+      if (hijriEl) {
+        try {
+          const parts = new Intl.DateTimeFormat('en-US-u-ca-islamic-umalqura', {
+            day: 'numeric',
+            month: 'numeric',
+            year: 'numeric'
+          }).formatToParts(now);
+          const hDay = parts.find(p => p.type === 'day')?.value || '25';
+          const hMonthNum = parseInt(parts.find(p => p.type === 'month')?.value || '6', 10);
+          const hYear = parts.find(p => p.type === 'year')?.value || '1448';
+          const hMonthName = getIslamicMonthUrdu(hMonthNum) || 'جمادی الاخری';
+          hijriEl.textContent = `${hDay} ${hMonthName} ${hYear}`;
+        } catch (_) {
+          hijriEl.textContent = '25 جمادی الاخری 1448';
+        }
+      }
+    }
+
+    function transliterateToUrdu(text) {
+      if (!text) return '';
+      let s = String(text)
+        .replace(/shershah/gi, 'شیر شاہ کالونی')
+        .replace(/shersha/gi, 'شیر شاہ کالونی')
+        .replace(/karachi/gi, 'کراچی')
+        .replace(/sindh/gi, 'سندھ')
+        .replace(/pakistan/gi, 'پاکستان')
+        .replace(/division/gi, 'ڈویژن')
+        .replace(/district/gi, 'ضلع')
+        .replace(/keamari/gi, 'کیماڑی')
+        .replace(/mauripur/gi, 'ماڑی پور')
+        .replace(/town/gi, 'ٹاؤن')
+        .replace(/village/gi, 'ولیج')
+        .replace(/colony/gi, 'کالونی')
+        .replace(/block/gi, 'بلاک')
+        .replace(/street/gi, 'اسٹریٹ')
+        .replace(/sector/gi, 'سیکٹر')
+        .replace(/phase/gi, 'فیز')
+        .replace(/lahore/gi, 'لاہور')
+        .replace(/islamabad/gi, 'اسلام آباد')
+        .replace(/rawalpindi/gi, 'راولپنڈی')
+        .replace(/multan/gi, 'ملتان')
+        .replace(/faisalabad/gi, 'فیصل آباد')
+        .replace(/peshawar/gi, 'پشاور')
+        .replace(/quetta/gi, 'کوئٹہ')
+        .replace(/hyderabad/gi, 'حیدرآباد');
+
+      s = s.replace(/[A-Za-z]+/g, (word) => {
+        const map = {
+          'sh': 'ش', 'ch': 'چ', 'kh': 'خ', 'gh': 'غ', 'ph': 'ف', 'th': 'تھ', 'dh': 'دھ',
+          'a': 'ا', 'b': 'ب', 'c': 'ک', 'd': 'د', 'e': 'ے', 'f': 'ف', 'g': 'گ', 'h': 'ہ',
+          'i': 'ی', 'j': 'ج', 'k': 'ک', 'l': 'ل', 'm': 'م', 'n': 'ن', 'o': 'و', 'p': 'پ',
+          'q': 'ق', 'r': 'ر', 's': 'س', 't': 'ت', 'u': 'ا', 'v': 'و', 'w': 'و', 'x': 'کس',
+          'y': 'ی', 'z': 'ز'
+        };
+        let lower = word.toLowerCase();
+        let out = '';
+        for (let i = 0; i < lower.length; i++) {
+          const two = lower.slice(i, i + 2);
+          if (map[two]) {
+            out += map[two];
+            i++;
+          } else if (map[lower[i]]) {
+            out += map[lower[i]];
+          }
+        }
+        return out;
+      });
+
+      return toEnglishDigits(s.replace(/\s+/g, ' ').replace(/\s*,\s*/g, '، ').trim());
+    }
+
+    function formatUrduAddressFromData(data) {
+      if (!data) return 'موجودہ مقام';
+      const addr = data.address;
+      if (addr && typeof addr === 'object') {
+        const parts = [
+          addr.road || addr.street,
+          addr.neighbourhood || addr.suburb || addr.quarter,
+          addr.village || addr.town,
+          addr.city_district || addr.county,
+          addr.city || addr.state_district,
+          addr.state,
+          addr.country
+        ].filter(Boolean);
+
+        const seen = new Set();
+        const urduParts = [];
+        parts.forEach((p) => {
+          const u = transliterateToUrdu(p);
+          if (u && !seen.has(u)) {
+            seen.add(u);
+            urduParts.push(u);
+          }
+        });
+        if (urduParts.length) return urduParts.join('، ');
+      }
+      if (data.display_name) {
+        return transliterateToUrdu(data.display_name);
+      }
+      return 'موجودہ مقام';
+    }
+
+    function detectHomeBarGps() {
+      const addrEl = document.getElementById('calBarAddress');
+      if (!navigator.geolocation) {
+        alert('اس براؤزر میں مقام کی سہولت دستیاب نہیں ہے۔');
+        return;
+      }
+      if (addrEl) addrEl.textContent = 'مقام معلوم کیا جا رہا ہے...';
+
+      navigator.geolocation.getCurrentPosition(
+        async (pos) => {
+          const lat = pos.coords.latitude.toFixed(5);
+          const lon = pos.coords.longitude.toFixed(5);
+          try {
+            const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}&accept-language=ur`);
+            const data = await res.json();
+            if (addrEl) {
+              addrEl.textContent = formatUrduAddressFromData(data);
+            }
+          } catch (_) {
+            if (addrEl) {
+              addrEl.textContent = `مقام: ${lat}، ${lon}`;
+            }
+          }
+        },
+        () => {
+          if (addrEl) {
+            addrEl.textContent = 'شیر شاہ کالونی، بلاک سی، اسٹریٹ نمبر 69، کراچی';
+          }
+          alert('مقام کی اجازت نہیں ملی یا سگنل کمزور ہے۔');
+        },
+        { enableHighAccuracy: true, timeout: 10000 }
+      );
+    }
+
+    /* --- Monthly Calendar with Month Navigation --- */
+    function changeCalendarMonth(delta) {
+      calViewMonth += delta;
+      if (calViewMonth > 11) {
+        calViewMonth = 0;
+        calViewYear += 1;
+      } else if (calViewMonth < 0) {
+        calViewMonth = 11;
+        calViewYear -= 1;
+      }
+      renderMonthlyCalendar();
+    }
+
+    function renderMonthlyCalendar() {
+      const year = calViewYear;
+      const month = calViewMonth;
       const firstDay = new Date(year, month, 1).getDay();
       const daysInMonth = new Date(year, month + 1, 0).getDate();
 
@@ -1466,14 +1942,13 @@
         const hjDayNum = parseInt(parts.find(p => p.type === 'day').value, 10);
         const hjMonthNum = parseInt(parts.find(p => p.type === 'month').value, 10);
 
-        const hjDayUrdu = toUrduDigits(hjDayNum);
         const monthStartLabel = hjDayNum === 1 ? `<span class="cal-hj-month">یکم ${getIslamicMonthUrdu(hjMonthNum)}</span>` : '';
 
         cellsHtml += `
           <div class="cal-cell">
             <span class="cal-en">${day}</span>
             <div class="cal-hj-wrap">
-              <span class="cal-hj">${hjDayUrdu}</span>
+              <span class="cal-hj">${hjDayNum}</span>
               ${monthStartLabel}
             </div>
           </div>
@@ -1482,22 +1957,285 @@
 
       calendarSection.innerHTML = `
         <div class="cal-header">
-          <span>${monthNames[month]} ${year}</span>
-          <span>ماہانہ کیلنڈر</span>
+          <button type="button" class="cal-nav-btn" onclick="changeCalendarMonth(-1)">‹ پچھلا</button>
+          <span class="cal-title-center">${monthNames[month]} <span class="num-en">${year}</span> — ماہانہ کیلنڈر</span>
+          <button type="button" class="cal-nav-btn" onclick="changeCalendarMonth(1)">اگلا ›</button>
         </div>
         <div class="cal-grid">${cellsHtml}</div>
       `;
     }
 
+    /* --- Upcoming Special Days Strip Below Calendar --- */
+    function getUpcomingSpecialDays() {
+      const today = new Date();
+      const startOfToday = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+      const hijriFormatter = new Intl.DateTimeFormat('en-US-u-ca-islamic-umalqura', {
+        day: 'numeric', month: 'numeric', year: 'numeric'
+      });
+
+      const candidates = [];
+
+      for (let offset = 0; offset <= 370; offset++) {
+        const d = new Date(startOfToday.getFullYear(), startOfToday.getMonth(), startOfToday.getDate() + offset);
+        const gMonth = d.getMonth() + 1;
+        const gDay = d.getDate();
+        const gYear = d.getFullYear();
+
+        const parts = hijriFormatter.formatToParts(d);
+        const hDay = parseInt(parts.find(p => p.type === 'day')?.value || '0', 10);
+        const hMonth = parseInt(parts.find(p => p.type === 'month')?.value || '0', 10);
+        const hYear = parseInt(parts.find(p => p.type === 'year')?.value || '0', 10);
+
+        if (hMonth === 7 && hDay === 1) {
+          candidates.push({
+            title: 'رجب المرجب کا آغاز',
+            detail: `1 رجب المرجب ${hYear} ہجری`,
+            dateObj: d
+          });
+        }
+        if (hMonth === 7 && hDay === 27) {
+          candidates.push({
+            title: 'شبِ معراج',
+            detail: `27 رجب المرجب ${hYear} ہجری`,
+            dateObj: d
+          });
+        }
+        if (hMonth === 8 && hDay === 1) {
+          candidates.push({
+            title: 'شعبان المعظم کا آغاز',
+            detail: `1 شعبان المعظم ${hYear} ہجری`,
+            dateObj: d
+          });
+        }
+        if (hMonth === 8 && hDay === 15) {
+          candidates.push({
+            title: 'شبِ براءت',
+            detail: `15 شعبان المعظم ${hYear} ہجری`,
+            dateObj: d
+          });
+        }
+        if (hMonth === 9 && hDay === 1) {
+          candidates.push({
+            title: 'رمضان المبارک کا آغاز',
+            detail: `1 رمضان المبارک ${hYear} ہجری`,
+            dateObj: d
+          });
+        }
+        if (hMonth === 9 && hDay === 27) {
+          candidates.push({
+            title: 'لیلۃ القدر (27 رمضان المبارک)',
+            detail: `27 رمضان المبارک ${hYear} ہجری`,
+            dateObj: d
+          });
+        }
+        if (hMonth === 10 && hDay === 1) {
+          candidates.push({
+            title: 'عید الفطر',
+            detail: `1 شوال المکرم ${hYear} ہجری`,
+            dateObj: d
+          });
+        }
+        if (hMonth === 12 && hDay === 9) {
+          candidates.push({
+            title: 'یومِ عرفہ',
+            detail: `9 ذوالحجہ ${hYear} ہجری`,
+            dateObj: d
+          });
+        }
+        if (hMonth === 12 && hDay === 10) {
+          candidates.push({
+            title: 'عید الاضحیٰ',
+            detail: `10 ذوالحجہ ${hYear} ہجری`,
+            dateObj: d
+          });
+        }
+        if (hMonth === 1 && hDay === 1) {
+          candidates.push({
+            title: 'اسلامی نیا سال (محرم الحرام)',
+            detail: `1 محرم الحرام ${hYear} ہجری`,
+            dateObj: d
+          });
+        }
+        if (hMonth === 1 && hDay === 10) {
+          candidates.push({
+            title: 'یومِ عاشورہ',
+            detail: `10 محرم الحرام ${hYear} ہجری`,
+            dateObj: d
+          });
+        }
+        if (hMonth === 3 && hDay === 12) {
+          candidates.push({
+            title: '12 ربیع الاول',
+            detail: `12 ربیع الاول ${hYear} ہجری`,
+            dateObj: d
+          });
+        }
+
+        if (gMonth === 12 && gDay === 25) {
+          candidates.push({
+            title: 'یومِ قائدِاعظمؒ / کرسمس',
+            detail: `25 دسمبر ${gYear}ء`,
+            dateObj: d
+          });
+        }
+        if (gMonth === 1 && gDay === 1) {
+          candidates.push({
+            title: 'نیا عیسوی سال',
+            detail: `1 جنوری ${gYear}ء`,
+            dateObj: d
+          });
+        }
+        if (gMonth === 2 && gDay === 5) {
+          candidates.push({
+            title: 'یومِ یکجہتی کشمیر',
+            detail: `5 فروری ${gYear}ء`,
+            dateObj: d
+          });
+        }
+        if (gMonth === 3 && gDay === 23) {
+          candidates.push({
+            title: 'یومِ پاکستان',
+            detail: `23 مارچ ${gYear}ء`,
+            dateObj: d
+          });
+        }
+        if (gMonth === 5 && gDay === 1) {
+          candidates.push({
+            title: 'مزدوروں کا عالمی دن',
+            detail: `1 مئی ${gYear}ء`,
+            dateObj: d
+          });
+        }
+        if (gMonth === 8 && gDay === 14) {
+          candidates.push({
+            title: 'یومِ آزادی پاکستان',
+            detail: `14 اگست ${gYear}ء`,
+            dateObj: d
+          });
+        }
+        if (gMonth === 9 && gDay === 6) {
+          candidates.push({
+            title: 'یومِ دفاع پاکستان',
+            detail: `6 ستمبر ${gYear}ء`,
+            dateObj: d
+          });
+        }
+      }
+
+      if (!candidates.length) {
+        return [{
+          title: 'جمعۃ المبارک کی تیاری',
+          detail: 'آنے والے اہم ایام کی فہرست',
+          dateObj: startOfToday
+        }];
+      }
+      return candidates;
+    }
+
+    function stepUpcomingEvent(delta) {
+      const list = getUpcomingSpecialDays();
+      upcomingEventOffset = (upcomingEventOffset + delta + list.length) % list.length;
+      renderUpcomingSpecialDay();
+    }
+
+    function renderUpcomingSpecialDay() {
+      const container = document.getElementById('upcomingDayBanner');
+      if (!container) return;
+
+      const list = getUpcomingSpecialDays();
+      const idx = Math.max(0, Math.min(upcomingEventOffset, list.length - 1));
+      const ev = list[idx];
+
+      const engMonthsUrdu = ['جنوری', 'فروری', 'مارچ', 'اپریل', 'مئی', 'جون', 'جولائی', 'اگست', 'ستمبر', 'اکتوبر', 'نومبر', 'دسمبر'];
+      const engDateText = `${ev.dateObj.getDate()} ${engMonthsUrdu[ev.dateObj.getMonth()]} ${ev.dateObj.getFullYear()}ء`;
+
+      container.innerHTML = `
+        <div class="upcoming-day-header">
+          <span class="upcoming-badge">آنے والا اہم دن</span>
+        </div>
+        <div class="upcoming-center-box">
+          <div class="upcoming-title">${ev.title}</div>
+          <div class="upcoming-meta">${ev.detail} | ${engDateText}</div>
+        </div>
+        <div class="upcoming-nav-row">
+          <button type="button" class="upcoming-step-btn" onclick="stepUpcomingEvent(-1)">پچھلا اہم دن</button>
+          <button type="button" class="upcoming-step-btn" onclick="stepUpcomingEvent(1)">اگلا اہم دن</button>
+        </div>
+      `;
+    }
+
+    /* --- English Date to Urdu / Hijri Date Converter --- */
+    function formatEnglishInputValue(d) {
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const dd = String(d.getDate()).padStart(2, '0');
+      return `${yyyy}-${mm}-${dd}`;
+    }
+
+    function setConverterToday() {
+      const input = document.getElementById('engDateInput');
+      if (input) {
+        input.value = formatEnglishInputValue(new Date());
+      }
+      convertEnglishDateToUrdu();
+    }
+
+    function convertEnglishDateToUrdu() {
+      const input = document.getElementById('engDateInput');
+      const box = document.getElementById('converterResultBox');
+      if (!input || !box) return;
+
+      let targetDate = new Date();
+      if (input.value) {
+        const parts = input.value.split('-');
+        if (parts.length === 3) {
+          targetDate = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
+        }
+      }
+
+      if (isNaN(targetDate.getTime())) {
+        box.innerHTML = '<div class="converter-result-line">براہِ کرم درست انگریزی تاریخ منتخب کریں۔</div>';
+        return;
+      }
+
+      const weekdays = ['اتوار', 'پیر', 'منگل', 'بدھ', 'جمعرات', 'جمعہ', 'ہفتہ'];
+      const engMonthsUrdu = ['جنوری', 'فروری', 'مارچ', 'اپریل', 'مئی', 'جون', 'جولائی', 'اگست', 'ستمبر', 'اکتوبر', 'نومبر', 'دسمبر'];
+
+      const urduGregorian = `${weekdays[targetDate.getDay()]}، ${targetDate.getDate()} ${engMonthsUrdu[targetDate.getMonth()]} ${targetDate.getFullYear()}ء`;
+
+      let urduHijri = '';
+      try {
+        const hParts = new Intl.DateTimeFormat('en-US-u-ca-islamic-umalqura', {
+          day: 'numeric', month: 'numeric', year: 'numeric'
+        }).formatToParts(targetDate);
+        const hDay = parseInt(hParts.find(p => p.type === 'day')?.value || '1', 10);
+        const hMonth = parseInt(hParts.find(p => p.type === 'month')?.value || '1', 10);
+        const hYear = parseInt(hParts.find(p => p.type === 'year')?.value || '1448', 10);
+        urduHijri = `${hDay} ${getIslamicMonthUrdu(hMonth)} ${hYear} ہجری`;
+      } catch (_) {
+        urduHijri = 'ہجری تاریخ دستیاب نہیں';
+      }
+
+      box.innerHTML = `
+        <div class="converter-result-line">انگریزی تاریخ (اردو میں): <strong>${urduGregorian}</strong></div>
+        <div class="converter-result-line converter-result-hijri">ہجری تاریخ: ${urduHijri}</div>
+      `;
+    }
+
     // Initialize App
     loadAllData();
+    renderCalendarTopBar();
     renderMonthlyCalendar();
+    renderUpcomingSpecialDay();
+    setConverterToday();
 
     // Check every 15 seconds for newly started or expired ads
     setInterval(() => {
       purgeExpiredAds();
       renderAllAdStrips();
       renderAdminAdsList();
+      renderCalendarTopBar();
+      renderUpcomingSpecialDay();
     }, 15000);
   </script>
 </body>
