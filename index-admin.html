@@ -31,8 +31,40 @@ const FILES={home:'home.html',clock:'clock.html',quran:'quran.html',hisn:'inbex.
 const PK=['admin_password','hisnul_muslim_admin_pass_v1','rijal_al_fajr_admin_pass_v2','admin_password_key_v7','rajal_al_fajr_admin_pass'];
 const SHIM='<script>(function(){var M='+JSON.stringify(PK)+',P=Storage.prototype,g=P.getItem,s=P.setItem;function m(k){return M.indexOf(k)>-1?"RF_ADMIN_PASS":k}P.getItem=function(k){return g.call(this,m(k))};P.setItem=function(k,v){return s.call(this,m(k),v)}})()<\/script>';
 
+/* ===== alert کی جگہ نیچے ہلکا سا پیغام (خود غائب ہو جاتا ہے) ===== */
+const TOAST=`<script>window.alert=function(m){try{var d=document.getElementById('rfToast');if(!d){d=document.createElement('div');d.id='rfToast';d.style.cssText='position:fixed;left:50%;bottom:28px;transform:translateX(-50%);max-width:86%;background:rgba(19,51,41,.96);color:#f6de9b;border:1px solid #e4bd6c;border-radius:999px;padding:8px 18px;font-size:15px;font-family:inherit;z-index:2147483647;pointer-events:none;opacity:0;transition:opacity .25s;text-align:center;direction:rtl';(document.body||document.documentElement).appendChild(d)}d.textContent=String(m);d.style.opacity=1;clearTimeout(d._t);d._t=setTimeout(function(){d.style.opacity=0},2000)}catch(e){}};<\/script>`;
+
+/* ===== اپنے انداز کے ڈبے: حذف کا سوال (ہاں/نہیں) اور پاسورڈ ===== */
+const DIALOG=`<script>(function(){
+function mk(msg,inp,btns){var o=document.createElement('div');o.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:2147483647;display:flex;align-items:center;justify-content:center;padding:20px;direction:rtl';
+var c=document.createElement('div');c.style.cssText='width:100%;max-width:340px;background:#0d3628;border:2px solid #e4bd6c;border-radius:18px;padding:20px 18px;text-align:center;color:#f6e7b4;font-family:inherit;font-size:18px;line-height:1.9;box-shadow:0 12px 36px rgba(0,0,0,.6)';
+var p=document.createElement('div');p.textContent=msg;c.appendChild(p);if(inp)c.appendChild(inp);
+var r=document.createElement('div');r.style.cssText='display:flex;gap:10px;margin-top:16px';
+btns.forEach(function(b){var e=document.createElement('button');e.type='button';e.textContent=b.t;e.style.cssText='flex:1;border-radius:10px;padding:9px 6px;font-size:16px;font-family:inherit;cursor:pointer;border:1px solid '+b.bd+';background:'+b.bg+';color:'+b.c;e.onclick=b.f;r.appendChild(e)});
+c.appendChild(r);o.appendChild(c);(document.body||document.documentElement).appendChild(o);return o}
+window.RFconfirm=function(m){return new Promise(function(res){var o;function done(v){o.remove();res(v)}
+o=mk(m,null,[{t:'ہاں',bg:'#c0392b',bd:'#c0392b',c:'#fff',f:function(){done(true)}},{t:'نہیں',bg:'transparent',bd:'#e4bd6c',c:'#f6de9b',f:function(){done(false)}}])})};
+window.RFprompt=function(m){return new Promise(function(res){var o,i=document.createElement('input');i.type='password';
+i.style.cssText='width:100%;box-sizing:border-box;margin-top:12px;padding:10px;border-radius:10px;border:1px solid #e4bd6c;background:#051812;color:#fff;font-size:18px;text-align:center;direction:ltr';
+function done(v){o.remove();res(v)}i.onkeydown=function(e){if(e.key==='Enter')done(i.value)};
+o=mk(m,i,[{t:'داخل ہوں',bg:'#e4bd6c',bd:'#e4bd6c',c:'#0b1c16',f:function(){done(i.value)}},{t:'منسوخ',bg:'transparent',bd:'#e4bd6c',c:'#f6de9b',f:function(){done(null)}}]);
+setTimeout(function(){i.focus()},50)})};
+})();<\/script>`;
+
 /* ===== ہر صفحے میں چھوٹی سی تبدیلی (باقی کوڈ جوں کا توں) ===== */
 const PATCH={
+ hisn:[
+  ['function toggleAdminPanel() {','async function toggleAdminPanel() {'],
+  ['const pwd = prompt(','const pwd = await RFprompt('],
+  ['alert("غلط پاس ورڈ!");','if(pwd!==null)alert("غلط پاس ورڈ!");'],
+  ['function deleteItem() {','async function deleteItem() {'],
+  ['function resetStorageData() {','async function resetStorageData() {'],
+  ['if (confirm(','if (await RFconfirm(']
+ ],
+ social:[
+  ['function deleteLink(index) {','async function deleteLink(index) {'],
+  ['if (confirm(','if (await RFconfirm(']
+ ],
  home:[
   [/href="#(clock|quran|hisn|prayers|zakat|social)"/g,'href="#" onclick="parent.RF.open(\'$1\');return false"'],
   ['function detectHomeBarGps() {','function detectHomeBarGps(){parent.RF.locate().then(RF_home).catch(function(){alert("مقام کی اجازت نہیں ملی")});return;}\nfunction detectHomeBarGps_old() {'],
@@ -68,7 +100,7 @@ renderAll();`,'L']
 
 async function build(n,css){
  let t=await (await fetch(FILES[n])).text();
- t=t.replace('<head>',()=>'<head>'+SHIM);
+ t=t.replace('<head>',()=>'<head>'+SHIM+TOAST+DIALOG);
  (PATCH[n]||[]).forEach(p=>{
   const [a,b,mode]=p;
   if(a instanceof RegExp){t=t.replace(a,b);return}
