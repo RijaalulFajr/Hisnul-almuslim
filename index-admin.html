@@ -133,7 +133,7 @@ if(PUB){
 /* ---- پبلک ہوم پیج: سلائیڈز اور اشتہارات پبلش شدہ ڈیٹا سے ---- */
 W.applyPublishedHome=function(){
  var D=P.data||{};
- slides=(D.slides||[]).map(function(s,i){return{dbId:i+1,type:s.type,name:s.name||'',duration:s.duration||5,url:s.url,isObjectUrl:false};});
+ slides=(D.slides||[]).map(function(s,i){return{dbId:i+1,type:s.type,name:s.name||'',duration:s.duration||5,startAt:s.startAt||0,endAt:s.endAt||0,url:s.url,isObjectUrl:false};});
  if(activeIndex>=slides.length)activeIndex=0;
  var now=Date.now();adsBySlot=[[],[],[]];
  (D.ads||[]).forEach(function(a,i){if(now>=a.endTime)return;if(a.slotIndex>=0&&a.slotIndex<3)adsBySlot[a.slotIndex].push({dbId:i+1,slotIndex:a.slotIndex,type:a.type,name:a.name||'اشتہار',duration:a.duration||5,startTime:a.startTime,endTime:a.endTime,url:a.url,isObjectUrl:false});});
@@ -187,7 +187,7 @@ async function mediaUrl(it){return it.blob?await shrinkBlob(it.blob):(it.url||''
 W.publishSlides=async function(){
  try{
   var rows=await allFrom(STORE_NAME),out=[];
-  for(var i=0;i<rows.length;i++){var r=rows[i];out.push({type:r.type,name:r.name||'',duration:r.duration||5,url:await mediaUrl(r)});}
+  for(var i=0;i<rows.length;i++){var r=rows[i];out.push({type:r.type,name:r.name||'',duration:r.duration||5,startAt:r.startAt||0,endAt:r.endAt||0,url:await mediaUrl(r)});}
   return W.rjlPublish('slides',out,'سلائیڈز');
  }catch(e){alert('پبلش نہیں ہو سکا');}
 };
@@ -1096,6 +1096,15 @@ W.publishAds=async function(){
             <input type="number" id="durationInput" min="1" value="5">
           </div>
 
+          <div class="field-group">
+            <label>شروع کی تاریخ اور وقت (اختیاری)</label>
+            <input type="date" id="slideStartDate"> <input type="time" id="slideStartTime">
+          </div>
+          <div class="field-group">
+            <label>ختم ہونے کی تاریخ اور وقت (اختیاری)</label>
+            <input type="date" id="slideEndDate"> <input type="time" id="slideEndTime">
+          </div>
+
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button type="button" class="btn-gold" onclick="handleMediaAdd()">تمام منتخب کردہ شامل کریں</button>
             <button type="button" class="btn-outline" onclick="clearAllSlides()">تمام سلائیڈز ہٹائیں</button>
@@ -1340,7 +1349,7 @@ W.publishAds=async function(){
           const raw = reqSlides.result || [];
           slides.forEach(s => { if (s.isObjectUrl && s.url) URL.revokeObjectURL(s.url); });
           slides = raw.map(item => ({
-            dbId: item.id, type: item.type, name: item.name || '', duration: item.duration || 5,
+            dbId: item.id, type: item.type, name: item.name || '', duration: item.duration || 5, startAt: item.startAt || 0, endAt: item.endAt || 0,
             url: item.blob ? URL.createObjectURL(item.blob) : item.url, isObjectUrl: Boolean(item.blob)
           }));
           if (activeIndex >= slides.length) activeIndex = 0;
@@ -1531,6 +1540,15 @@ W.publishAds=async function(){
     }
 
     async function handleMediaAdd() {
+      const val = id => (document.getElementById(id) || {}).value || '';
+      const startAt = val('slideStartDate') ? new Date(val('slideStartDate') + 'T' + (val('slideStartTime') || '00:00')).getTime() : 0;
+      let endAt = 0;
+      if (val('slideEndDate')) {
+        const e = new Date(val('slideEndDate') + 'T' + (val('slideEndTime') || '00:00'));
+        if (!val('slideEndTime')) e.setDate(e.getDate() + 1);
+        endAt = e.getTime();
+      }
+      if (startAt && endAt && endAt <= startAt) { alert('ختم ہونے کا وقت شروع کے بعد ہونا چاہیے۔'); return; }
       const duration = Math.max(1, parseInt(document.getElementById('durationInput').value, 10) || 5);
       const itemsToAdd = [];
 
@@ -1552,8 +1570,8 @@ W.publishAds=async function(){
       }
 
       for (const item of itemsToAdd) {
-        const dbId = await saveRecordToDB({ type: item.type, blob: item.blob, url: item.isObjectUrl ? '' : item.url, name: item.name, duration: item.duration });
-        slides.push({ dbId, type: item.type, name: item.name, duration: item.duration, url: item.url, isObjectUrl: item.isObjectUrl });
+        const dbId = await saveRecordToDB({ type: item.type, blob: item.blob, url: item.isObjectUrl ? '' : item.url, name: item.name, duration: item.duration, startAt, endAt });
+        slides.push({ dbId, type: item.type, name: item.name, duration: item.duration, url: item.url, isObjectUrl: item.isObjectUrl, startAt, endAt });
       }
 
       stagedFiles = [];
@@ -1611,9 +1629,14 @@ W.publishAds=async function(){
         `).join('');
     }
 
+    function slideLive(s) { const n = Date.now(); return !!s && (!s.startAt || n >= s.startAt) && (!s.endAt || n < s.endAt); }
+    let slideLiveKey = null;
+    setInterval(() => { const k = slides.map(slideLive).join(); if (slideLiveKey !== null && k !== slideLiveKey) renderWelcomeBanner(); slideLiveKey = k; }, 20000);
+
     function renderWelcomeBanner() {
       clearTimeout(timerId);
-      if (!slides.length) {
+      if (slides.some(slideLive)) { while (!slideLive(slides[activeIndex])) activeIndex = (activeIndex + 1) % slides.length; }
+      if (!slides.some(slideLive)) {
         welcomeSection.innerHTML = `<div class="slider-box" id="sliderBox" style="color:var(--gold);font-size:0.95rem;text-align:center;padding:16px;">استقبالیہ پٹی — ایڈمن پینل سے گیلری یا لنک کے ذریعے تصاویر اور ویڈیوز شامل کریں</div>`;
         return;
       }
@@ -1708,7 +1731,8 @@ W.publishAds=async function(){
               renderWelcomeBanner();
             }
           };
-          vid.play().catch(() => { vid.muted = true; });
+          if ((location.hash || '').replace('#', '') || document.hidden) { vid.muted = true; return; }
+          vid.play().catch(() => { vid.muted = true; vid.play().catch(() => {}); });
         }
       } else if (slides.length > 1) {
         scheduleNext(current.duration * 1000);
@@ -1740,7 +1764,7 @@ W.publishAds=async function(){
     function stepSlide(delta, event) {
       if (event) event.stopPropagation();
       if (!slides.length) return;
-      activeIndex = (activeIndex + delta + slides.length) % slides.length;
+      activeIndex = (activeIndex + delta + slides.length) % slides.length; for (let k = 0; k < slides.length && !slideLive(slides[activeIndex]); k++) activeIndex = (activeIndex + delta + slides.length) % slides.length;
       renderWelcomeBanner();
     }
 
@@ -2516,6 +2540,7 @@ W.publishAds=async function(){
     });
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) document.querySelectorAll('#sliderBox video').forEach(v => { v.pause(); v.muted = true; });
+      else if (!(location.hash || '').replace('#', '') && slides[activeIndex] && slides[activeIndex].type === 'video') { const v = document.getElementById(`vid_${activeIndex}`); if (v) { v.muted = false; v.play().catch(() => { v.muted = true; v.play().catch(() => {}); }); } }
     });
 </script>
 
