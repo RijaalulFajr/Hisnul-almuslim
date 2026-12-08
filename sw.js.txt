@@ -1,0 +1,55 @@
+/* Rijal Al-Fajr service worker: conservative same-origin app-shell caching. */
+'use strict';
+const CACHE_PREFIX = 'rijal-al-fajr-shell-';
+const CACHE_NAME = CACHE_PREFIX + 'v1';
+self.addEventListener('install', event => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    const page = new URL('./', self.registration.scope).href;
+    try { await cache.add(new Request(page, {cache: 'reload'})); } catch (_) {}
+    await self.skipWaiting();
+  })());
+});
+self.addEventListener('activate', event => {
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter(k => k.startsWith(CACHE_PREFIX) && k !== CACHE_NAME).map(k => caches.delete(k)));
+    await self.clients.claim();
+  })());
+});
+self.addEventListener('fetch', event => {
+  const req = event.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return; // Never cache Firebase or third-party live data.
+  if (req.mode === 'navigate') {
+    event.respondWith((async () => {
+      try {
+        const fresh = await fetch(req);
+        const cache = await caches.open(CACHE_NAME);
+        cache.put(req, fresh.clone()).catch(() => {});
+        return fresh;
+      } catch (_) {
+        const cache = await caches.open(CACHE_NAME);
+        return (await cache.match(req)) || (await cache.match(new URL('./', self.registration.scope).href)) || Response.error();
+      }
+    })());
+    return;
+  }
+  // Cache only same-origin static assets; network-first keeps updates fresh.
+  if (/\.(?:css|js|mjs|woff2?|ttf|otf|png|jpe?g|webp|svg|ico|pdf)$/i.test(url.pathname)) {
+    event.respondWith((async () => {
+      try {
+        const fresh = await fetch(req);
+        if (fresh && fresh.ok) {
+          const cache = await caches.open(CACHE_NAME);
+          cache.put(req, fresh.clone()).catch(() => {});
+        }
+        return fresh;
+      } catch (_) {
+        const cached = await caches.match(req);
+        return cached || Response.error();
+      }
+    })());
+  }
+});
