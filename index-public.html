@@ -145,7 +145,7 @@ W.applyPublishedHome=function(){
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getFirestore, doc, getDoc, setDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getFirestore, doc, getDoc, setDoc, deleteDoc, increment, arrayUnion } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 // Your web app's Firebase configuration
 const firebaseConfig = {
@@ -160,8 +160,35 @@ const firebaseConfig = {
 
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
-window.RJLFB = { db: getFirestore(app), doc: doc, getDoc: getDoc, setDoc: setDoc, deleteDoc: deleteDoc };
+window.RJLFB = { db: getFirestore(app), doc: doc, getDoc: getDoc, setDoc: setDoc, deleteDoc: deleteDoc, increment: increment, arrayUnion: arrayUnion };
 import("https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js").then(function (m) { try { m.getAnalytics(app); } catch (e) {} }).catch(function () {});
+</script>
+
+<script id="rjl-track">
+(function(){try{
+var W=window;function d0(x){x=x||new Date();return x.getFullYear()+'-'+('0'+(x.getMonth()+1)).slice(-2)+'-'+('0'+x.getDate()).slice(-2);}
+if(localStorage.getItem('rjl_notrack'))return;
+var uid=localStorage.getItem('rjl_uid'),first=false;
+if(!uid){uid=Date.now().toString(36)+Math.random().toString(36).slice(2,8);localStorage.setItem('rjl_uid',uid);first=true;}
+var q=new URLSearchParams(location.search),src=q.get('source');if(src!=='home'&&src!=='widget'&&src!=='clock')src='direct';
+var ua=navigator.userAgent||'',dev=/Android/i.test(ua)?'android':(/iPhone|iPad|iPod/i.test(ua)?'ios':'other');
+var pg={},er=0,t0=Date.now(),sent=false;
+function rt(){var h=(location.hash||'').replace('#','');return /^(clock|quran|books|hisn|prayers|zakat|social)$/.test(h)?h:'home';}
+pg[rt()]=1;
+W.addEventListener('hashchange',function(){var r=rt();pg[r]=(pg[r]||0)+1;});
+W.addEventListener('error',function(){er++;});
+function F(){var D=W.RJLFB;return(D&&D.increment&&D.arrayUnion)?D:null;}
+function pend(inc){var u={};for(var k in pg)u['pg_'+k]=inc(pg[k]);pg={};if(er){u.errors=inc(er);u.errSessions=inc(1);er=0;}return u;}
+function visit(n){var D=F();if(!D){if(n<30)setTimeout(function(){visit(n+1);},1000);return;}
+try{var inc=D.increment,now=new Date(),d=d0(now),u=pend(inc);u.visits=inc(1);u['src_'+src]=inc(1);u['dev_'+dev]=inc(1);u['hr_'+now.getHours()]=inc(1);u['wd_'+now.getDay()]=inc(1);if(first)u.newUsers=inc(1);
+var nv=performance.getEntriesByType('navigation')[0],lm=nv?Math.round(nv.loadEventEnd):0;if(lm>0){u.loadMsSum=inc(lm);u.loadCount=inc(1);}
+D.setDoc(D.doc(D.db,'an_days',d),u,{merge:true}).catch(function(){});
+var s={last:now.getTime(),visits:inc(1),dev:dev,days:D.arrayUnion(d)};if(first){s.first=now.getTime();s.firstDay=d;}
+D.setDoc(D.doc(D.db,'an_users',uid),s,{merge:true}).catch(function(){});sent=true;t0=Date.now();}catch(e){}}
+function flush(){var D=F();if(!sent||!D)return;try{var inc=D.increment,u=pend(inc),du=Math.round((Date.now()-t0)/1000);if(du>=1){u.durSum=inc(Math.min(du,3600));u.durCount=inc(1);}if(!Object.keys(u).length)return;t0=Date.now();D.setDoc(D.doc(D.db,'an_days',d0()),u,{merge:true}).catch(function(){});}catch(e){}}
+W.addEventListener('load',function(){setTimeout(function(){visit(0);},2500);});
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')flush();});
+}catch(e){}})();
 </script>
 
   <meta charset="UTF-8">
