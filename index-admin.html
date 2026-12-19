@@ -146,6 +146,7 @@ W.applyPublishedHome=function(){
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getFirestore, doc, getDoc, setDoc, deleteDoc, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 // Your web app's Firebase configuration
 const firebaseConfig = {
@@ -161,6 +162,14 @@ const firebaseConfig = {
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
 window.RJLFB = { db: getFirestore(app), doc: doc, getDoc: getDoc, setDoc: setDoc, deleteDoc: deleteDoc, collection: collection, getDocs: getDocs };
+const auth = getAuth(app);
+(function () {
+  const gate = document.getElementById('rjlGate'), pw = document.getElementById('rjlGatePw'), er = document.getElementById('rjlGateErr');
+  function go() { er.textContent = ''; signInWithEmailAndPassword(auth, 'admin@rijaalulfajr.app', pw.value).then(function () { pw.value = ''; }).catch(function () { er.textContent = 'غلط پاس ورڈ'; }); }
+  document.getElementById('rjlGateBtn').onclick = go;
+  pw.addEventListener('keydown', function (e) { if (e.key === 'Enter') go(); });
+  onAuthStateChanged(auth, function (u) { gate.style.display = u ? 'none' : 'flex'; });
+})();
 import("https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js").then(function (m) { try { m.getAnalytics(app); } catch (e) {} }).catch(function () {});
 </script>
 
@@ -1045,6 +1054,15 @@ W.publishAds=async function(){
 </style>
 </head>
 <body>
+<div id="rjlGate" style="position:fixed;inset:0;z-index:2147483647;background:#040d09;display:flex;align-items:center;justify-content:center;padding:20px;direction:rtl">
+  <div style="width:100%;max-width:320px;text-align:center;color:#e4bd6c">
+    <div style="font-size:26px;margin-bottom:14px">ایڈمن پاس ورڈ</div>
+    <input id="rjlGatePw" type="password" placeholder="پاس ورڈ" style="width:100%;padding:10px;border-radius:10px;border:1px solid #e4bd6c;background:#071912;color:#fff;font-size:18px;text-align:center">
+    <button id="rjlGateBtn" type="button" style="margin-top:12px;width:100%;padding:10px;border:0;border-radius:10px;background:#e4bd6c;color:#071912;font-size:18px;font-weight:bold">کھولیں</button>
+    <div id="rjlGateErr" style="color:#ff9494;margin-top:10px;min-height:22px"></div>
+  </div>
+</div>
+
   <div class="app-shell">
     <header class="top-header">
       <h1 class="brand-title">رجال الفجر</h1>
