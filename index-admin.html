@@ -138,7 +138,7 @@ W.applyPublishedHome=function(){
  slides=(D.slides||[]).map(function(s,i){return{dbId:i+1,type:s.type,name:s.name||'',duration:s.duration||5,startAt:s.startAt||0,endAt:s.endAt||0,url:s.url,isObjectUrl:false};});
  if(activeIndex>=slides.length)activeIndex=0;
  var now=Date.now();adsBySlot=[[],[],[]];
- (D.ads||[]).forEach(function(a,i){if(now>=a.endTime)return;if(a.slotIndex>=0&&a.slotIndex<3)adsBySlot[a.slotIndex].push({dbId:i+1,slotIndex:a.slotIndex,type:a.type,name:a.name||'اشتہار',duration:a.duration>0?a.duration:0,startTime:a.startTime,endTime:a.endTime,url:a.url,isObjectUrl:false});});
+ (D.ads||[]).forEach(function(a,i){if(now>=a.endTime)return;if(a.slotIndex>=0&&a.slotIndex<3)adsBySlot[a.slotIndex].push({dbId:i+1,slotIndex:a.slotIndex,type:a.type,name:a.name||'اشتہار',duration:a.duration>0?a.duration:0,startTime:a.startTime,endTime:a.endTime,url:a.url,link:a.link||'',isObjectUrl:false});});
  renderWelcomeBanner();renderAdminSlideList();renderAllAdStrips();renderAdminAdsList();
 };
 })();
@@ -246,7 +246,7 @@ W.publishAds=async function(){
  try{
   var rows=await allFrom(ADS_STORE_NAME),out=[],now=Date.now();
   for(var i=0;i<rows.length;i++){var r=rows[i];if(now>=r.endTime)continue;
-   out.push({slotIndex:r.slotIndex,type:r.type,name:r.name||'اشتہار',duration:r.duration>0?r.duration:0,startTime:r.startTime,endTime:r.endTime,url:await mediaUrl(r)});}
+   out.push({slotIndex:r.slotIndex,type:r.type,name:r.name||'اشتہار',duration:r.duration>0?r.duration:0,startTime:r.startTime,endTime:r.endTime,link:r.link||'',url:await mediaUrl(r)});}
   return W.rjlPublish('ads',out,'اشتہارات');
  }catch(e){alert('پبلش نہیں ہو سکا');}
 };
@@ -1101,6 +1101,7 @@ W.publishAds=async function(){
     #adStrip_0 video::-webkit-media-controls-fullscreen-button,#adStrip_1 video::-webkit-media-controls-fullscreen-button,#adStrip_2 video::-webkit-media-controls-fullscreen-button{display:none!important}
 </style>
 <style>.admin-section-box:has(#newPassInput){display:none!important}</style>
+<style>#sliderBox .nav-arrow,#sliderBox .sound-btn{opacity:0;pointer-events:none;transition:opacity .25s}body.rjl-sctl #sliderBox .nav-arrow,body.rjl-sctl #sliderBox .sound-btn{opacity:1;pointer-events:auto}#sliderBox .slide-fs-btn{display:none!important}.ad-link{cursor:pointer}</style>
 </head>
 <body>
 <div id="rjlGate" style="position:fixed;inset:0;z-index:2147483647;background:#040d09;display:flex;align-items:center;justify-content:center;padding:20px;direction:rtl">
@@ -1216,6 +1217,11 @@ W.publishAds=async function(){
           <div class="field-group">
             <label for="adUrlInput">یا اشتہار کا لنک درج کریں (اختیاری)</label>
             <input type="url" id="adUrlInput" placeholder="https://..." style="direction:ltr; text-align:left; font-family:sans-serif;">
+          </div>
+
+          <div class="field-group">
+            <label for="adClickInput">تصویر دبانے پر کھلنے والا لنک (اختیاری)</label>
+            <input type="url" id="adClickInput" placeholder="https://..." style="direction:ltr; text-align:left; font-family:sans-serif;">
           </div>
 
           <div class="field-group">
@@ -1459,6 +1465,7 @@ W.publishAds=async function(){
                 duration: item.duration > 0 ? item.duration : 0,
                 startTime: item.startTime,
                 endTime: item.endTime,
+                link: item.link || '',
                 url: item.blob ? URL.createObjectURL(item.blob) : item.url,
                 isObjectUrl: Boolean(item.blob)
               });
@@ -1679,6 +1686,7 @@ W.publishAds=async function(){
       if (activeIndex >= slides.length) activeIndex = Math.max(0, slides.length - 1);
       renderWelcomeBanner();
       renderAdminSlideList();
+      publishSlides();
     }
 
     async function clearAllSlides() {
@@ -1691,6 +1699,7 @@ W.publishAds=async function(){
       await clearAllSlidesDB();
       renderWelcomeBanner();
       renderAdminSlideList();
+      publishSlides();
     }
 
     function renderAdminSlideList() {
@@ -1711,6 +1720,8 @@ W.publishAds=async function(){
         `).join('');
     }
 
+    var rjlSlideMuted = false, rjlCtlTimer = null;
+    ['pointerdown','pointermove'].forEach(n => document.addEventListener(n, e => { if (!e.target.closest || !e.target.closest('#sliderBox')) return; document.body.classList.add('rjl-sctl'); clearTimeout(rjlCtlTimer); rjlCtlTimer = setTimeout(() => document.body.classList.remove('rjl-sctl'), 2000); }, { capture: true, passive: true }));
     function slideLive(s) { const n = Date.now(); return !!s && (!s.startAt || n >= s.startAt) && (!s.endAt || n < s.endAt); }
     let slideLiveKey = null;
     setInterval(() => { const k = slides.map(slideLive).join(); if (slideLiveKey !== null && k !== slideLiveKey) renderWelcomeBanner(); slideLiveKey = k; }, 20000);
@@ -1731,7 +1742,7 @@ W.publishAds=async function(){
               <video id="vid_${idx}" src="${item.url}" playsinline preload="metadata"></video><button type="button" class="slide-fs-btn" aria-label="فل اسکرین" onclick="toggleSlideFullscreen(event)">⛶</button>
               <button type="button" class="sound-btn" aria-label="آواز" onclick="toggleMute(${idx}, event)">
                 <svg id="icon_vid_${idx}" viewBox="0 0 24 24">
-                  ${ICON_UNMUTED}
+                  ${rjlSlideMuted ? ICON_MUTED : ICON_UNMUTED}
                 </svg>
               </button>
             </div>
@@ -1806,7 +1817,7 @@ W.publishAds=async function(){
         const vid = document.getElementById(`vid_${activeIndex}`);
         if (vid) {
           vid.currentTime = 0;
-          vid.muted = false;
+          vid.muted = rjlSlideMuted;
           vid.onended = () => {
             if (!isHolding && slides.length > 1) {
               activeIndex = (activeIndex + 1) % slides.length;
@@ -1856,6 +1867,7 @@ W.publishAds=async function(){
       const icon = document.getElementById(`icon_vid_${idx}`);
       if (!vid || !icon) return;
       vid.muted = !vid.muted;
+      rjlSlideMuted = vid.muted;
       if (vid.paused) vid.play().catch(() => {});
       icon.innerHTML = vid.muted ? ICON_MUTED : ICON_UNMUTED;
     }
@@ -1945,12 +1957,16 @@ W.publishAds=async function(){
         newItems.push({ slotIndex, type: isVid ? 'video' : 'image', blob: file, url: URL.createObjectURL(file), name: file.name, duration: totalDurationSeconds, startTime, endTime, isObjectUrl: true });
       });
       if (adUrlVal) newItems.push({ slotIndex, type: adTypeFromUrl(adUrlVal), blob: null, url: adUrlVal, name: 'لنک اشتہار', duration: totalDurationSeconds, startTime, endTime, isObjectUrl: false });
+      let clickLink = document.getElementById('adClickInput').value.trim();
+      if (clickLink && !/^https?:\/\//i.test(clickLink)) clickLink = 'https://' + clickLink;
+      newItems.forEach(it => it.link = clickLink);
       if (!newItems.length) { alert('براہِ کرم اشتہار کے لیے تصویر، ویڈیو یا لنک منتخب کریں۔'); return; }
 
       for (const item of newItems) {
-        const dbId = await saveAdItemToDB({ slotIndex:item.slotIndex, type:item.type, blob:item.blob, url:item.isObjectUrl?'':item.url, name:item.name, duration:item.duration, startTime:item.startTime, endTime:item.endTime });
-        adsBySlot[slotIndex].push({ dbId, slotIndex:item.slotIndex, type:item.type, name:item.name, duration:item.duration, startTime:item.startTime, endTime:item.endTime, url:item.url, isObjectUrl:item.isObjectUrl });
+        const dbId = await saveAdItemToDB({ slotIndex:item.slotIndex, type:item.type, blob:item.blob, url:item.isObjectUrl?'':item.url, name:item.name, duration:item.duration, startTime:item.startTime, endTime:item.endTime, link:item.link });
+        adsBySlot[slotIndex].push({ dbId, slotIndex:item.slotIndex, type:item.type, name:item.name, duration:item.duration, startTime:item.startTime, endTime:item.endTime, url:item.url, isObjectUrl:item.isObjectUrl, link:item.link });
       }
+      document.getElementById('adClickInput').value = '';
       stagedAdFiles = [];
       document.getElementById('adFileInput').value = '';
       document.getElementById('adUrlInput').value = '';
@@ -1970,6 +1986,7 @@ W.publishAds=async function(){
       adActiveIndices[slotIndex] = 0;
       renderSingleAdStrip(slotIndex);
       renderAdminAdsList();
+      publishAds();
     }
 
     async function clearSlotAds() {
@@ -1983,6 +2000,7 @@ W.publishAds=async function(){
       adActiveIndices[slotIndex] = 0;
       renderSingleAdStrip(slotIndex);
       renderAdminAdsList();
+      publishAds();
     }
 
     async function purgeExpiredAds() {
@@ -2055,6 +2073,9 @@ W.publishAds=async function(){
       const multi = activeAds.length > 1;
       const hold = currentAd.duration > 0 ? currentAd.duration * 1000 : 0;
       const K = adKind(currentAd);
+      const link = /^https?:\/\//i.test(currentAd.link || '') ? currentAd.link : '';
+      container.classList.toggle('ad-link', !!link);
+      container.onclick = link ? (e => { if (!e.target.closest('button')) window.open(link, '_blank', 'noopener'); }) : null;
 
       const counterHtml = multi
         ? `<span class="ad-counter">${currentIdx + 1} / ${activeAds.length}</span>`
@@ -2667,13 +2688,13 @@ W.publishAds=async function(){
         const current = slides[activeIndex];
         if (current && current.type === 'video') {
           const v = document.getElementById(`vid_${activeIndex}`);
-          if (v) { v.muted = false; v.play().catch(() => { v.muted = true; }); }
+          if (v) { v.muted = rjlSlideMuted; v.play().catch(() => { v.muted = true; }); }
         }
       }
     });
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) document.querySelectorAll('#sliderBox video').forEach(v => { v.pause(); v.muted = true; });
-      else if (!(location.hash || '').replace('#', '') && slides[activeIndex] && slides[activeIndex].type === 'video') { const v = document.getElementById(`vid_${activeIndex}`); if (v) { v.muted = false; v.play().catch(() => { v.muted = true; v.play().catch(() => {}); }); } }
+      else if (!(location.hash || '').replace('#', '') && slides[activeIndex] && slides[activeIndex].type === 'video') { const v = document.getElementById(`vid_${activeIndex}`); if (v) { v.muted = rjlSlideMuted; v.play().catch(() => { v.muted = true; v.play().catch(() => {}); }); } }
     });
 </script>
 
