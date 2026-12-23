@@ -174,8 +174,7 @@ const auth = getAuth(app);
   let user = null, last = Date.now(), busy = 0, first = true;
   function read() { try { return +localStorage.getItem(KEY) || 0; } catch (e) { return 0; } }
   function touch() { last = Date.now(); try { if (user) localStorage.setItem(KEY, String(last)); } catch (e) {} }
-  function logout() { try { localStorage.removeItem(KEY); } catch (e) {} gate.style.display = 'flex'; out.style.display = 'none'; user = null; signOut(auth).catch(function () {}); }
-  if (read() && Date.now() - read() < IDLE) gate.style.display = 'none';
+  function logout() { try { localStorage.removeItem(KEY); } catch (e) {} gate.style.display = 'none'; out.style.display = 'none'; user = null; window.rjlAuthed = false; const ap = document.getElementById('adminPanel'); if (ap) ap.classList.remove('open'); const fr = document.querySelector('#rjlOverlay iframe'); if (fr && location.hash) { if (location.hash === '#analytics') history.back(); else fr.srcdoc = fr.srcdoc; } signOut(auth).catch(function () {}); }
   out.onclick = logout;
   document.getElementById('rjlPwBtn').onclick = async function () {
     const o = document.getElementById('rjlPwOld'), n = document.getElementById('rjlPwNew'), c = document.getElementById('rjlPwCon'), m = document.getElementById('rjlPwMsg'), btn = this;
@@ -198,13 +197,13 @@ const auth = getAuth(app);
   onAuthStateChanged(auth, function (u) {
     const wasFirst = first; first = false;
     if (u && wasFirst && read() && Date.now() - read() >= IDLE) { logout(); return; }
-    user = u; gate.style.display = u ? 'none' : 'flex'; out.style.display = u ? 'block' : 'none';
-    if (u) touch();
+    user = u; window.rjlAuthed = !!u; out.style.display = u ? 'block' : 'none';
+    if (u) { gate.style.display = 'none'; touch(); const p = window.rjlPending; window.rjlPending = null; if (p) p(); }
   });
   function watch(w) {
     try {
       const d = w.document;
-      if (!d.rjlWatched) { d.rjlWatched = true; ['pointerdown', 'keydown', 'input', 'change', 'touchmove', 'scroll', 'wheel'].forEach(function (n) { d.addEventListener(n, touch, { capture: true, passive: true }); }); }
+      if (!d.rjlWatched) { d.rjlWatched = true; d.addEventListener('click', function (e) { if (window.rjlAuthed || !e.target.closest) return; const b = e.target.closest('button,[onclick],label'); if (!b || b.closest('#rjlGate')) return; if (/حذف|پبلش|🗑|✏|publish|delete|addCat/i.test((b.textContent || '').slice(0, 60) + ' ' + (b.getAttribute('onclick') || ''))) { e.preventDefault(); e.stopImmediatePropagation(); window.rjlGuard(); } }, true); ['pointerdown', 'keydown', 'input', 'change', 'touchmove', 'scroll', 'wheel'].forEach(function (n) { d.addEventListener(n, touch, { capture: true, passive: true }); }); }
       d.querySelectorAll('iframe').forEach(function (f) { if (f.contentWindow) watch(f.contentWindow); });
     } catch (e) {}
   }
@@ -1102,23 +1101,38 @@ W.publishAds=async function(){
 </style>
 <style>.admin-section-box:has(#newPassInput){display:none!important}</style>
 <style>#sliderBox .nav-arrow,#sliderBox .sound-btn{opacity:0;pointer-events:none;transition:opacity .25s}body.rjl-sctl #sliderBox .nav-arrow,body.rjl-sctl #sliderBox .sound-btn{opacity:1;pointer-events:auto}#sliderBox .slide-fs-btn{display:none!important}.ad-link{cursor:pointer}</style>
+<script>(function(){var K='rjl_poster',p='';try{p=localStorage.getItem(K)||'';}catch(e){}
+window.rjlPoster=p;var st=null;
+if(p){st=document.createElement('style');st.textContent='#sliderBox{background:#000 url('+p+') center/cover no-repeat!important;min-height:52vw}';document.head.appendChild(st);}
+var done=false;
+document.addEventListener('playing',function(e){if(st&&e.target.closest&&e.target.closest('#sliderBox')){st.remove();st=null;}},true);
+document.addEventListener('timeupdate',function(e){var v=e.target;if(done||v.id!=='vid_0'||v.currentTime<1.2||!v.videoWidth)return;done=true;
+try{var c=document.createElement('canvas'),k=Math.min(1,720/v.videoWidth);c.width=v.videoWidth*k;c.height=v.videoHeight*k;c.getContext('2d').drawImage(v,0,0,c.width,c.height);localStorage.setItem(K,c.toDataURL('image/jpeg',0.8));}catch(x){}},true);
+})();</script>
 </head>
 <body>
-<div id="rjlGate" style="position:fixed;inset:0;z-index:2147483647;background:#040d09;display:flex;align-items:center;justify-content:center;padding:20px;direction:rtl">
+<div id="rjlGate" style="position:fixed;inset:0;z-index:2147483647;background:#040d09;display:none;align-items:center;justify-content:center;padding:20px;direction:rtl">
   <div style="width:100%;max-width:320px;text-align:center;color:#e4bd6c">
     <div style="font-size:26px;margin-bottom:14px">ایڈمن پاس ورڈ</div>
-    <input id="rjlGatePw" type="password" placeholder="پاس ورڈ" style="width:100%;padding:10px;border-radius:10px;border:1px solid #e4bd6c;background:#071912;color:#fff;font-size:18px;text-align:center">
+    <button id="rjlGateX" type="button" aria-label="بند" style="position:absolute;top:14px;left:14px;background:none;border:0;color:#e4bd6c;font-size:28px">✕</button><div style="position:relative"><input id="rjlGatePw" type="password" placeholder="پاس ورڈ" style="width:100%;padding:10px 44px;border-radius:10px;border:1px solid #e4bd6c;background:#071912;color:#fff;font-size:18px;text-align:center"><button id="rjlGateEye" type="button" aria-label="پاس ورڈ دیکھیں" style="position:absolute;left:6px;top:50%;transform:translateY(-50%);background:none;border:0;font-size:20px;opacity:.5">👁</button></div>
     <button id="rjlGateBtn" type="button" style="margin-top:12px;width:100%;padding:10px;border:0;border-radius:10px;background:#e4bd6c;color:#071912;font-size:18px;font-weight:bold">کھولیں</button>
     <div id="rjlGateErr" style="color:#ff9494;margin-top:10px;min-height:22px"></div>
   </div>
 </div>
+<script>
+window.rjlGuard=function(fn){if(window.rjlAuthed){fn&&fn();return;}window.rjlPending=fn||null;var g=document.getElementById('rjlGate');if(g){g.style.display='flex';var i=document.getElementById('rjlGatePw');if(i)i.focus();}};
+document.getElementById('rjlGateX').onclick=function(){window.rjlPending=null;document.getElementById('rjlGate').style.display='none';if(location.hash==='#analytics')history.back();};
+document.getElementById('rjlGateEye').onclick=function(){var i=document.getElementById('rjlGatePw');i.type=i.type==='password'?'text':'password';this.style.opacity=i.type==='text'?'1':'.5';};
+window.addEventListener('hashchange',function(){if(location.hash==='#analytics'&&!window.rjlAuthed)window.rjlGuard();});
+</script>
+
 
   <div class="app-shell">
     <header class="top-header">
       <button type="button" id="rjlOut" style="display:none;order:2;background:transparent;color:#e4bd6c;border:1px solid rgba(228,189,108,.6);border-radius:18px;padding:4px 14px;font:inherit;font-size:15px">لاگ آؤٹ</button>
       <h1 class="brand-title">رجال الفجر</h1>
       </header>
-    <button type="button" onclick="toggleAdminPanel()" style="display:block;width:100%;box-sizing:border-box;padding:9px;border:1.5px solid #d4af37;border-radius:12px;margin-top:10px;background:linear-gradient(135deg,#0e3d2f,#06211a);color:#f0d58a;font:inherit;font-weight:700;font-size:16px;cursor:pointer">⚙ ایڈمن سیٹنگ</button>
+    <button type="button" onclick="rjlGuard(toggleAdminPanel)" style="display:block;width:100%;box-sizing:border-box;padding:9px;border:1.5px solid #d4af37;border-radius:12px;margin-top:10px;background:linear-gradient(135deg,#0e3d2f,#06211a);color:#f0d58a;font:inherit;font-weight:700;font-size:16px;cursor:pointer">⚙ ایڈمن سیٹنگ</button>
 
     <section class="admin-panel" id="adminPanel">
       <div id="loginBox">
@@ -1135,6 +1149,7 @@ W.publishAds=async function(){
           <div class="field-group"><input type="password" id="rjlPwOld" placeholder="پرانا پاس ورڈ" autocomplete="current-password"></div>
           <div class="field-group"><input type="password" id="rjlPwNew" placeholder="نیا پاس ورڈ" autocomplete="new-password"></div>
           <div class="field-group"><input type="password" id="rjlPwCon" placeholder="نیا پاس ورڈ دوبارہ" autocomplete="new-password"></div>
+          <label style="display:block;margin:6px 0"><input type="checkbox" onchange="['rjlPwOld','rjlPwNew','rjlPwCon'].forEach(i=>document.getElementById(i).type=this.checked?'text':'password')"> پاس ورڈ دیکھیں</label>
           <button type="button" class="btn-gold" id="rjlPwBtn">تبدیل کریں</button>
           <div id="rjlPwMsg" style="margin-top:6px;text-align:center"></div>
         </div>
@@ -1739,7 +1754,7 @@ W.publishAds=async function(){
         if (item.type === 'video') {
           return `
             <div class="slide ${activeClass}">
-              <video id="vid_${idx}" src="${item.url}" playsinline preload="metadata"></video><button type="button" class="slide-fs-btn" aria-label="فل اسکرین" onclick="toggleSlideFullscreen(event)">⛶</button>
+              <video id="vid_${idx}" ${idx === 0 && window.rjlPoster ? 'poster="' + window.rjlPoster + '"' : ''} src="${item.url}" playsinline preload="metadata"></video><button type="button" class="slide-fs-btn" aria-label="فل اسکرین" onclick="toggleSlideFullscreen(event)">⛶</button>
               <button type="button" class="sound-btn" aria-label="آواز" onclick="toggleMute(${idx}, event)">
                 <svg id="icon_vid_${idx}" viewBox="0 0 24 24">
                   ${rjlSlideMuted ? ICON_MUTED : ICON_UNMUTED}
@@ -2733,7 +2748,7 @@ W.publishAds=async function(){
   books:function(w){w.toggleAdminPanel();},
   asma:function(w,d){if(d.getElementById('adminModal').classList.contains('show'))w.closeModal('adminModal');else w.openAdminLogin();}
  };
- as.onclick=function(){var f=holder.querySelector('iframe'),a=ASET[(location.hash||'').replace('#','')];if(f&&a)a(f.contentWindow,f.contentDocument);};
+ as.onclick=function(){var f=holder.querySelector('iframe'),a=ASET[(location.hash||'').replace('#','')];if(f&&a)rjlGuard(function(){a(f.contentWindow,f.contentDocument);});};
  ov.appendChild(bar);ov.appendChild(as);ov.appendChild(holder);
  document.body.appendChild(ov);
  var fr=null;

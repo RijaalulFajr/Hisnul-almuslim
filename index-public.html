@@ -1040,6 +1040,14 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 </style>
 <style>.admin-toggle-btn,#adminPanel{display:none!important}</style>
 <style>#sliderBox .nav-arrow,#sliderBox .sound-btn{opacity:0;pointer-events:none;transition:opacity .25s}body.rjl-sctl #sliderBox .nav-arrow,body.rjl-sctl #sliderBox .sound-btn{opacity:1;pointer-events:auto}#sliderBox .slide-fs-btn{display:none!important}.ad-link{cursor:pointer}</style>
+<script>(function(){var K='rjl_poster',p='';try{p=localStorage.getItem(K)||'';}catch(e){}
+window.rjlPoster=p;var st=null;
+if(p){st=document.createElement('style');st.textContent='#sliderBox{background:#000 url('+p+') center/cover no-repeat!important;min-height:52vw}';document.head.appendChild(st);}
+var done=false;
+document.addEventListener('playing',function(e){if(st&&e.target.closest&&e.target.closest('#sliderBox')){st.remove();st=null;}},true);
+document.addEventListener('timeupdate',function(e){var v=e.target;if(done||v.id!=='vid_0'||v.currentTime<1.2||!v.videoWidth)return;done=true;
+try{var c=document.createElement('canvas'),k=Math.min(1,720/v.videoWidth);c.width=v.videoWidth*k;c.height=v.videoHeight*k;c.getContext('2d').drawImage(v,0,0,c.width,c.height);localStorage.setItem(K,c.toDataURL('image/jpeg',0.8));}catch(x){}},true);
+})();</script>
 </head>
 <body>
   <div class="app-shell">
@@ -1629,7 +1637,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
         if (item.type === 'video') {
           return `
             <div class="slide ${activeClass}">
-              <video id="vid_${idx}" src="${item.url}" playsinline preload="metadata"></video><button type="button" class="slide-fs-btn" aria-label="فل اسکرین" onclick="toggleSlideFullscreen(event)">⛶</button>
+              <video id="vid_${idx}" ${idx === 0 && window.rjlPoster ? 'poster="' + window.rjlPoster + '"' : ''} src="${item.url}" playsinline preload="metadata"></video><button type="button" class="slide-fs-btn" aria-label="فل اسکرین" onclick="toggleSlideFullscreen(event)">⛶</button>
               <button type="button" class="sound-btn" aria-label="آواز" onclick="toggleMute(${idx}, event)">
                 <svg id="icon_vid_${idx}" viewBox="0 0 24 24">
                   ${rjlSlideMuted ? ICON_MUTED : ICON_UNMUTED}
