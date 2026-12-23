@@ -1109,6 +1109,7 @@ document.addEventListener('playing',function(e){if(st&&e.target.closest&&e.targe
 document.addEventListener('timeupdate',function(e){var v=e.target;if(done||v.id!=='vid_0'||v.currentTime<1.2||!v.videoWidth)return;done=true;
 try{var c=document.createElement('canvas'),k=Math.min(1,720/v.videoWidth);c.width=v.videoWidth*k;c.height=v.videoHeight*k;c.getContext('2d').drawImage(v,0,0,c.width,c.height);localStorage.setItem(K,c.toDataURL('image/jpeg',0.8));}catch(x){}},true);
 })();</script>
+<style id="rjl-ui14">#sliderBox .slide-counter{opacity:0;transition:opacity .25s}body.rjl-sctl #sliderBox .slide-counter{opacity:1}.cal-cell.today{background:#f6dfa0;border:2px solid #b8892c}.cal-bar-time-name{font-size:1rem;font-weight:700}.top-header{justify-content:center;position:relative}.brand-title{font-size:clamp(2.6rem,14vw,3.8rem);text-align:center}.top-header #rjlOut{position:absolute;left:4px;top:4px}.ad-banner-box.img-ad{aspect-ratio:auto}.ad-banner-box.img-ad img{height:auto;object-fit:contain}</style>
 </head>
 <body>
 <div id="rjlGate" style="position:fixed;inset:0;z-index:2147483647;background:#040d09;display:none;align-items:center;justify-content:center;padding:20px;direction:rtl">
@@ -2088,6 +2089,7 @@ window.addEventListener('hashchange',function(){if(location.hash==='#analytics'&
       const multi = activeAds.length > 1;
       const hold = currentAd.duration > 0 ? currentAd.duration * 1000 : 0;
       const K = adKind(currentAd);
+      container.classList.remove('img-ad');
       const link = /^https?:\/\//i.test(currentAd.link || '') ? currentAd.link : '';
       container.classList.toggle('ad-link', !!link);
       container.onclick = link ? (e => { if (!e.target.closest('button')) window.open(link, '_blank', 'noopener'); }) : null;
@@ -2103,10 +2105,12 @@ window.addEventListener('hashchange',function(){if(location.hash==='#analytics'&
       };
 
       const mountIframe = (src) => {
+        container.classList.remove('img-ad');
         container.innerHTML = `${counterHtml}${adIframeHtml(src)}`;
         if (multi) adTimers[slotIndex] = setTimeout(next, hold || 30000);
       };
       const mountImage = (src, onFail) => {
+        container.classList.add('img-ad');
         container.innerHTML = `${counterHtml}<img src="${src}" alt="اشتہار">`;
         const im = container.querySelector('img');
         if (im && onFail) im.onerror = onFail;
@@ -2399,7 +2403,7 @@ window.addEventListener('hashchange',function(){if(location.hash==='#analytics'&
         const monthStartLabel = hjDayNum === 1 ? `<span class="cal-hj-month">یکم ${getIslamicMonthUrdu(hjMonthNum)}</span>` : '';
 
         cellsHtml += `
-          <div class="cal-cell">
+          <div class="cal-cell${dObj.toDateString() === new Date().toDateString() ? ' today' : ''}">
             <span class="cal-en">${day}</span>
             <div class="cal-hj-wrap">
               <span class="cal-hj">${hjDayNum}</span>
