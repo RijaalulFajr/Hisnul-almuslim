@@ -2100,7 +2100,7 @@ addEventListener('resize',home);addEventListener('hashchange',function(){if(!loc
       const hijriEl = document.getElementById('calBarHijriDate');
 
       if (gregEl) {
-        gregEl.textContent = `${months[now.getMonth()]} ${now.getDate()} ${weekdays[now.getDay()]}`;
+        gregEl.textContent = `${weekdays[now.getDay()]} ${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}`;
       }
 
       if (hijriEl) {
